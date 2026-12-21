@@ -1,7 +1,9 @@
 name: Daily beat post
 on:
   schedule:
-    - cron: "0 17 * * *"   # 17:00 UTC = 18:00 German winter time / 19:00 summer time
+    # One post per line. Times are UTC (German winter time = UTC+1, summer = UTC+2).
+    - cron: "0 9 * * *"
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,11 +19,18 @@ jobs:
       - name: Post a random clip
         env:
           GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
         run: python3 post_reel.py
       - name: Remember what was posted
+        if: always()
         run: |
           git config user.name "beat-poster"
           git config user.email "actions@users.noreply.github.com"

@@ -1,0 +1,11 @@
+{
+  "platforms": ["instagram", "youtube", "tiktok"],
+  "recent_gap": 7,
+  "captions": [
+    { "text": "New beat 🔥", "hashtags": ["#beats", "#producer", "#typebeat"] },
+    { "text": "Which vibe is this? 👇", "hashtags": ["#beatmaker", "#flstudio", "#instrumental"] }
+  ],
+  "default_hashtags": ["#mudiwav"],
+  "youtube": { "privacy": "public", "title_prefix": "mudi.wav – " },
+  "tiktok": { "privacy_level": "SELF_ONLY" }
+}

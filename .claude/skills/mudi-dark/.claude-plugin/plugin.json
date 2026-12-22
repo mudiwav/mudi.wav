@@ -1,1 +1,0 @@
-{ "name": "mudi-dark", "version": "0.1.0", "description": "Dark mode theme plus a mudi.wav band above the prompt", "types": "./types/index.d.ts", "license": "MIT" }

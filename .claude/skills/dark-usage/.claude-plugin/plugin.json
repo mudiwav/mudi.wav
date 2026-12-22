@@ -1,0 +1,1 @@
+{ "name": "dark-usage", "version": "0.1.0", "description": "Dark mode in every chat plus a usage bar above the prompt", "types": "./types/index.d.ts" }

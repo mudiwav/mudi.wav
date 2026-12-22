@@ -1,0 +1,411 @@
+{
+ "titel": "Wer hat die Heizung auf drei gedreht?!",
+ "stimmen": {
+  "ALI": [
+   "thorsten_emotional-medium",
+   4,
+   2.0,
+   1.1
+  ],
+  "BABA": [
+   "karlsson-low",
+   0,
+   -1.0,
+   1.05
+  ],
+  "MAMA": [
+   "eva_k-x_low",
+   0,
+   0.0,
+   1.05
+  ],
+  "TETA": [
+   "eva_k-x_low",
+   0,
+   -1.5,
+   0.95
+  ]
+ },
+ "sd_stil": "3d pixar style animated movie still, cute cartoon characters, lebanese family apartment with a lebanese flag with cedar tree on the wall, hookah shisha, ornate patterned carpets, warm cinematic lighting, highly detailed",
+ "szenen": [
+  {
+   "nr": 1,
+   "typ": "still",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie, shivering wrapped in a blanket in a cold living room, visible breath, frost on the window",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "Baba, mir ist kalt, wallah. Ich seh meinen Atem.",
+     "aussprache": "Baba, mir ist kalt, wallah. Ich seh meinen Atem.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain, shivering wrapped in a blanket in a cold living room, visible breath, frost on the window",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 2,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan, relaxed in an armchair drinking arabic coffee from a small cup, unbothered face, cozy lebanese living room",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Zieh Pulli an. Heizung kostet Geld, ya Habibi.",
+     "aussprache": "Zieh Pulli an. Heizung kostet Geld, ja habibi.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads, relaxed in an armchair drinking arabic coffee from a small cup, unbothered face, cozy lebanese living room",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 3,
+   "typ": "still",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie wearing five thick sweaters on top of each other, round like an onion, angry face",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "Ich hab fünf Pullis an, Baba! Ich seh aus wie eine Zwiebel!",
+     "gefuehl": "wuetend"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain wearing five thick sweaters on top of each other, round like an onion, angry face",
+   "bewegung": "raus",
+   "sounds": [
+    {
+     "effekt": "bruh",
+     "wann": "ende"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "typ": "clip",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie, sneaking in a dark hallway at night towards a wall thermostat, tiptoeing",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "Nur auf drei. Nur ganz kurz.",
+     "gefuehl": "fluestern"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain, sneaking in a dark hallway at night towards a wall thermostat, tiptoeing",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 5,
+   "typ": "clip",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan in pajamas, eyes suddenly wide open in bed at night, alarmed",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Ich spür das. Jemand hat die Heizung angemacht.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads in pajamas, eyes suddenly wide open in bed at night, alarmed",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan in pajamas storming down a hallway at night, furious, pointing",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "WER HAT DIE HEIZUNG AUF DREI GEDREHT?!",
+     "aussprache": "Wer hat die Heizung auf drei gedreht?!",
+     "gefuehl": "schreien"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads in pajamas storming down a hallway at night, furious, pointing",
+   "bewegung": "zittern",
+   "sounds": []
+  },
+  {
+   "nr": 7,
+   "typ": "still",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie frozen next to a wall thermostat, caught, nervous smile, hands up",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "Baba, ich schwör, die hat sich von selbst gedreht!",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain frozen next to a wall thermostat, caught, nervous smile, hands up",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 8,
+   "typ": "still",
+   "beschreibung": "close up, chubby middle-aged man with a thick black moustache, balding, beige cardigan, shouting angrily, veins on forehead",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Ya Hmar! Weißt du, was Gas kostet? Willst du unter der Brücke wohnen?!",
+     "aussprache": "Ja chmar! Weißt du, was Gas kostet? Willst du unter der Brücke wohnen?!",
+     "gefuehl": "wuetend"
+    }
+   ],
+   "sd_prompt": "close up, chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads, shouting angrily, veins on forehead",
+   "bewegung": "stoss",
+   "sounds": []
+  },
+  {
+   "nr": 9,
+   "typ": "clip",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan installing a metal cage with a big padlock over a wall thermostat, red laser beams across the hallway like a heist movie",
+   "zeilen": [],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads installing a metal cage with a big padlock over a wall thermostat, red laser beams across the hallway like a heist movie",
+   "bewegung": "hoch",
+   "sounds": [
+    {
+     "effekt": "episch",
+     "wann": "start"
+    }
+   ],
+   "dauer_ohne_text": 3.2
+  },
+  {
+   "nr": 10,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan, proudly showing a key on a necklace, smug face",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Khalas. Der Schlüssel bleibt bei mir. Für immer.",
+     "aussprache": "Challas! Der Schlüssel bleibt bei mir. Für immer.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads, proudly showing a key on a necklace, smug face",
+   "bewegung": "rein",
+   "sounds": [
+    {
+     "effekt": "ding",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "typ": "still",
+   "beschreibung": "woman with dark curly hair in a bun, colorful floral house dress, cooking at the stove wearing a winter jacket, woolly hat and gloves, annoyed, steam from the pot",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Khalil, ich koche mit Handschuhen! Allah yikhrib beitak!",
+     "aussprache": "Chalil, ich koche mit Handschuhen! Allah jichrib beitak!",
+     "gefuehl": "wuetend"
+    }
+   ],
+   "sd_prompt": "woman with dark curly hair in a bun, colorful floral house dress, cooking at the stove wearing a winter jacket, woolly hat and gloves, annoyed, steam from the pot",
+   "bewegung": "rechts",
+   "sounds": []
+  },
+  {
+   "nr": 12,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan, shrugging with a cheeky grin in the kitchen doorway",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Kochen macht warm. Kostenlose Heizung.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads, shrugging with a cheeky grin in the kitchen doorway",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 13,
+   "typ": "clip",
+   "beschreibung": "tiny old grandmother with a white headscarf, round glasses and a brown cardigan, sneaking at night like a ninja, picking a padlock with a hairpin, flashlight in her mouth",
+   "zeilen": [
+    {
+     "wer": "TETA",
+     "text": "Ich bin vierundachtzig. Ich frier nicht wegen dir, ya Kalb.",
+     "aussprache": "Ich bin vierundachtzig. Ich frier nicht wegen dir, ja Kalp.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "tiny old grandmother with a white headscarf, round glasses and a brown cardigan, sneaking at night like a ninja, picking a padlock with a hairpin, flashlight in her mouth",
+   "bewegung": "zittern",
+   "sounds": [
+    {
+     "effekt": "episch",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "typ": "clip",
+   "beschreibung": "close up of a wrinkled hand turning a wall thermostat dial all the way to maximum 5, sparks",
+   "zeilen": [],
+   "sd_prompt": "close up of a wrinkled hand turning a wall thermostat dial all the way to maximum 5, sparks",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "start"
+    }
+   ],
+   "dauer_ohne_text": 2.6
+  },
+  {
+   "nr": 15,
+   "typ": "still",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie in swim shorts and sunglasses lying on the living room carpet like at the beach, sweating, tropical heat, wilted plants",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "Yalla, Malediven!",
+     "aussprache": "Jalla, Malediven!",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain in swim shorts and sunglasses lying on the living room carpet like at the beach, sweating, tropical heat, wilted plants",
+   "bewegung": "raus",
+   "sounds": []
+  },
+  {
+   "nr": 16,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan drenched in sweat staring at a thermostat on maximum, fainting dramatically backwards",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "FÜNF?! Ya Allah …",
+     "aussprache": "Fünf?! Ja Allah ...",
+     "gefuehl": "schreien"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads drenched in sweat staring at a thermostat on maximum, fainting dramatically backwards",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "typ": "still",
+   "beschreibung": "woman with dark curly hair in a bun, colorful floral house dress, fanning a man lying on the floor with a newspaper, rolling her eyes",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Khalil, steh auf. Du Drama-Königin.",
+     "aussprache": "Chalil, steh auf. Du Drama-Königin.",
+     "gefuehl": "muede"
+    }
+   ],
+   "sd_prompt": "woman with dark curly hair in a bun, colorful floral house dress, fanning a man lying on the floor with a newspaper, rolling her eyes",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 18,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan, sitting at a table crying over a calculator and a huge bill",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Das ist keine Rechnung. Das ist das Erbe von meinen Kindern.",
+     "gefuehl": "weinend"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads, sitting at a table crying over a calculator and a huge bill",
+   "bewegung": "rein",
+   "sounds": [
+    {
+     "effekt": "geige",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "typ": "still",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie, slowly opening a bedroom door at night, guilty face",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "Baba? Ich wollt mich entschuldigen …",
+     "gefuehl": "fluestern"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain, slowly opening a bedroom door at night, guilty face",
+   "bewegung": "rechts",
+   "sounds": []
+  },
+  {
+   "nr": 20,
+   "typ": "clip",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan lying in bed surrounded by three electric heaters, a heated blanket and a hot water bottle, glowing warm orange light, eating ice cream, caught",
+   "zeilen": [],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads lying in bed surrounded by three electric heaters, a heated blanket and a hot water bottle, glowing warm orange light, eating ice cream, caught",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "start"
+    }
+   ],
+   "dauer_ohne_text": 3.0
+  },
+  {
+   "nr": 21,
+   "typ": "still",
+   "beschreibung": "chubby middle-aged man with a thick black moustache, balding, beige cardigan in bed caught red-handed with electric heaters, nervous guilty smile, holding ice cream",
+   "zeilen": [
+    {
+     "wer": "ALI",
+     "text": "BABA?!",
+     "aussprache": "Baba?!",
+     "gefuehl": "schreien"
+    },
+    {
+     "wer": "BABA",
+     "text": "Das … das ist Strom. Nicht Gas. Andere Rechnung.",
+     "aussprache": "Das, das ist Strom. Nicht Gas. Andere Rechnung.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "sd_prompt": "chubby middle-aged arab man with a full thick black beard, white thobe and a black gilet, prayer beads in bed caught red-handed with electric heaters, nervous guilty smile, holding ice cream",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 22,
+   "typ": "still",
+   "beschreibung": "teenage boy with black curly hair and a grey hoodie standing in a doorway staring at the camera in disbelief, warm orange light from the bedroom",
+   "zeilen": [
+    {
+     "wer": "BABA",
+     "text": "Und mach die Tür zu, du lässt die Wärme raus, ya Hmar!",
+     "aussprache": "Und mach die Tür zu, du lässt die Wärme raus, ja Hammar!",
+     "gefuehl": "wuetend"
+    }
+   ],
+   "sd_prompt": "arab teenage boy with black faded haircut, small beard, black tracksuit with gold chain standing in a doorway staring at the camera in disbelief, warm orange light from the bedroom",
+   "bewegung": "stoss",
+   "sounds": [],
+   "einblendung": "TEIL 2?"
+  }
+ ]
+}

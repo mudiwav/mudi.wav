@@ -274,6 +274,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def main(folder):
     folder = Path(folder).resolve()
     data = json.loads((folder / 'szenen.json').read_text(encoding='utf-8'))
+    VOICES.update({k: tuple(v) for k, v in data.get('stimmen', {}).items()})
     ensure_models()
     tmp = folder / 'out' / 'tmp'
     if tmp.exists():

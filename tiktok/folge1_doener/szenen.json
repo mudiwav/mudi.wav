@@ -1,0 +1,513 @@
+{
+ "titel": "Wir haben Döner zu Hause",
+ "stil": "3D animated movie still in a glossy Pixar-like style, exactly matching the reference image. Characters have human bodies and a head that is a giant glossy red strawberry covered in small yellow seeds, with a human cartoon face (eyebrows, big expressive eyes, nose, mouth) on the strawberry and a crown of green strawberry leaves on top. Their hands and neck are red strawberry skin with yellow seeds too. Warm golden-hour cinematic lighting, cozy American-style suburban family home, shallow depth of field, highly detailed, vertical 9:16 composition.",
+ "figuren": {
+  "BENNI": {
+   "name": "Benni (Sohn)",
+   "ref": "2_sohn.png oder 1_sohn_und_kumpel.png (rechts)",
+   "role": "Will nur einen Döner. Bekommt nie einen.",
+   "p": "Benni, the son, a teenage boy with a strawberry head, a green leaf crown and no hair, wearing a navy blue hoodie and navy blue sweatpants"
+  },
+  "KUMPEL": {
+   "name": "Kumpel",
+   "ref": "1_sohn_und_kumpel.png (links)",
+   "role": "Bennis bester Freund. Steht als Erster in der Schlange.",
+   "p": "Benni's best friend, a teenage boy with a strawberry head, wearing a black baseball cap backwards, a grey hoodie, grey sweatpants and black sneakers"
+  },
+  "MAMA": {
+   "name": "Mama",
+   "ref": "5_mama.png und 6_mama_und_papa.png",
+   "role": "Nimmt „Wir haben Döner zu Hause“ wörtlich. Bleibt immer todernst.",
+   "p": "Mama, the mother, with a strawberry face and voluminous wavy shoulder-length hair made of glossy green strawberry leaves, wearing a cream blouse with a small floral print, a thin gold necklace and a dark burgundy skirt"
+  },
+  "PAPA": {
+   "name": "Papa",
+   "ref": "3_papa.png und 4_papa_gesicht.png",
+   "role": "Hat Rücken. Strampelt trotzdem für den Döner.",
+   "p": "Papa, the father, with a strawberry head, short grey-black human hair combed to the side with green strawberry leaves sticking out on top, wearing a light blue button-up shirt, dark jeans and a brown leather belt"
+  },
+  "FEUER": {
+   "name": "Feuerwehrmann",
+   "ref": "4_papa_gesicht.png (nur für den Kopf-Stil)",
+   "role": "Kommt zum Löschen. Bleibt wegen dem Döner.",
+   "p": "a firefighter with a strawberry head and green leaf crown, wearing a full German firefighter uniform with yellow helmet and reflective stripes"
+  },
+  "DOENER": {
+   "name": "Dönermann",
+   "ref": "4_papa_gesicht.png (nur für den Kopf-Stil)",
+   "role": "Hat seit 20 Jahren den Dönerladen gegenüber. Bis heute.",
+   "p": "the kebab shop owner, a man with a strawberry head, green leaf crown and a thick black moustache, wearing a white shop shirt and a white apron"
+  }
+ },
+ "szenen": [
+  {
+   "nr": 1,
+   "typ": "still",
+   "beschreibung": "Benni drückt das Gesicht an die Fensterscheibe. Gegenüber leuchtet ein Dönerladen, ihm läuft das Wasser im Mund zusammen.",
+   "zeilen": [
+    {
+     "wer": "BENNI",
+     "text": "Mama, können wir Döner holen?",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "BENNI"
+   ],
+   "bild_prompt": "Benni pressing his face against a living room window at dusk, drooling, looking longingly across the street at a small kebab shop with a glowing neon sign reading \"DÖNER\"",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 2,
+   "typ": "still",
+   "beschreibung": "Mama sitzt am Küchentisch und schaut nicht mal vom Handy auf.",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Wir haben Döner zu Hause.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "Mama sitting calmly at the kitchen table scrolling on her phone, not looking up, completely unbothered, ordinary German kitchen",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 3,
+   "typ": "still",
+   "beschreibung": "Benni reißt den Kühlschrank auf: drin nur eine Scheibe Toast und ein Glas Senf.",
+   "zeilen": [
+    {
+     "wer": "BENNI",
+     "text": "Mama. Wir haben keinen Döner zu Hause.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "BENNI"
+   ],
+   "bild_prompt": "Benni holding open a fridge that is completely empty except for one single slice of toast and a jar of mustard, cold fridge light on his face, deadpan expression straight into the camera",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": [
+    {
+     "effekt": "bruh",
+     "wann": "ende"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "typ": "clip",
+   "beschreibung": "Mama dreht langsam den Kopf, ihre Augen fangen an, rot zu leuchten.",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Noch nicht, mein Schatz.",
+     "gefuehl": "boese"
+    }
+   ],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "close-up of Mama slowly turning her head towards the camera, her eyes glowing bright red, dark dramatic lighting, ominous mood",
+   "bewegung_prompt": "Mama slowly turns her head to the camera, her eyes start glowing red, dramatic fast zoom into her face.",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "typ": "clip",
+   "beschreibung": "Keller, Nacht, Funken: Mama mit Schweißermaske schweißt einen Besenstiel an Papas alten Heimtrainer.",
+   "zeilen": [],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "dark basement workshop at night, Mama wearing a welding mask, welding a broom handle onto an old exercise bike, bright sparks flying everywhere, epic cinematic lighting",
+   "bewegung_prompt": "Bright welding sparks fly, Mama works intensely, smoke drifts. Low angle, slow dolly-in, epic.",
+   "bewegung": "zittern",
+   "dauer_ohne_text": 3.0,
+   "sounds": [
+    {
+     "effekt": "episch",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "typ": "still",
+   "beschreibung": "Mama stapelt 47 Toastscheiben und einen Leberkäse auf den Besenstiel. Der Turm ist größer als sie.",
+   "zeilen": [],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "Mama on a small ladder stacking dozens of toast slices and a big block of Leberkäse onto a vertical broom handle, forming a huge kebab-shaped tower taller than her, basement workshop",
+   "bewegung_prompt": "",
+   "bewegung": "hoch",
+   "dauer_ohne_text": 3.0,
+   "sounds": []
+  },
+  {
+   "nr": 7,
+   "typ": "clip",
+   "beschreibung": "Papa strampelt auf dem Heimtrainer, über einen Keilriemen dreht sich der Toast-Spieß. Ein Föhn dient als Grill.",
+   "zeilen": [
+    {
+     "wer": "PAPA",
+     "text": "Ich hab Rücken. Ich mach das nur für den Döner.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "PAPA"
+   ],
+   "bild_prompt": "Papa pedalling an old exercise bike, a rubber belt connects the bike to a rotating vertical tower of toast slices, a hairdryer taped to a broom blows hot air at it, basement",
+   "bewegung_prompt": "Papa pedals steadily, the toast tower rotates, the hairdryer blows, crumbs fly. Static camera.",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 8,
+   "typ": "still",
+   "beschreibung": "Mama steht in Döner-Uniform hinter einem Bügelbrett als Theke. Handgeschriebenes Schild: „MAMAS DÖNER“.",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Was darf's sein, mein Freund?",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "Mama standing behind an ironing board used as a shop counter, wearing a kebab shop apron and paper cap, the rotating toast tower behind her, handwritten cardboard sign reading \"MAMAS DÖNER\", completely serious professional face",
+   "bewegung_prompt": "",
+   "bewegung": "raus",
+   "sounds": [
+    {
+     "effekt": "ding",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "typ": "still",
+   "beschreibung": "Benni gibt auf und zuckt mit den Schultern.",
+   "zeilen": [
+    {
+     "wer": "BENNI",
+     "text": "… Mit alles und scharf.",
+     "gefuehl": "muede"
+    }
+   ],
+   "figuren": [
+    "BENNI"
+   ],
+   "bild_prompt": "Benni standing in front of the ironing board counter, shoulders dropped, defeated tired face, shrugging",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 10,
+   "typ": "clip",
+   "beschreibung": "Mama säbelt den Turm mit einer elektrischen Heckenschere ab, Krümel fliegen durch den Raum.",
+   "zeilen": [],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "Mama shaving the rotating toast tower with an electric hedge trimmer, crumbs and toast pieces flying everywhere, intense focused face",
+   "bewegung_prompt": "The hedge trimmer buzzes along the tower, toast shavings fly through the air in slow motion. Slight camera shake.",
+   "bewegung": "zittern",
+   "dauer_ohne_text": 3.0,
+   "sounds": [
+    {
+     "effekt": "trimmer",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "typ": "clip",
+   "beschreibung": "„Scharf“: Mama kippt einen ganzen Sack Chilis in den Döner, Papa gießt eine Flasche Hot Sauce dazu. Eine Chili brennt.",
+   "zeilen": [],
+   "figuren": [
+    "MAMA",
+    "PAPA"
+   ],
+   "bild_prompt": "Mama emptying an entire sack of red chili peppers onto a giant wrap while Papa pours a whole bottle of hot sauce over it, one chili is literally on fire",
+   "bewegung_prompt": "Chilis pour down in a stream, hot sauce glugs out, one chili bursts into a small flame. Fast push-in.",
+   "bewegung": "stoss",
+   "dauer_ohne_text": 3.0,
+   "sounds": [
+    {
+     "effekt": "zischen",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "typ": "still",
+   "beschreibung": "Benni hält einen riesigen, tropfenden Döner, eingewickelt in einen Pfannkuchen, und schwitzt schon.",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Guten Appetit, Bruder.",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "BENNI",
+    "MAMA"
+   ],
+   "bild_prompt": "Benni holding a gigantic dripping wrap rolled in a pancake, red sauce leaking, already sweating nervously, Mama behind him with arms crossed and a proud nod",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 13,
+   "typ": "clip",
+   "beschreibung": "Benni beißt ab, sein Kopf glüht dunkelrot, Dampf schießt aus den Blättern, und er spuckt Feuer wie ein Drache quer durch die Küche. Die Gardinen brennen.",
+   "zeilen": [],
+   "figuren": [
+    "BENNI"
+   ],
+   "bild_prompt": "Benni breathing a huge stream of fire like a dragon across the kitchen after taking a bite, his strawberry head glowing deep dark red with steam shooting out of his leaves, curtains catching fire, epic chaotic shot",
+   "bewegung_prompt": "Benni takes a bite, his head glows dark red and steam shoots from his leaves, then he breathes a massive stream of fire across the room, curtains ignite. Camera shakes.",
+   "bewegung": "beben",
+   "dauer_ohne_text": 3.6,
+   "sounds": [
+    {
+     "effekt": "feuer",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "typ": "still",
+   "beschreibung": "Die Feuerwehr stürmt mit Schlauch in die Küche, überall spritzt Wasser.",
+   "zeilen": [
+    {
+     "wer": "FEUER",
+     "text": "Feuerwehr! Wo brennt's?!",
+     "gefuehl": "wuetend",
+     "aussprache": "Feuerwehr! Wo brennt es?"
+    }
+   ],
+   "figuren": [
+    "FEUER"
+   ],
+   "bild_prompt": "a team of strawberry-headed firefighters in German firefighter uniforms bursting through the kitchen door with a fire hose, water spraying everywhere, smoke in the air",
+   "bewegung_prompt": "",
+   "bewegung": "beben",
+   "sounds": [
+    {
+     "effekt": "wasser",
+     "wann": "ende"
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "typ": "still",
+   "beschreibung": "Der Feuerwehrmann bleibt stehen, schnuppert am Spieß und schließt genießerisch die Augen.",
+   "zeilen": [
+    {
+     "wer": "FEUER",
+     "text": "Moment … riecht das hier nach Döner?",
+     "gefuehl": "neutral"
+    }
+   ],
+   "figuren": [
+    "FEUER"
+   ],
+   "bild_prompt": "close-up of the firefighter stopping in the smoky kitchen, sniffing the air next to the rotating toast tower, eyes half closed in pure bliss",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 16,
+   "typ": "clip",
+   "beschreibung": "Die ganze Feuerwehr sitzt am Küchentisch, isst Mamas Döner und weint vor Glück.",
+   "zeilen": [],
+   "figuren": [
+    "FEUER",
+    "MAMA"
+   ],
+   "bild_prompt": "the strawberry-headed firefighters sitting around the wet kitchen table in their uniforms, eating giant wraps, tears of joy running down their faces, Mama serving more",
+   "bewegung_prompt": "The firefighters take big bites in slow motion, tears of joy, one gives a thumbs up. Slow motion.",
+   "bewegung": "raus",
+   "dauer_ohne_text": 3.2,
+   "sounds": [
+    {
+     "effekt": "engel",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "typ": "still",
+   "beschreibung": "Totale auf die Straße: Bennis Kumpel steht ganz vorne in einer endlosen Schlange vor Bennis Haus. Gegenüber ist der echte Dönerladen leer.",
+   "zeilen": [
+    {
+     "wer": "KUMPEL",
+     "text": "Dicker, deine Mama macht den besten Döner der Stadt.",
+     "gefuehl": "neutral",
+     "aussprache": "Dicka, deine Mama macht den besten Döner der Stadt."
+    }
+   ],
+   "figuren": [
+    "KUMPEL"
+   ],
+   "bild_prompt": "wide shot of a suburban street at golden hour, Benni's best friend standing first in an endless queue of strawberry-headed people lined up in front of a family house with a cardboard sign \"MAMAS DÖNER\" above the door, across the street a real kebab shop is completely empty",
+   "bewegung_prompt": "",
+   "bewegung": "rechts",
+   "sounds": []
+  },
+  {
+   "nr": 18,
+   "typ": "still",
+   "beschreibung": "Der Dönermann steht hinter seiner leeren Theke und weint in seine Schürze.",
+   "zeilen": [
+    {
+     "wer": "DOENER",
+     "text": "Zwanzig Jahre … und dann kommt so eine Mama mit Bügelbrett.",
+     "gefuehl": "weinend"
+    }
+   ],
+   "figuren": [
+    "DOENER"
+   ],
+   "bild_prompt": "the kebab shop owner standing alone behind the counter of his empty kebab shop, crying into his apron, rotating kebab spit behind him, sad lonely lighting",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": [
+    {
+     "effekt": "geige",
+     "wann": "start"
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "typ": "still",
+   "beschreibung": "Benni steht jetzt mit Schürze und Haarnetz hinter dem Bügelbrett und arbeitet, völlig fertig.",
+   "zeilen": [
+    {
+     "wer": "BENNI",
+     "text": "Mama, krieg ich wenigstens einen Döner?",
+     "gefuehl": "muede"
+    }
+   ],
+   "figuren": [
+    "BENNI"
+   ],
+   "bild_prompt": "Benni wearing an apron and a hairnet over his strawberry leaves, working exhausted behind the ironing board counter, long queue of customers in the background",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 20,
+   "typ": "still",
+   "beschreibung": "Mama dreht sich um, völlig ausdruckslos.",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Wir haben Döner zu Hause.",
+     "gefuehl": "trocken"
+    },
+    {
+     "wer": "BENNI",
+     "text": "WIR SIND ZU HAUSE!",
+     "gefuehl": "schreien",
+     "pause_davor": 0.7
+    }
+   ],
+   "figuren": [
+    "MAMA",
+    "BENNI"
+   ],
+   "bild_prompt": "Mama turning around with a completely deadpan expression, Benni in the background screaming in frustration with both hands on his head",
+   "bewegung_prompt": "",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "nach1"
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "typ": "still",
+   "beschreibung": "Benni flüstert in die Kamera.",
+   "zeilen": [
+    {
+     "wer": "BENNI",
+     "text": "Mama … können wir Pizza bestellen?",
+     "gefuehl": "fluestern"
+    }
+   ],
+   "figuren": [
+    "BENNI"
+   ],
+   "bild_prompt": "close-up of Benni whispering carefully towards the camera, nervous side glance, dim evening light",
+   "bewegung_prompt": "",
+   "bewegung": "rein",
+   "sounds": []
+  },
+  {
+   "nr": 22,
+   "typ": "clip",
+   "beschreibung": "Mamas Augen leuchten wieder rot, hinter ihr öffnet sich das Kellertor im Nebel. Einblendung „Teil 2?“.",
+   "zeilen": [
+    {
+     "wer": "MAMA",
+     "text": "Wir haben Pizza zu Hause.",
+     "gefuehl": "boese"
+    }
+   ],
+   "figuren": [
+    "MAMA"
+   ],
+   "bild_prompt": "Mama standing in front of a basement door that opens behind her with fog and red light pouring out, her eyes glowing red, ominous villain pose",
+   "bewegung_prompt": "The basement door creaks open behind her, fog and red light pour out, her eyes flare up. Slow push-in.",
+   "bewegung": "stoss",
+   "sounds": [
+    {
+     "effekt": "boom",
+     "wann": "start"
+    }
+   ],
+   "einblendung": "TEIL 2?"
+  }
+ ],
+ "_hilfe": {
+  "bewegung": "rein, raus, hoch, rechts, stoss, zittern, beben",
+  "gefuehl": "neutral, muede, wuetend, schreien, fluestern, ueberrascht, boese, weinend, trocken",
+  "sounds.wann": "start, ende, zeileN (Beginn von Zeile N) oder nachN (Ende von Zeile N)",
+  "bilder": "bilder/szene_01.png bis szene_22.png (auch .jpg); echte Clips als bilder/szene_05.mp4",
+  "aussprache": "optional pro Zeile: so wird es gesprochen, wenn die Stimme ein Wort falsch ausspricht (Untertitel bleibt text)",
+  "pause_davor": "optional pro Zeile: zusätzliche Sekunden Pause vor dieser Zeile"
+ }
+}

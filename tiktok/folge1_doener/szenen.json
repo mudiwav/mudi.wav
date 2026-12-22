@@ -57,7 +57,8 @@
    "bild_prompt": "Benni pressing his face against a living room window at dusk, drooling, looking longingly across the street at a small kebab shop with a glowing neon sign reading \"DÖNER\"",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, face pressed against living room window, drooling, kebab shop with glowing neon sign across the street at dusk"
   },
   {
    "nr": 2,
@@ -76,7 +77,8 @@
    "bild_prompt": "Mama sitting calmly at the kitchen table scrolling on her phone, not looking up, completely unbothered, ordinary German kitchen",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse, sitting at kitchen table scrolling her phone, bored unbothered face"
   },
   {
    "nr": 3,
@@ -100,7 +102,8 @@
      "effekt": "bruh",
      "wann": "ende"
     }
-   ]
+   ],
+   "sd_prompt": "teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, holding open an empty fridge with one slice of toast inside, deadpan face, blue fridge light"
   },
   {
    "nr": 4,
@@ -124,7 +127,8 @@
      "effekt": "boom",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "close up, woman with a strawberry face and wavy green leaf hair, cream floral blouse, glowing red evil eyes, sinister smile, dark dramatic lighting"
   },
   {
    "nr": 5,
@@ -143,7 +147,8 @@
      "effekt": "episch",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse wearing a welding mask, welding in a dark basement workshop, bright sparks flying, old exercise bike"
   },
   {
    "nr": 6,
@@ -157,7 +162,8 @@
    "bewegung_prompt": "",
    "bewegung": "hoch",
    "dauer_ohne_text": 3.0,
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse on a ladder stacking toast slices onto a tall vertical spit, huge kebab tower made of toast, basement"
   },
   {
    "nr": 7,
@@ -176,7 +182,8 @@
    "bild_prompt": "Papa pedalling an old exercise bike, a rubber belt connects the bike to a rotating vertical tower of toast slices, a hairdryer taped to a broom blows hot air at it, basement",
    "bewegung_prompt": "Papa pedals steadily, the toast tower rotates, the hairdryer blows, crumbs fly. Static camera.",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "man with a strawberry head and short grey hair, light blue shirt, pedaling an exercise bike connected by a belt to a rotating tower of toast, sweating, basement"
   },
   {
    "nr": 8,
@@ -200,7 +207,8 @@
      "effekt": "ding",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse, paper cap and apron, standing behind an ironing board used as a kebab counter, serious face, toast kebab spit behind her"
   },
   {
    "nr": 9,
@@ -219,7 +227,8 @@
    "bild_prompt": "Benni standing in front of the ironing board counter, shoulders dropped, defeated tired face, shrugging",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, standing defeated and shrugging, tired face, kitchen"
   },
   {
    "nr": 10,
@@ -238,7 +247,8 @@
      "effekt": "trimmer",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse, cutting a tower of toast with an electric hedge trimmer, crumbs flying everywhere, action shot"
   },
   {
    "nr": 11,
@@ -258,7 +268,8 @@
      "effekt": "zischen",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse, pouring a whole sack of red chili peppers onto a giant wrap, one chili on fire, kitchen"
   },
   {
    "nr": 12,
@@ -278,7 +289,8 @@
    "bild_prompt": "Benni holding a gigantic dripping wrap rolled in a pancake, red sauce leaking, already sweating nervously, Mama behind him with arms crossed and a proud nod",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, holding a gigantic dripping wrap, sweating nervously, kitchen"
   },
   {
    "nr": 13,
@@ -297,7 +309,8 @@
      "effekt": "feuer",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, breathing a huge stream of fire like a dragon across the kitchen, curtains on fire, chaos"
   },
   {
    "nr": 14,
@@ -322,7 +335,8 @@
      "effekt": "wasser",
      "wann": "ende"
     }
-   ]
+   ],
+   "sd_prompt": "firefighters with strawberry heads and yellow helmets bursting into a kitchen with a fire hose, water spraying, smoke"
   },
   {
    "nr": 15,
@@ -341,7 +355,8 @@
    "bild_prompt": "close-up of the firefighter stopping in the smoky kitchen, sniffing the air next to the rotating toast tower, eyes half closed in pure bliss",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "close up, firefighter with a strawberry head, yellow helmet, sniffing the air with eyes closed in bliss, smoky kitchen"
   },
   {
    "nr": 16,
@@ -361,7 +376,8 @@
      "effekt": "engel",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "firefighters with strawberry heads sitting at a kitchen table eating huge wraps, tears of joy, thumbs up"
   },
   {
    "nr": 17,
@@ -381,7 +397,8 @@
    "bild_prompt": "wide shot of a suburban street at golden hour, Benni's best friend standing first in an endless queue of strawberry-headed people lined up in front of a family house with a cardboard sign \"MAMAS DÖNER\" above the door, across the street a real kebab shop is completely empty",
    "bewegung_prompt": "",
    "bewegung": "rechts",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "long queue of people with strawberry heads in front of a suburban house at golden hour, teen with black backwards cap and grey hoodie first in line"
   },
   {
    "nr": 18,
@@ -405,7 +422,8 @@
      "effekt": "geige",
      "wann": "start"
     }
-   ]
+   ],
+   "sd_prompt": "sad man with a strawberry head and thick black moustache, white apron, crying alone behind the counter of an empty kebab shop"
   },
   {
    "nr": 19,
@@ -424,7 +442,8 @@
    "bild_prompt": "Benni wearing an apron and a hairnet over his strawberry leaves, working exhausted behind the ironing board counter, long queue of customers in the background",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, wearing an apron and hairnet, exhausted, serving behind an ironing board counter, long line of customers"
   },
   {
    "nr": 20,
@@ -455,7 +474,8 @@
      "effekt": "boom",
      "wann": "nach1"
     }
-   ]
+   ],
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse, turning around with a completely blank deadpan expression, kitchen"
   },
   {
    "nr": 21,
@@ -474,7 +494,8 @@
    "bild_prompt": "close-up of Benni whispering carefully towards the camera, nervous side glance, dim evening light",
    "bewegung_prompt": "",
    "bewegung": "rein",
-   "sounds": []
+   "sounds": [],
+   "sd_prompt": "close up, teen boy with a giant strawberry for a head, green leaves on top, navy blue hoodie, whispering secretly to the camera, nervous side glance, dim evening light"
   },
   {
    "nr": 22,
@@ -499,7 +520,8 @@
      "wann": "start"
     }
    ],
-   "einblendung": "TEIL 2?"
+   "einblendung": "TEIL 2?",
+   "sd_prompt": "woman with a strawberry face and wavy green leaf hair, cream floral blouse, glowing red eyes, standing in front of an open basement door with red light and fog, villain pose"
   }
  ],
  "_hilfe": {
@@ -509,5 +531,6 @@
   "bilder": "bilder/szene_01.png bis szene_22.png (auch .jpg); echte Clips als bilder/szene_05.mp4",
   "aussprache": "optional pro Zeile: so wird es gesprochen, wenn die Stimme ein Wort falsch ausspricht (Untertitel bleibt text)",
   "pause_davor": "optional pro Zeile: zusätzliche Sekunden Pause vor dieser Zeile"
- }
+ },
+ "sd_stil": "3d pixar style render, cute cartoon character, glossy red strawberry skin with yellow seeds, warm cinematic lighting, highly detailed"
 }

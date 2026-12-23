@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FADEN – Vier Design-Entwürfe</title>
+  <meta name="claude:search" content="Übersicht über vier Website-Entwürfe für einen fiktiven Friseursalon namens FADEN in Krefeld. Jeder Entwurf ist eine klickbare Startseite mit Öffnungszeiten, Preisen, Team, Buchungsvorschau und Umschaltung Deutsch/Englisch. Dunkle und helle Varianten mit Messing-Akzenten, edlen Serifen- und Groteskschriften und dezenten Animationen. Friseur-Website, Salon-Webdesign, Moodboard zur Auswahl.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="shared/base.css">
+  <style>
+    :root { --bg: #11100e; --surface: #181715; --fg: #ece6db; --muted: #9a948a; --line: rgba(236, 230, 219, 0.14); --accent: #c4a46c; --accent-fg: #11100e; --font-display: "Imbue", serif; --font-body: "Hanken Grotesk", system-ui, sans-serif; --radius: 4px; }
+    body { padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem); }
+    header { max-width: 60rem; margin-bottom: 3.5rem; }
+    .k { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 0.95; margin: 0.8rem 0 1.2rem; }
+    header p { color: var(--muted); max-width: 44rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
+    .card { display: flex; flex-direction: column; text-decoration: none; border: 1px solid var(--line); background: var(--surface); transition: border-color 0.3s, transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1); }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .swatch { display: flex; height: 120px; }
+    .swatch i { flex: 1; }
+    .card__body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+    .num { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--accent); }
+    .card h2 { font-size: 2.1rem; font-weight: 400; line-height: 1; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .meta { font-size: 0.78rem; color: var(--fg); margin-top: auto; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+    .go { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.82rem; max-width: 50rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="k">FADEN · Salon für Haar · Krefeld</p>
+    <h1>Vier Entwürfe zur Auswahl</h1>
+    <p>Alle vier nutzen dieselben echten Inhalte und Funktionen: Live-Öffnungsstatus, Öffnungszeiten mit NRW-Feiertagen und Betriebsferien, Leistungen mit Kategorie-Wechsel, Team, Buchungsvorschau mit 10 % Online-Rabatt und Umschaltung Deutsch/Englisch. Unterschiedlich sind Gestaltung, Schriften und Animationen.</p>
+  </header>
+  <main class="grid">
+    <a class="card" href="entwurf-1-messing/index.html">
+      <div class="swatch" aria-hidden="true"><i style="background:#100f0d"></i><i style="background:#171512"></i><i style="background:#c4a46c"></i><i style="background:#eee7da"></i></div>
+      <div class="card__body">
+        <span class="num">ENTWURF 1</span>
+        <h2 style="font-family:'Imbue',serif">Messing</h2>
+        <p>Dunkel und warm, feine Messing-Linien, Torbogen-Formen, ein drehendes Rabatt-Siegel. Ruhig, edel, klassisch-luxuriös.</p>
+        <p class="meta">Schriften: Imbue + Hanken Grotesk</p>
+        <span class="go">Ansehen →</span>
+      </div>
+    </a>
+    <a class="card" href="entwurf-2-kontrast/index.html">
+      <div class="swatch" aria-hidden="true"><i style="background:#0c0c0b"></i><i style="background:#f1eee7"></i><i style="background:#b89558"></i><i style="background:#0c0c0b"></i></div>
+      <div class="card__body">
+        <span class="num">ENTWURF 2</span>
+        <h2 style="font-family:'Anybody',sans-serif;font-stretch:140%;font-weight:300;text-transform:uppercase;font-size:1.7rem">Kontrast</h2>
+        <p>Schwarz und Papier im Wechsel, extrabreite Schrift mit kursiven Akzenten, Laufband, Raster ändert sich je Kategorie. Mode-Magazin, am jüngsten.</p>
+        <p class="meta">Schriften: Anybody + Libre Caslon (kursiv)</p>
+        <span class="go">Ansehen →</span>
+      </div>
+    </a>
+    <a class="card" href="entwurf-3-nachtsalon/index.html">
+      <div class="swatch" aria-hidden="true"><i style="background:#0e1214"></i><i style="background:#141a1d"></i><i style="background:#d8c3a0"></i><i style="background:#ebe5da"></i></div>
+      <div class="card__body">
+        <span class="num">ENTWURF 3</span>
+        <h2 style="font-family:'Italiana',serif">Nachtsalon</h2>
+        <p>Nachtblau und Champagner, Logo mittig wie im Boutique-Hotel, runder Spiegel, Preise als edle Menükarte, Buchen-Leiste am Handy.</p>
+        <p class="meta">Schriften: Italiana + Tenor Sans</p>
+        <span class="go">Ansehen →</span>
+      </div>
+    </a>
+    <a class="card" href="entwurf-4-atelier/index.html">
+      <div class="swatch" aria-hidden="true"><i style="background:#f3eee5"></i><i style="background:#faf7f1"></i><i style="background:#1b1916"></i><i style="background:#946f31"></i></div>
+      <div class="card__body">
+        <span class="num">ENTWURF 4</span>
+        <h2 style="font-family:'Gilda Display',serif">Atelier</h2>
+        <p>Die helle Alternative: Elfenbein, Tinte, Messing. Die Bildfläche verwandelt ihre Form je nach Kategorie (Bogen, Rechteck, Kreis).</p>
+        <p class="meta">Schriften: Gilda Display + Familjen Grotesk</p>
+        <span class="go">Ansehen →</span>
+      </div>
+    </a>
+  </main>
+  <footer>Konzeptentwurf – FADEN ist ein fiktiver Salon. Alle Namen, Preise und Kontaktdaten sind ausgedacht. Grafiken sind selbst erzeugt, keine fremden Fotos oder Texte.</footer>
+</body>
+</html>

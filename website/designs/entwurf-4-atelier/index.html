@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FADEN – Salon für Haar in Krefeld · Entwurf 4 „Atelier“</title>
+  <meta name="description" content="FADEN – Friseursalon für Damen und Herren in Krefeld. Schnitt, Farbe, Bart. Preise, Öffnungszeiten und Online-Termine. (Konzeptentwurf, fiktiver Salon)">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3eee5">
+  <link rel="preload" href="../shared/fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-t="skip">Zum Inhalt springen</a>
+
+  <div class="topline">
+    <p data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>…</span></p>
+    <p class="topline__offer" data-t="offer">−10 % bei Online-Buchung</p>
+    <button type="button" class="lang-btn" data-lang-toggle aria-label="Read in English">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.6 4.2 2.6 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.4 5.7 5.4 8S6 12.5 8 14.5"/></svg>
+      <span data-lang-label>EN</span>
+    </button>
+  </div>
+
+  <header class="site-head">
+    <a class="logo" href="#top" aria-label="FADEN – Startseite"><span class="logo__word">Faden</span><span class="logo__sub" data-t="tagline">Salon für Haar · Krefeld</span></a>
+    <nav class="site-nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen" data-t="nav.services">Leistungen</a>
+      <a href="#team" data-t="nav.team">Team</a>
+      <a href="#zeiten" data-t="nav.hours">Öffnungszeiten</a>
+      <a href="#besuch" data-t="nav.contact">Kontakt</a>
+    </nav>
+    <button type="button" class="btn btn--ink head-book" data-book-open><span data-t="cta.book">Termin buchen</span></button>
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav"><span data-nav-label>Menü</span></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="label">N° 01 — <span data-t="tagline">Salon für Haar · Krefeld</span></p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="mask"><span data-t="hero.title.a">Dein Schnitt.</span></span>
+          <span class="mask mask--accent"><span data-t="hero.title.b">Dein Wochenende.</span></span>
+        </h1>
+        <p class="hero__lead" data-t="hero.lead">Präzise Schnitte, ehrliche Farbe und Bartpflege mit Ruhe.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--ink" data-book-open><span data-t="cta.book">Termin buchen</span><span aria-hidden="true">→</span></button>
+          <a class="u-link" href="#leistungen" data-t="cta.prices">Preise ansehen</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="plate plate--hero">
+          <svg data-threads data-count="24" data-seed="5" data-spread="1"></svg>
+        </div>
+        <div class="today-card">
+          <p class="today-card__label" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text></span></p>
+          <p class="today-card__hours" data-today>Heute</p>
+          <button type="button" class="u-link" data-book-open data-t="cta.book">Termin buchen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="leistungen" aria-labelledby="svc-title">
+      <div class="sec-head" data-reveal>
+        <p class="label">N° 02 — <span data-t="services.kicker">Leistungen &amp; Preise</span></p>
+        <h2 class="h2" id="svc-title" data-t="services.title">Was wir machen</h2>
+        <p class="sec-head__lead" data-t="services.lead">Faire Preise, klare Dauer.</p>
+      </div>
+      <div class="svc-wrap" data-services>
+        <div class="svc-visual" aria-hidden="true">
+          <div class="morph">
+            <svg data-threads data-count="16" data-seed="9" data-spread="1.3"></svg>
+            <div class="morph__text">
+              <span class="morph__index" data-service-index>01</span>
+              <span class="morph__name" data-service-label>Damen</span>
+              <span class="morph__from" data-service-from>ab 29 €</span>
+            </div>
+          </div>
+        </div>
+        <div class="svc-body">
+          <div class="svc-tabs" role="tablist" aria-label="Kategorien" data-service-tabs></div>
+          <ul class="svc-list" id="svc-panel" role="tabpanel" data-service-list></ul>
+          <p class="walkin" data-t="walkin">Ohne Termin? Komm vorbei.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="sec-head sec-head--split" data-reveal>
+        <div>
+          <p class="label">N° 03 — <span data-t="team.kicker">Team</span></p>
+          <h2 class="h2" id="team-title" data-t="team.title">Drei Hände voll Handwerk</h2>
+        </div>
+        <p class="sec-head__lead" data-t="team.lead">Klein genug, dass man dich kennt.</p>
+      </div>
+      <ul class="team-list" data-team data-reveal></ul>
+    </section>
+
+    <section class="info" id="zeiten" aria-labelledby="hours-title">
+      <div class="info__inner">
+        <div class="info__hours" data-reveal>
+          <p class="label">N° 04 — <span data-t="hours.kicker">Öffnungszeiten</span></p>
+          <h2 class="h2" id="hours-title" data-t="hours.title">Wann wir da sind</h2>
+          <p class="info__status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text></span></p>
+          <ul class="hours" data-hours></ul>
+        </div>
+        <div class="info__side" data-reveal style="--d:1">
+          <div class="info__box">
+            <h3 class="h3" data-t="hours.special">Besondere Tage</h3>
+            <ul class="special" data-special></ul>
+          </div>
+          <div class="info__box visit" id="besuch">
+            <h3 class="h3" data-t="visit.title">So findest du uns</h3>
+            <address><span data-contact="street">Samtgasse 7</span><br><span data-contact="city">47798 Krefeld</span></address>
+            <p class="visit__links"><a data-href="phoneHref" href="tel:+492151000000" data-contact="phone">02151 00 00 00</a><a data-href="mailHref" href="#" data-contact="email">hallo@faden-krefeld.example</a></p>
+            <p class="visit__note" data-t="visit.note">Parkhaus in 3 Minuten Entfernung</p>
+            <a class="btn btn--paper" data-href="mapsHref" href="#" target="_blank" rel="noopener"><span data-t="cta.route">Route planen</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta__plate plate" aria-hidden="true"><svg data-threads data-count="14" data-seed="31" data-spread="1.4"></svg></div>
+      <div class="cta__text" data-reveal>
+        <p class="label">N° 05 — <span data-t="book.kicker">Termin</span></p>
+        <h2 class="h2" id="cta-title" data-t="book.title">In zwei Minuten gebucht.</h2>
+        <p class="sec-head__lead" data-t="book.lead">Leistung wählen, Lieblingsfriseur wählen, Uhrzeit wählen. Fertig.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--ink" data-book-open><span data-t="cta.book">Termin buchen</span><span aria-hidden="true">→</span></button>
+          <span class="chip" data-t="offer">−10 % bei Online-Buchung</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__top">
+      <span class="logo__word">Faden</span>
+      <p class="site-foot__links"><a href="#" data-t="footer.imprint">Impressum</a><a href="#" data-t="footer.privacy">Datenschutz</a><span>© <span data-year>2026</span></span></p>
+    </div>
+    <p class="site-foot__demo" data-t="footer.demo">Konzeptentwurf – FADEN ist ein fiktiver Salon.</p>
+  </footer>
+
+  <script src="../shared/content.js"></script>
+  <script src="../shared/threads.js"></script>
+  <script src="../shared/core.js"></script>
+</body>
+</html>

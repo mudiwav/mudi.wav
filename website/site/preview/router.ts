@@ -8,6 +8,7 @@ export type Route = { path: string; search: string; anchor: string };
 let route: Route = { path: "/", search: "", anchor: "" };
 const listeners = new Set<Listener>();
 let renderer: ((r: Route) => Promise<void>) | null = null;
+let shown = false; // ist schon eine Seite gezeichnet?
 
 export const subscribe = (fn: Listener) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const getPath = () => route.path;
@@ -44,7 +45,7 @@ export function pathFor(hash: string): string | null {
 export async function navigate(href: string) {
   const u = new URL(href, "https://faden.preview" + route.path);
   const next: Route = { path: u.pathname.replace(/\/+$/, "") || "/", search: u.search, anchor: decodeURIComponent(u.hash.slice(1)) };
-  if (next.path === route.path && next.search === route.search && next.anchor) {
+  if (shown && next.path === route.path && next.search === route.search && next.anchor) {
     // gleicher Seite, nur Abschnitt: wie ein normaler Anker
     scrollToAnchor(next.anchor, "smooth");
     return;
@@ -59,6 +60,7 @@ export function refresh() {
 /** Wird nach dem Zeichnen der neuen Seite aufgerufen */
 export function committed(next: Route) {
   route = next;
+  shown = true;
   // neue Seite: sofort oben bzw. am Abschnitt (nicht durch die alte Seite gleiten)
   if (next.anchor) scrollToAnchor(next.anchor, "instant");
   else {

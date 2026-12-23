@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { Faq, faqJsonLd } from "@/components/Faq";
 import { BookLink } from "@/components/booking/BookLink";
 import { Seal } from "@/components/Seal";
 import { ServicesTabs } from "@/components/ServicesTabs";
@@ -58,6 +59,7 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(lang)).replace(/</g, "\\u003c") }} />
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__text">
@@ -185,6 +187,8 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <Faq lang={lang} />
 
       <section className="cta" aria-labelledby="cta-title" data-book-zone>
         <Threads count={30} seed={5} spread={1.6} fit="none" />

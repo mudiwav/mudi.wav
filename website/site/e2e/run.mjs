@@ -454,6 +454,25 @@ try {
   activePage = page;
 
   /* ---------------- Admin ---------------- */
+  await check("Häufige Fragen: Fußzeilen-Link, eine Antwort offen, Tastatur", async () => {
+    await page.goto(BASE + "/impressum", { waitUntil: "networkidle" });
+    await page.locator(".site-foot a", { hasText: "Häufige Fragen" }).click();
+    await page.waitForURL(/\/#fragen$/);
+    const items = page.locator("#fragen details");
+    expect(await items.count() === 8, `Anzahl ${await items.count()}`);
+    const openCount = () => page.locator("#fragen details[open]").count();
+    expect(await openCount() === 1 && await items.first().evaluate((d) => d.open), "erste Antwort nicht offen");
+    await items.nth(2).locator("summary").click();
+    expect(await openCount() === 1 && await items.nth(2).evaluate((d) => d.open), "es bleibt mehr als eine Antwort offen");
+    expect((await items.nth(2).locator(".faq__a").innerText()).includes("24"), "Storno-Antwort ohne 24 Stunden");
+    await items.nth(4).locator("summary").focus();
+    await page.keyboard.press("Enter");
+    expect(await items.nth(4).evaluate((d) => d.open), "Tastatur öffnet die Antwort nicht");
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.some((x) => x.includes('"FAQPage"')), "strukturierte Daten fehlen");
+    await page.locator("#fragen").screenshot({ path: path.join(outDir, "desktop-fragen.png") });
+  });
+
   await check("Admin: Anmeldung, Termine, Postausgang, Schließtag anlegen und löschen", async () => {
     await page.goto(BASE + "/admin", { waitUntil: "networkidle" });
     await page.getByLabel("Passwort").fill("falsch");

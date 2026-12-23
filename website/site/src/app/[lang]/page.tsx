@@ -13,6 +13,7 @@ import { pageMeta, siteOrigin } from "@/lib/seo";
 import { berlinNow, weekday } from "@/lib/time";
 import { LiveStatus } from "@/components/LiveStatus";
 import { Looks } from "@/components/Looks";
+import { MobileBookBar } from "@/components/MobileBookBar";
 import { NextSlots } from "@/components/NextSlots";
 import { loadOpenings } from "@/lib/openings";
 
@@ -125,7 +126,7 @@ export default async function Home({ params }: Props) {
                 <p className="member__bio">{m.bio[lang]}</p>
                 <p className="member__days">{t(lang, "team.days", { d: dayList(m.workdays) })}</p>
                 <BookLink lang={lang} stylist={m.id} className="member__book">
-                  {t(lang, "team.book", { n: m.name.split(" ")[0]! })} <span aria-hidden="true">→</span>
+                  {t(lang, "team.book", { n: m.name.split(" ")[0]! })}{"\u00a0"}<span aria-hidden="true">→</span>
                 </BookLink>
               </div>
             </li>
@@ -185,7 +186,7 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      <section className="cta" aria-labelledby="cta-title">
+      <section className="cta" aria-labelledby="cta-title" data-book-zone>
         <Threads count={30} seed={5} spread={1.6} fit="none" />
         <div className="cta__inner" data-reveal>
           <p className="eyebrow">{t(lang, "book.kicker")}</p>
@@ -195,6 +196,8 @@ export default async function Home({ params }: Props) {
           <p className="cta__offer">{t(lang, "offer.long")}</p>
         </div>
       </section>
+
+      <MobileBookBar lang={lang} />
     </>
   );
 }

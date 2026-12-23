@@ -13,16 +13,29 @@ export function SiteEffects() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("js");
-    const onScroll = () => {
-      root.classList.toggle("is-scrolled", window.scrollY > 24);
-      root.style.setProperty("--scroll", Math.min(window.scrollY / window.innerHeight, 1).toFixed(3));
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      root.classList.toggle("is-scrolled", y > 24);
+      root.style.setProperty("--scroll", Math.min(y / window.innerHeight, 1).toFixed(3));
+      root.style.setProperty("--progress", (max > 0 ? Math.min(y / max, 1) : 0).toFixed(4));
     };
-    onScroll();
+    // höchstens einmal pro Bild rechnen
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
+    window.dispatchEvent(new Event("resize"));
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {

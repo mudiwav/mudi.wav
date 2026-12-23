@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -46,12 +47,16 @@ export default async function LangLayout({ children, params }: { children: React
     <html lang={lang} className={fontVars}>
       <body>
         <a className="skip" href="#main">{t(lang, "skip")}</a>
+        <div className="progress" aria-hidden="true" />
         <BookingProvider lang={lang}>
           <SiteHeader
             lang={lang}
             statusSlot={<LiveStatus lang={lang} closures={closures} initialText={statusText(lang, status)} initialOpen={status.open} />}
           />
-          <main id="main">{children}</main>
+          {/* weicher Übergang beim Seitenwechsel (View Transitions; ohne Browser-Unterstützung normal) */}
+          <ViewTransition update="page" default="none">
+            <main id="main">{children}</main>
+          </ViewTransition>
           <SiteFooter lang={lang} />
         </BookingProvider>
         <SiteEffects />

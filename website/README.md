@@ -72,6 +72,12 @@ Playwright (Browser).
   - Schließtage und Sonderöffnungszeiten anlegen und löschen.
   - Postausgang: alle E-Mails mit Versandstatus, „Erneut senden“, Test-Mail und
     HTML-Vorschau.
+- **Auf dem Handy**:
+  - Buchungsleiste unten („Termin buchen · −10 %“ und Anrufen). Sie erscheint nach dem
+    Einstieg und verschwindet bei anderen Buchen-Knöpfen und bei geöffnetem Menü.
+  - Tippflächen mindestens 44 px. Getestet bis 320 px Breite (iPhone SE).
+- **Feinheiten**: Scroll-Fortschrittslinie in Messing, weicher Seitenübergang über View
+  Transitions. Bei „Bewegung reduzieren“ ist beides aus.
 - **Sprachen**: Deutsch unter `/`, Englisch unter `/en`, umschaltbar über den Knopf oben rechts.
 - **Sicherheit**:
   - Content-Security-Policy und Schutz vor Einbettung in fremde Seiten.
@@ -164,7 +170,7 @@ So funktioniert der Versand:
 
 ```bash
 npm run typecheck && npm run lint && npm test   # Typen, Lint, 47 Unit-Tests
-npm run build && npm run test:e2e               # 19 Browser-Prüfungen (Desktop, Tablet, Handy)
+npm run build && npm run test:e2e               # 25 Browser-Prüfungen (Desktop, Tablet, zwei Handys)
 ```
 
 Für die E2E-Tests wird einmalig Chromium gebraucht: `npx playwright install chromium`.

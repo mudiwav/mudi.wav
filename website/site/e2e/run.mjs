@@ -148,9 +148,34 @@ const watch = (page, label) => {
   page.on("pageerror", (e) => consoleErrors.push(`${label}: ${e.message}`));
 };
 
+/**
+ * Kein Element ragt seitlich aus dem Bild. body hat overflow-x: clip, deshalb reicht
+ * scrollWidth nicht – abgeschnittener Text fiele sonst nicht auf. Elemente in
+ * absichtlich wischbaren oder beschnittenen Bereichen (overflow ≠ visible) zählen nicht.
+ */
 async function noOverflow(page) {
   const o = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(o <= 0, `horizontaler Überlauf ${o}px`);
+  const out = await page.evaluate(() => {
+    const W = document.documentElement.clientWidth;
+    const clipped = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        if (getComputedStyle(p).overflowX !== "visible") return true;
+      }
+      return false;
+    };
+    const bad = [];
+    for (const el of document.body.querySelectorAll("*")) {
+      const st = getComputedStyle(el);
+      if (st.position === "fixed" || st.visibility === "hidden" || st.display === "none") continue;
+      if (el.closest("dialog:not([open]), .site-nav, .skip, [aria-hidden='true'], svg")) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if ((r.right > W + 1 || r.left < -1) && !clipped(el)) bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} (${Math.round(r.left)}…${Math.round(r.right)})`);
+    }
+    return bad;
+  });
+  expect(out.length === 0, `ragt aus dem Bild: ${out.slice(0, 4).join(", ")}`);
 }
 
 /** Bucht über die Oberfläche bis zur Bestätigung; gibt die Seite im Erfolgszustand zurück */
@@ -503,7 +528,7 @@ try {
   });
 
   /* ---------------- Tablet & Handy ---------------- */
-  for (const [label, opts] of [["tablet", { viewport: { width: 820, height: 1180 }, hasTouch: true }], ["handy", devices["iPhone 13"]]]) {
+  for (const [label, opts] of [["tablet", { viewport: { width: 820, height: 1180 }, hasTouch: true }], ["handy", devices["iPhone 13"]], ["kleines Handy", devices["iPhone SE"]]]) {
     const ctx = await browser.newContext(opts);
     const p = await ctx.newPage();
     activePage = p;
@@ -546,6 +571,28 @@ try {
       await p.keyboard.press("Escape");
       await p.waitForTimeout(600);
       expect(!(await dlg.evaluate((d) => d.open)), "Escape schließt Panel nicht");
+    });
+    await check(`${label}: Buchungsleiste unten erscheint beim Scrollen und öffnet die Buchung`, async () => {
+      await p.goto(BASE + "/", { waitUntil: "networkidle" });
+      const bar = p.locator(".mbar");
+      const shown = () => bar.evaluate((el) => el.classList.contains("is-visible"));
+      expect(!(await shown()), "Leiste schon oben sichtbar");
+      expect(await bar.getAttribute("inert") !== null, "versteckte Leiste ist bedienbar");
+      await p.evaluate(() => document.getElementById("leistungen").scrollIntoView());
+      await p.waitForFunction(() => document.querySelector(".mbar")?.classList.contains("is-visible"));
+      // Kopfzeilen-Knopf blendet aus (Übergang 0,35 s), damit nur ein Buchen-Knopf sichtbar ist
+      await p.locator(".head-book").waitFor({ state: "hidden", timeout: 3000 });
+      expect((await p.locator(".mbar__call").getAttribute("href")).startsWith("tel:"), "Anruf-Link fehlt");
+      await p.screenshot({ path: path.join(outDir, `${label}-leiste.png`) });
+      await p.locator(".mbar__book").click();
+      const dlg = p.locator("dialog.bk");
+      await dlg.waitFor({ state: "visible" });
+      await p.keyboard.press("Escape");
+      await p.waitForTimeout(600);
+      await p.evaluate(() => document.querySelector(".cta").scrollIntoView());
+      await p.waitForFunction(() => !document.querySelector(".mbar")?.classList.contains("is-visible"));
+      const progress = await p.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--progress")));
+      expect(progress > 0.5, `Fortschrittslinie ${progress}`);
     });
     await ctx.close();
   }

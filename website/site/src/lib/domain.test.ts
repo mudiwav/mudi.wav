@@ -115,7 +115,7 @@ describe("Verfügbarkeit", () => {
   });
   it("rechnet den Online-Rabatt in Cent", () => {
     expect(priceFor(fade)).toEqual({ priceCents: 3200, discountCents: 320, totalCents: 2880 });
-    expect(priceFor(getService("rasur")!)).toEqual({ priceCents: 2600, discountCents: 260, totalCents: 2340 });
+    expect(priceFor(getService("rasur")!)).toEqual({ priceCents: 2400, discountCents: 240, totalCents: 2160 });
   });
 });
 

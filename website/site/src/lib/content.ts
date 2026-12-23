@@ -105,28 +105,28 @@ const s = (
 ): Service => ({ id, cat, price, duration, from, name: { de: de[0], en: en[0] }, desc: { de: de[1], en: en[1] } });
 
 export const SERVICES: Service[] = [
-  s("wsf-kurz", "damen", 45, 45, ["Waschen, Schneiden, Föhnen – kurz", "Beratung, Schnitt und ein Finish, das hält."], ["Wash, cut & blow-dry – short", "Consultation, cut and a finish that lasts."]),
-  s("wsf-lang", "damen", 58, 60, ["Waschen, Schneiden, Föhnen – lang", "Für Längen ab Schulter, inklusive Pflege."], ["Wash, cut & blow-dry – long", "For shoulder length and longer, care included."]),
-  s("styling", "damen", 29, 30, ["Föhnen & Styling", "Glatt, Wellen oder Volumen – fürs Wochenende."], ["Blow-dry & styling", "Sleek, waves or volume – weekend ready."]),
+  s("wsf-kurz", "damen", 49, 45, ["Waschen, Schneiden, Föhnen – kurz", "Beratung, Schnitt und ein Finish, das hält."], ["Wash, cut & blow-dry – short", "Consultation, cut and a finish that lasts."]),
+  s("wsf-lang", "damen", 62, 60, ["Waschen, Schneiden, Föhnen – lang", "Für Längen ab Schulter, inklusive Pflege."], ["Wash, cut & blow-dry – long", "For shoulder length and longer, care included."]),
+  s("styling", "damen", 32, 30, ["Föhnen & Styling", "Glatt, Wellen oder Volumen – fürs Wochenende."], ["Blow-dry & styling", "Sleek, waves or volume – weekend ready."]),
   s("hochstecken", "damen", 49, 45, ["Hochsteckfrisur", "Für Hochzeiten, Abschlussbälle und große Abende."], ["Updo", "For weddings, proms and big nights."], true),
 
   s("herrenschnitt", "herren", 28, 30, ["Haarschnitt", "Waschen, Schnitt, Styling."], ["Haircut", "Wash, cut, styling."]),
   s("fade", "herren", 32, 40, ["Fade / Skin Fade", "Saubere Übergänge, scharfe Konturen."], ["Fade / skin fade", "Clean transitions, sharp lines."]),
-  s("maschine", "herren", 19, 20, ["Maschinenschnitt", "Eine Länge, schnell und exakt."], ["Clipper cut", "One length, quick and precise."]),
+  s("maschine", "herren", 17, 20, ["Maschinenschnitt", "Eine Länge, schnell und exakt."], ["Clipper cut", "One length, quick and precise."]),
   s("schnitt-bart", "herren", 44, 50, ["Haarschnitt + Bart", "Das komplette Paket."], ["Haircut + beard", "The complete package."]),
 
-  s("bart", "bart", 18, 20, ["Bart formen", "Konturen, Länge, Pflegeöl."], ["Beard shaping", "Lines, length, beard oil."]),
-  s("rasur", "bart", 26, 30, ["Nassrasur mit heißem Tuch", "Klassisch mit Klinge und warmem Handtuch."], ["Hot-towel wet shave", "Classic blade shave with a warm towel."]),
+  s("bart", "bart", 19, 20, ["Bart formen", "Konturen, Länge, Pflegeöl."], ["Beard shaping", "Lines, length, beard oil."]),
+  s("rasur", "bart", 24, 30, ["Nassrasur mit heißem Tuch", "Klassisch mit Klinge und warmem Handtuch."], ["Hot-towel wet shave", "Classic blade shave with a warm towel."]),
   s("bart-ritual", "bart", 35, 40, ["Bart-Ritual", "Dampf, Rasur, Maske und Massage."], ["Beard ritual", "Steam, shave, mask and massage."]),
 
-  s("ansatz", "farbe", 49, 60, ["Ansatzfarbe", "Deckend oder ton-in-ton."], ["Root colour", "Full coverage or tone-on-tone."], true),
-  s("straehnen", "farbe", 79, 90, ["Strähnen mit Folie", "Gezielte Lichtreflexe."], ["Foil highlights", "Precise light reflections."], true),
-  s("balayage", "farbe", 129, 150, ["Balayage", "Freihand gemalt, weicher Verlauf."], ["Balayage", "Hand-painted, soft grow-out."], true),
+  s("ansatz", "farbe", 45, 60, ["Ansatzfarbe", "Deckend oder ton-in-ton."], ["Root colour", "Full coverage or tone-on-tone."], true),
+  s("straehnen", "farbe", 69, 90, ["Strähnen mit Folie", "Gezielte Lichtreflexe."], ["Foil highlights", "Precise light reflections."], true),
+  s("balayage", "farbe", 119, 150, ["Balayage", "Freihand gemalt, weicher Verlauf."], ["Balayage", "Hand-painted, soft grow-out."], true),
   s("glossing", "farbe", 35, 30, ["Glossing", "Mehr Glanz, frischer Farbton."], ["Gloss", "More shine, refreshed tone."]),
 
-  s("kopfmassage", "extras", 12, 10, ["Kopfmassage", "Zehn Minuten nur für dich."], ["Scalp massage", "Ten minutes just for you."]),
+  s("kopfmassage", "extras", 10, 10, ["Kopfmassage", "Zehn Minuten nur für dich."], ["Scalp massage", "Ten minutes just for you."]),
   s("brauen", "extras", 10, 10, ["Augenbrauen zupfen", "Saubere Form, natürlich belassen."], ["Eyebrow shaping", "Clean shape, kept natural."]),
-  s("kinder", "extras", 20, 25, ["Kinderhaarschnitt", "Bis 12 Jahre."], ["Kids' haircut", "Up to age 12."]),
+  s("kinder", "extras", 22, 25, ["Kinderhaarschnitt", "Bis 12 Jahre."], ["Kids' haircut", "Up to age 12."]),
 ];
 
 export const TEAM: Stylist[] = [

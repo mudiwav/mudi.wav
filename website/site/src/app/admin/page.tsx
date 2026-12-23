@@ -3,12 +3,13 @@ import { connection } from "next/server";
 import { getService, getStylist, TEAM } from "@/lib/content";
 import { adminPassword, isAdmin } from "@/lib/auth";
 import { bookingCode } from "@/lib/api";
-import { getDb, listBookings, listClosures, listOutbox } from "@/lib/db";
+import { countOutbox, getDb, listBookings, listClosures, listOutbox, type MailStatus } from "@/lib/db";
+import { describeConfig, mailConfig } from "@/lib/mailer";
 import { longDate, shortDate } from "@/lib/format";
 import { money } from "@/lib/i18n";
 import { addDays, berlinNow, isDayKey, toHHMM } from "@/lib/time";
-import { cancelBooking, logout, removeClosure } from "./actions";
-import { ClosureForm, ConfirmSubmit, LoginForm } from "./ui";
+import { cancelBooking, logout, removeClosure, resendMail, sendPendingNow } from "./actions";
+import { ClosureForm, ConfirmSubmit, LoginForm, TestMailForm } from "./ui";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const TABS = [["termine", "Termine"], ["tage", "Schließtage"], ["post", "Postausgang"]] as const;
@@ -41,7 +42,8 @@ export default async function AdminPage({ searchParams }: Props) {
 
   const todays = listBookings(db, now.key, now.key).filter((b) => b.status === "confirmed");
   const week = listBookings(db, now.key, addDays(now.key, 6)).filter((b) => b.status === "confirmed");
-  const outbox = listOutbox(db, 100);
+  const mailCounts = countOutbox(db);
+  const mailProblems = mailCounts.failed;
 
   return (
     <div className="admin-wrap">
@@ -62,28 +64,15 @@ export default async function AdminPage({ searchParams }: Props) {
       <nav className="admin-tabs" aria-label="Bereiche">
         {TABS.map(([k, label]) => (
           <Link key={k} href={`/admin?tab=${k}`} aria-current={tab === k ? "page" : undefined}>
-            {label}{k === "post" && outbox.length ? ` (${outbox.length})` : ""}
+            {label}
+            {k === "post" && mailProblems > 0 && <span className="admin-tabs__badge" aria-label={`${mailProblems} fehlgeschlagen`}>{mailProblems}</span>}
           </Link>
         ))}
       </nav>
 
       {tab === "termine" && <Bookings from={from} to={to} today={now.key} />}
       {tab === "tage" && <Closures today={now.key} />}
-      {tab === "post" && (
-        <section aria-label="Postausgang">
-          <p className="muted admin-note">E-Mails, die an Kund:innen gehen würden. In diesem Konzeptentwurf ist kein Mailserver angeschlossen – deshalb landen sie hier.</p>
-          {outbox.length === 0 && <p className="muted">Noch keine E-Mails.</p>}
-          {outbox.map((m) => (
-            <details className="admin-mail" key={m.id}>
-              <summary>
-                <span>{m.subject}</span>
-                <small>an {m.to} · {new Date(m.createdAt).toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" })}</small>
-              </summary>
-              <pre>{m.body}</pre>
-            </details>
-          ))}
-        </section>
-      )}
+      {tab === "post" && <Outbox />}
     </div>
   );
 }
@@ -176,6 +165,76 @@ function Closures({ today }: { today: string }) {
         <h2 className="admin-sub">Neuer Eintrag</h2>
         <ClosureForm today={today} />
       </div>
+    </section>
+  );
+}
+
+const STATUS_LABEL: Record<MailStatus, string> = {
+  sent: "gesendet", pending: "wartet", sending: "wird gesendet", failed: "fehlgeschlagen", stored: "nur gespeichert",
+};
+const KIND_LABEL: Record<string, string> = { confirmation: "Bestätigung", cancellation: "Absage", notify: "Kopie an Salon", test: "Test", info: "Info" };
+const when = (iso: string) => new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" });
+
+function Outbox() {
+  const db = getDb();
+  const config = mailConfig();
+  const mails = listOutbox(db, 100);
+  const counts = countOutbox(db);
+  const waiting = counts.pending + counts.sending;
+  return (
+    <section aria-label="Postausgang">
+      <div className={`admin-mailcfg${config ? " is-on" : ""}`}>
+        {config ? (
+          <>
+            <p><strong>E-Mail-Versand aktiv</strong> · Absender {config.from}{config.notify ? ` · Kopie an ${config.notify}` : ""}</p>
+            <p className="muted">{describeConfig(config)}{config.replyTo ? ` · Antworten an ${config.replyTo}` : ""}</p>
+            <TestMailForm />
+          </>
+        ) : (
+          <>
+            <p><strong>Kein Mailserver eingerichtet</strong> – E-Mails werden nur hier gespeichert und nicht verschickt.</p>
+            <p className="muted">Zum Einschalten SMTP_HOST, SMTP_USER, SMTP_PASS und MAIL_FROM setzen (siehe README) und den Server neu starten.</p>
+          </>
+        )}
+      </div>
+      <div className="admin-mailstats">
+        <span>{counts.sent} gesendet</span>
+        <span>{waiting} wartend</span>
+        <span className={counts.failed ? "is-bad" : ""}>{counts.failed} fehlgeschlagen</span>
+        <span>{counts.stored} nur gespeichert</span>
+        {config && waiting > 0 && (
+          <form action={sendPendingNow}><button type="submit" className="admin-link">Wartende jetzt senden</button></form>
+        )}
+      </div>
+      {mails.length === 0 && <p className="muted">Noch keine E-Mails.</p>}
+      {mails.map((m) => (
+        <details className="admin-mail" key={m.id}>
+          <summary>
+            <span className="admin-mail__top">
+              <span>{m.subject}</span>
+              <span className={`admin-badge admin-badge--${m.status}`}>{STATUS_LABEL[m.status]}</span>
+            </span>
+            <small>
+              {KIND_LABEL[m.kind] ?? m.kind} an {m.to} · erstellt {when(m.createdAt)}
+              {m.sentAt && <> · gesendet {when(m.sentAt)}</>}
+              {m.attempts > 0 && m.status !== "sent" && <> · {m.attempts} Versuch{m.attempts > 1 ? "e" : ""}</>}
+              {m.status === "pending" && m.nextAttemptAt && m.attempts > 0 && <> · nächster Versuch {when(m.nextAttemptAt)}</>}
+            </small>
+            {m.lastError && m.status !== "sent" && <small className="admin-mail__err">Fehler: {m.lastError}</small>}
+          </summary>
+          <div className="admin-mail__actions">
+            {m.html && <a className="admin-link" href={`/admin/mail/${m.id}`} target="_blank" rel="noopener">Als E-Mail ansehen ↗</a>}
+            {m.ics && <span className="muted">mit Kalender-Anhang (termin.ics)</span>}
+            {config && (m.status === "failed" || m.status === "stored") && (
+              <form action={resendMail}>
+                <input type="hidden" name="id" value={m.id} />
+                <button type="submit" className="admin-link">{m.status === "stored" ? "Jetzt senden" : "Erneut senden"}</button>
+              </form>
+            )}
+          </div>
+          <pre>{m.body}</pre>
+        </details>
+      ))}
     </section>
   );
 }

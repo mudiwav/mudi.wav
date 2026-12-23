@@ -4,7 +4,10 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { checkPassword, endSession, isAdmin, startSession, adminPassword } from "@/lib/auth";
 import { cancelBySalon } from "@/lib/booking";
-import { addClosure, deleteClosure, getBookingById, getDb } from "@/lib/db";
+import { addClosure, deleteClosure, getBookingById, getDb, requeueMail } from "@/lib/db";
+import { enqueueTestMail } from "@/lib/mail";
+import { deliverDue, deliverNow, mailConfig, smtpSender } from "@/lib/mailer";
+import { EMAIL_RE } from "@/lib/validation";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
 import { diffDays, isDayKey, isHHMM, toMin } from "@/lib/time";
 
@@ -63,5 +66,32 @@ export async function removeClosure(form: FormData) {
   if (!(await isAdmin())) return;
   const id = Number(form.get("id"));
   if (Number.isInteger(id)) deleteClosure(getDb(), id);
+  revalidatePath("/admin");
+}
+
+/* ---------- E-Mail ---------- */
+export async function sendTestMail(_prev: FormState, form: FormData): Promise<FormState> {
+  if (!(await isAdmin())) return { error: "Bitte neu anmelden." };
+  if (!mailConfig()) return { error: "Kein Mailserver eingerichtet (SMTP_HOST und MAIL_FROM fehlen)." };
+  const to = String(form.get("to") ?? "").trim().toLowerCase();
+  if (!EMAIL_RE.test(to) || to.length > 120) return { error: "Bitte eine gültige E-Mail-Adresse angeben." };
+  const db = getDb();
+  const result = await deliverNow(db, enqueueTestMail(db, to));
+  revalidatePath("/admin");
+  return result.ok ? { ok: `Test-E-Mail an ${to} wurde verschickt.` } : { error: `Versand fehlgeschlagen: ${result.error}` };
+}
+
+export async function resendMail(form: FormData) {
+  if (!(await isAdmin())) return;
+  const id = Number(form.get("id"));
+  const db = getDb();
+  if (Number.isInteger(id) && mailConfig() && requeueMail(db, id)) await deliverNow(db, id);
+  revalidatePath("/admin");
+}
+
+export async function sendPendingNow() {
+  if (!(await isAdmin())) return;
+  const c = mailConfig();
+  if (c) await deliverDue(getDb(), smtpSender(c), c, Date.now() + 24 * 3600_000); // auch geplante Wiederholungen sofort
   revalidatePath("/admin");
 }

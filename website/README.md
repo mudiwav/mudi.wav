@@ -53,14 +53,14 @@ Playwright (Browser).
     Schließtagen und bestehenden Terminen.
   - Doppelbuchungen sind ausgeschlossen, weil der Server die Verfügbarkeit in einer
     Schreib-Transaktion noch einmal prüft.
-  - 10 % Online-Rabatt, Buchungscode, Bestätigung per E-Mail.
+  - 10 % Online-Rabatt, Buchungscode, Bestätigung per E-Mail mit Kalender-Anhang.
 - **Termin verwalten**: über einen geheimen Link `/termin/<token>`. Online stornieren geht
   bis 24 Stunden vorher, danach zeigt die Seite einen Hinweis, dass man anrufen soll.
 - **Admin-Bereich** `/admin`:
   - Termine (14-Tage-Ansicht, Salon kann absagen).
   - Schließtage und Sonderöffnungszeiten anlegen und löschen.
-  - Postausgang: Weil kein Mailserver angeschlossen ist, werden E-Mails hier gespeichert
-    statt verschickt.
+  - Postausgang: alle E-Mails mit Versandstatus, „Erneut senden“, Test-Mail und
+    HTML-Vorschau.
 - **Sprachen**: Deutsch unter `/`, Englisch unter `/en`, umschaltbar über den Knopf oben rechts.
 - **Sicherheit**:
   - Content-Security-Policy und Schutz vor Einbettung in fremde Seiten.
@@ -90,15 +90,52 @@ npm run build && npm start
 Die Datenbank wird beim ersten Start unter `data/faden.db` angelegt. Node gibt dabei den
 Hinweis „SQLite is an experimental feature“ aus. Der ist harmlos.
 
+### E-Mail-Versand einrichten
+
+Die Website verschickt E-Mails über SMTP. Das geht mit jedem normalen Mail-Postfach
+(z. B. IONOS, Strato, All-Inkl, Mailbox.org, Google Workspace) oder einem Versanddienst.
+Die Zugangsdaten stehen beim Anbieter meist unter „SMTP“ oder „Postausgangsserver“.
+In `.env.local` eintragen:
+
+```bash
+SMTP_HOST=smtp.dein-anbieter.de
+SMTP_PORT=587
+SMTP_USER=termine@deine-domain.de
+SMTP_PASS=dein-passwort
+MAIL_FROM="FADEN Krefeld <termine@deine-domain.de>"
+MAIL_NOTIFY=team@deine-domain.de      # optional: Kopie jeder Buchung an den Salon
+SITE_URL=https://deine-domain.de      # wichtig: daraus entstehen die Links in den Mails
+```
+
+Danach den Server neu starten. Unter `/admin` → Postausgang mit „Test senden“ prüfen.
+
+So funktioniert der Versand:
+
+- **Bestätigung** an die Kundin oder den Kunden: HTML- und Textfassung, Link zum Verwalten,
+  Kalender-Anhang (`.ics`) mit Erinnerung 2 Stunden vorher.
+- **Absage** (durch Kund:in oder Salon): Diese Mail entfernt den Termin auch aus dem Kalender.
+- **Kopie an den Salon** bei neuen Buchungen und Online-Stornierungen, wenn `MAIL_NOTIFY`
+  gesetzt ist.
+- Jede Mail wird **zuerst im Postausgang gespeichert** und dann im Hintergrund verschickt.
+  - Ist der Mailserver kurz nicht erreichbar, versucht der Server es nach 1, 5, 15 und
+    60 Minuten erneut.
+  - Danach gilt die Mail als „fehlgeschlagen“ und lässt sich im Admin erneut senden.
+  - Eine Buchung scheitert also nie an einem Mailproblem.
+- Ohne SMTP-Einstellungen werden Mails nur gespeichert. Das ist praktisch für Vorführungen.
+- Passwörter erscheinen nie in Fehlermeldungen. Unverschlüsselter Versand ist nur zu einem
+  Mailserver auf demselben Rechner erlaubt.
+
 ### Prüfen
 
 ```bash
-npm run typecheck && npm run lint && npm test   # Typen, Lint, 31 Unit-Tests
+npm run typecheck && npm run lint && npm test   # Typen, Lint, 40 Unit-Tests
 npm run build && npm run test:e2e               # 17 Browser-Prüfungen (Desktop, Tablet, Handy)
 ```
 
 Für die E2E-Tests wird einmalig Chromium gebraucht: `npx playwright install chromium`.
-Der Test startet den Server selbst mit einer leeren Test-Datenbank. Screenshots landen in `e2e/out/`.
+Der Test startet den Server selbst, mit einer leeren Test-Datenbank und einem lokalen
+SMTP-Testserver. Darüber prüft er, ob die E-Mails wirklich verschickt werden.
+Screenshots landen in `e2e/out/`.
 
 ### Wo was liegt
 
@@ -107,7 +144,8 @@ Der Test startet den Server selbst mit einer leeren Test-Datenbank. Screenshots 
 | `src/lib/content.ts` | Preise, Leistungen, Team, Öffnungszeiten, Startwerte für Schließtage |
 | `src/lib/i18n.ts` | alle Texte (DE/EN) |
 | `src/lib/schedule.ts`, `availability.ts`, `time.ts` | Öffnungszeiten, Feiertage, freie Zeiten |
-| `src/lib/db.ts`, `booking.ts`, `mail.ts` | Datenbank, Buchen/Stornieren, E-Mails |
+| `src/lib/db.ts`, `booking.ts` | Datenbank, Buchen/Stornieren |
+| `src/lib/mail.ts`, `mailer.ts`, `ics.ts` | E-Mail-Inhalte, SMTP-Versand mit Wiederholung, Kalender-Anhang |
 | `src/app/[lang]/` | öffentliche Seiten |
 | `src/app/admin/` | Admin-Bereich |
 | `src/app/api/` | Schnittstellen für Kalender, Uhrzeiten, Buchen, Stornieren |

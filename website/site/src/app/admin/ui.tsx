@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { createClosure, login, type FormState } from "./actions";
+import { createClosure, login, sendTestMail, type FormState } from "./actions";
 
 function Submit({ children, className = "btn btn--solid" }: { children: React.ReactNode; className?: string }) {
   const { pending } = useFormStatus();
@@ -70,6 +70,21 @@ export function ClosureForm({ today }: { today: string }) {
         {state?.error && <p className="alert" role="alert">{state.error}</p>}
         {state?.ok && !pending && <p className="admin-ok" role="status">{state.ok}</p>}
       </div>
+    </form>
+  );
+}
+
+export function TestMailForm() {
+  const [state, action, pending] = useActionState<FormState, FormData>(sendTestMail, undefined);
+  return (
+    <form action={action} className="admin-testmail">
+      <div className="field">
+        <label htmlFor="t-to">Test-E-Mail senden an</label>
+        <input id="t-to" name="to" type="email" required maxLength={120} placeholder="name@beispiel.de" autoComplete="email" />
+      </div>
+      <button type="submit" className="btn btn--line" disabled={pending} aria-busy={pending}>{pending ? "Wird gesendet …" : "Test senden"}</button>
+      {state?.error && <p className="alert admin-testmail__msg" role="alert">{state.error}</p>}
+      {state?.ok && <p className="admin-ok admin-testmail__msg" role="status">{state.ok}</p>}
     </form>
   );
 }

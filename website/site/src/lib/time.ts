@@ -43,6 +43,17 @@ export function berlinNow(at: Date = new Date()): Now {
   return { key: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
 }
 
+/** Krefelder Ortszeit (Tag + Minuten) als echter Zeitpunkt – berücksichtigt Sommer-/Winterzeit */
+export function berlinToUtc(key: DayKey, minutes: number): Date {
+  const naive = dateOf(key).getTime() + minutes * 60_000;
+  for (const offset of [60, 120]) {
+    const d = new Date(naive - offset * 60_000);
+    const back = berlinNow(d);
+    if (back.key === key && back.minutes === minutes) return d;
+  }
+  return new Date(naive - 60 * 60_000); // nicht existierende Zeit bei Zeitumstellung
+}
+
 /** Ostersonntag nach dem anonymen gregorianischen Algorithmus */
 export function easter(y: number): DayKey {
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;

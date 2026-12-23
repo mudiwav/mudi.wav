@@ -55,6 +55,16 @@ const MIGRATIONS: string[] = [
      booking_id INTEGER,
      created_at TEXT NOT NULL
    );`,
+  // 2: echter Versand – Status, Wiederholungen, HTML-Fassung und Kalender-Anhang
+  `ALTER TABLE outbox ADD COLUMN kind TEXT NOT NULL DEFAULT 'info';
+   ALTER TABLE outbox ADD COLUMN html TEXT;
+   ALTER TABLE outbox ADD COLUMN ics TEXT;
+   ALTER TABLE outbox ADD COLUMN status TEXT NOT NULL DEFAULT 'stored';
+   ALTER TABLE outbox ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0;
+   ALTER TABLE outbox ADD COLUMN next_attempt_at TEXT;
+   ALTER TABLE outbox ADD COLUMN sent_at TEXT;
+   ALTER TABLE outbox ADD COLUMN last_error TEXT;
+   CREATE INDEX outbox_due ON outbox (status, next_attempt_at);`,
 ];
 
 export function openDb(file: string): Db {
@@ -220,15 +230,105 @@ export function listBookings(db: Db, from: string, to: string): Booking[] {
 }
 
 /* ---------- Postausgang ---------- */
-export interface OutboxMail { id: number; to: string; subject: string; body: string; bookingId: number | null; createdAt: string }
+/**
+ * stored  = nur gespeichert (kein Mailserver eingerichtet)
+ * pending = wartet auf Versand · sending = wird gerade gesendet
+ * sent    = verschickt · failed = endgültig fehlgeschlagen
+ */
+export type MailStatus = "stored" | "pending" | "sending" | "sent" | "failed";
+export type MailKind = "confirmation" | "cancellation" | "notify" | "test" | "info";
 
-export function addOutbox(db: Db, m: Omit<OutboxMail, "id" | "createdAt">) {
-  db.prepare("INSERT INTO outbox (to_addr, subject, body, booking_id, created_at) VALUES (?, ?, ?, ?, ?)")
-    .run(m.to, m.subject, m.body, m.bookingId, new Date().toISOString());
+export interface OutboxMail {
+  id: number;
+  to: string;
+  subject: string;
+  body: string;
+  html: string | null;
+  ics: string | null;
+  kind: MailKind;
+  bookingId: number | null;
+  status: MailStatus;
+  attempts: number;
+  nextAttemptAt: string | null;
+  sentAt: string | null;
+  lastError: string | null;
+  createdAt: string;
+}
+
+interface OutboxRow {
+  id: number; to_addr: string; subject: string; body: string; html: string | null; ics: string | null; kind: string;
+  booking_id: number | null; status: string; attempts: number; next_attempt_at: string | null; sent_at: string | null;
+  last_error: string | null; created_at: string;
+}
+
+const toMail = (r: OutboxRow): OutboxMail => ({
+  id: r.id, to: r.to_addr, subject: r.subject, body: r.body, html: r.html, ics: r.ics, kind: r.kind as MailKind,
+  bookingId: r.booking_id, status: r.status as MailStatus, attempts: r.attempts, nextAttemptAt: r.next_attempt_at,
+  sentAt: r.sent_at, lastError: r.last_error, createdAt: r.created_at,
+});
+
+export interface NewMail {
+  to: string;
+  subject: string;
+  body: string;
+  html?: string | null;
+  ics?: string | null;
+  kind: MailKind;
+  bookingId: number | null;
+  status: "stored" | "pending";
+}
+
+export function addOutbox(db: Db, m: NewMail): number {
+  const now = new Date().toISOString();
+  const r = db.prepare(`INSERT INTO outbox (to_addr, subject, body, html, ics, kind, booking_id, status, next_attempt_at, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(m.to, m.subject, m.body, m.html ?? null, m.ics ?? null, m.kind, m.bookingId, m.status, m.status === "pending" ? now : null, now);
+  return Number(r.lastInsertRowid);
+}
+
+export function getMail(db: Db, id: number): OutboxMail | null {
+  const r = db.prepare("SELECT * FROM outbox WHERE id = ?").get(id) as OutboxRow | undefined;
+  return r ? toMail(r) : null;
 }
 
 export function listOutbox(db: Db, limit = 50): OutboxMail[] {
-  return (db.prepare("SELECT * FROM outbox ORDER BY id DESC LIMIT ?").all(limit) as unknown as
-    Array<{ id: number; to_addr: string; subject: string; body: string; booking_id: number | null; created_at: string }>)
-    .map((r) => ({ id: r.id, to: r.to_addr, subject: r.subject, body: r.body, bookingId: r.booking_id, createdAt: r.created_at }));
+  return (db.prepare("SELECT * FROM outbox ORDER BY id DESC LIMIT ?").all(limit) as unknown as OutboxRow[]).map(toMail);
+}
+
+export function countOutbox(db: Db): Record<MailStatus, number> {
+  const out: Record<MailStatus, number> = { stored: 0, pending: 0, sending: 0, sent: 0, failed: 0 };
+  for (const r of db.prepare("SELECT status, COUNT(*) AS n FROM outbox GROUP BY status").all() as Array<{ status: MailStatus; n: number }>) out[r.status] = r.n;
+  return out;
+}
+
+/** Fällige Mails (IDs) – noch nicht reserviert */
+export function dueMailIds(db: Db, nowIso: string, limit = 20): number[] {
+  return (db.prepare("SELECT id FROM outbox WHERE status = 'pending' AND next_attempt_at <= ? ORDER BY id LIMIT ?").all(nowIso, limit) as Array<{ id: number }>).map((r) => r.id);
+}
+
+/** Reserviert eine Mail für den Versand; false, wenn ein anderer Durchlauf schneller war */
+export function claimMail(db: Db, id: number, leaseUntilIso: string): boolean {
+  return db.prepare("UPDATE outbox SET status = 'sending', attempts = attempts + 1, next_attempt_at = ? WHERE id = ? AND status = 'pending'")
+    .run(leaseUntilIso, id).changes > 0;
+}
+
+export function markMailSent(db: Db, id: number) {
+  db.prepare("UPDATE outbox SET status = 'sent', sent_at = ?, next_attempt_at = NULL, last_error = NULL WHERE id = ?").run(new Date().toISOString(), id);
+}
+
+/** Fehlschlag: erneut versuchen (retryAtIso) oder endgültig aufgeben (null) */
+export function markMailFailed(db: Db, id: number, error: string, retryAtIso: string | null) {
+  db.prepare("UPDATE outbox SET status = ?, next_attempt_at = ?, last_error = ? WHERE id = ?")
+    .run(retryAtIso ? "pending" : "failed", retryAtIso, error.slice(0, 500), id);
+}
+
+/** Mails, deren Versand abgebrochen ist (z. B. Neustart), wieder freigeben */
+export function releaseStuckMails(db: Db, nowIso: string): number {
+  return Number(db.prepare("UPDATE outbox SET status = 'pending' WHERE status = 'sending' AND next_attempt_at < ?").run(nowIso).changes);
+}
+
+/** Gespeicherte oder fehlgeschlagene Mail erneut in die Warteschlange stellen */
+export function requeueMail(db: Db, id: number): boolean {
+  return db.prepare("UPDATE outbox SET status = 'pending', attempts = 0, next_attempt_at = ?, last_error = NULL WHERE id = ? AND status IN ('stored', 'failed')")
+    .run(new Date().toISOString(), id).changes > 0;
 }

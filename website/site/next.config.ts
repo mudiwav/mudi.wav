@@ -17,8 +17,10 @@ const csp = [
   "object-src 'none'",
 ].join("; ");
 
+// Gespeicherte HTML-Mails (Admin-Vorschau): isoliert, ohne Skripte, ohne Nachladen
+const mailPreviewCsp = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'";
+
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -30,7 +32,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/((?!admin/mail/).*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
+      { source: "/admin/mail/:id", headers: [{ key: "Content-Security-Policy", value: mailPreviewCsp }] },
+    ];
   },
 };
 

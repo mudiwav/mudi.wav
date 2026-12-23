@@ -9,6 +9,7 @@
  */
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -29,21 +30,94 @@ const outDir = path.join(root, "e2e", "out");
 fs.mkdirSync(outDir, { recursive: true });
 const PASSWORD = "e2e-passwort-123";
 
+/* ---------- Lokaler SMTP-Testserver: nimmt Mails an und hält sie im Speicher ---------- */
+const mails = [];
+let smtpPort = null;
+function startSmtpSink() {
+  return new Promise((resolve) => {
+    const srv = net.createServer((sock) => {
+      sock.setEncoding("utf8");
+      let buf = "", inData = false, cur = { from: "", to: [], raw: "" };
+      sock.write("220 faden-test ESMTP\r\n");
+      sock.on("data", (chunk) => {
+        buf += chunk;
+        for (;;) {
+          if (inData) {
+            const end = buf.indexOf("\r\n.\r\n");
+            if (end < 0) return;
+            cur.raw = buf.slice(0, end).replace(/\r\n\.\./g, "\r\n.");
+            buf = buf.slice(end + 5);
+            inData = false;
+            mails.push({ ...cur, text: decodeMail(cur.raw) });
+            cur = { from: "", to: [], raw: "" };
+            sock.write("250 OK\r\n");
+            continue;
+          }
+          const i = buf.indexOf("\r\n");
+          if (i < 0) return;
+          const line = buf.slice(0, i);
+          buf = buf.slice(i + 2);
+          const cmd = line.slice(0, 4).toUpperCase();
+          if (cmd === "EHLO") sock.write("250-faden-test\r\n250-8BITMIME\r\n250 SMTPUTF8\r\n");
+          else if (cmd === "HELO") sock.write("250 faden-test\r\n");
+          else if (cmd === "MAIL") { cur.from = line.replace(/^MAIL FROM:\s*/i, ""); sock.write("250 OK\r\n"); }
+          else if (cmd === "RCPT") { cur.to.push(line.replace(/^RCPT TO:\s*<?([^>\s]+)>?.*$/i, "$1")); sock.write("250 OK\r\n"); }
+          else if (cmd === "DATA") { inData = true; sock.write("354 Ende mit <CRLF>.<CRLF>\r\n"); }
+          else if (cmd === "QUIT") { sock.end("221 Tschüss\r\n"); return; }
+          else sock.write("250 OK\r\n");
+        }
+      });
+    });
+    srv.listen(0, "127.0.0.1", () => resolve(srv));
+  });
+}
+/** Grobe Dekodierung (Quoted-Printable, Base64-Teile, MIME-Betreffzeilen) für Text-Vergleiche */
+function decodeMail(raw) {
+  let out = raw.replace(/=\?utf-8\?([QB])\?([^?]*)\?=/gi, (_, enc, txt) =>
+    enc.toUpperCase() === "B" ? Buffer.from(txt, "base64").toString("utf8") : Buffer.from(txt.replace(/_/g, " ").replace(/=([0-9A-F]{2})/gi, (_m, h) => String.fromCharCode(parseInt(h, 16))), "latin1").toString("utf8"));
+  out = out.replace(/=\r\n/g, "").replace(/(?:=[0-9A-F]{2})+/gi, (m) => Buffer.from(m.split("=").slice(1).map((h) => parseInt(h, 16))).toString("utf8"));
+  out += "\n" + [...raw.matchAll(/Content-Transfer-Encoding: base64\r\n(?:[^\r\n]+\r\n)*\r\n([A-Za-z0-9+/=\r\n]+)/g)].map((m) => Buffer.from(m[1].replace(/\s/g, ""), "base64").toString("utf8")).join("\n");
+  return out;
+}
+async function waitForMail(pred, label, timeout = 15000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    const m = mails.find(pred);
+    if (m) return m;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`E-Mail nicht angekommen: ${label}`);
+}
+
 let server;
+let smtp;
 let BASE = process.env.BASE;
 if (!BASE) {
+  smtp = await startSmtpSink();
+  smtpPort = smtp.address().port;
   const port = 3200 + Math.floor(Math.random() * 500);
   const db = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "faden-e2e-")), "test.db");
   BASE = `http://localhost:${port}`;
   server = spawn(process.execPath, [path.join(root, "node_modules/next/dist/bin/next"), "start", "-p", String(port)], {
     cwd: root,
-    env: { ...process.env, DATABASE_PATH: db, ADMIN_PASSWORD: PASSWORD, SITE_URL: BASE, NODE_ENV: "production" },
+    env: {
+      ...process.env, DATABASE_PATH: db, ADMIN_PASSWORD: PASSWORD, SITE_URL: BASE, NODE_ENV: "production",
+      SMTP_HOST: "127.0.0.1", SMTP_PORT: String(smtpPort), SMTP_TLS: "none", SMTP_USER: "", SMTP_PASS: "",
+      MAIL_FROM: "FADEN Krefeld <termine@faden.test>", MAIL_REPLY_TO: "hallo@faden.test", MAIL_NOTIFY: "team@faden.test",
+    },
     stdio: ["ignore", "pipe", "pipe"],
   });
   server.stderr.on("data", (d) => { const s = String(d); if (!s.includes("ExperimentalWarning") && !s.includes("--trace-warnings")) process.stderr.write(s); });
-  for (let i = 0; i < 60; i++) {
-    try { if ((await fetch(BASE + "/robots.txt")).ok) break; } catch { /* startet noch */ }
-    await new Promise((r) => setTimeout(r, 500));
+  let up = false;
+  for (let i = 0; i < 60 && !up; i++) {
+    try { up = (await fetch(BASE + "/robots.txt")).ok; } catch { /* startet noch */ }
+    if (!up) await new Promise((r) => setTimeout(r, 500));
+  }
+  if (!up) {
+    console.error("Server startet nicht – wurde vorher `npm run build` ausgeführt?");
+    server.kill();
+    smtp.close();
+    process.exit(1);
   }
 }
 
@@ -153,6 +227,16 @@ try {
     await page.screenshot({ path: path.join(outDir, "desktop-buchung-fertig.png") });
     const link = await dlg.getByRole("link", { name: "Termin ansehen" }).getAttribute("href");
     token = link.split("/").pop();
+    if (smtpPort) {
+      const m = await waitForMail((x) => x.to.includes("alex@example.com") && x.text.includes(token), "Bestätigung an Kund:in");
+      expect(/Subject: Terminbest(ä|=C3=A4)tigung FADEN/.test(m.text) || m.text.includes("Terminbestätigung FADEN"), "Betreff falsch");
+      expect(m.raw.includes("text/calendar") && m.text.includes("METHOD:PUBLISH"), "Kalender-Anhang fehlt");
+      expect(m.text.includes(`${BASE}/termin/${token}`), "Termin-Link fehlt");
+      expect(m.raw.includes("text/html") && m.raw.includes("text/plain"), "HTML- oder Textteil fehlt");
+      expect(/Reply-To: hallo@faden\.test/i.test(m.raw), "Reply-To fehlt");
+      expect(m.from.includes("termine@faden.test"), `Absender ${m.from}`);
+      await waitForMail((x) => x.to.includes("team@faden.test") && x.text.includes("Neue Online-Buchung") && x.text.includes("Alex Test"), "Kopie an den Salon");
+    }
     await dlg.getByRole("button", { name: "Buchung schließen" }).click();
     await page.waitForTimeout(600);
     expect(!(await dlg.evaluate((d) => d.open)), "Panel bleibt offen");
@@ -197,6 +281,11 @@ try {
     await page.getByRole("button", { name: "Termin stornieren" }).click();
     await page.getByRole("button", { name: "Ja, stornieren" }).click();
     await page.locator(".ticket__status.is-cancelled").waitFor({ timeout: 10000 });
+    if (smtpPort) {
+      const m = await waitForMail((x) => x.to.includes("alex@example.com") && x.text.includes("METHOD:CANCEL"), "Storno-Bestätigung");
+      expect(m.text.includes("Termin storniert"), "Storno-Betreff fehlt");
+      await waitForMail((x) => x.to.includes("team@faden.test") && x.text.includes("Online storniert"), "Storno-Kopie an den Salon");
+    }
     expect(await page.getByRole("link", { name: "Neuen Termin buchen" }).count() === 1, "kein Link für neuen Termin");
     // kurzfristiger Termin (< 24 h): kein Online-Storno, sondern Hinweis zum Anrufen
     const soon = await page.evaluate(async () => {
@@ -283,6 +372,31 @@ try {
     await page.getByRole("link", { name: /Postausgang/ }).click();
     await page.getByText(/Terminbestätigung FADEN/).first().waitFor();
     expect(await page.getByText(/Termin storniert/).count() >= 1, "Storno-Mail fehlt");
+    if (smtpPort) {
+      await page.getByText("E-Mail-Versand aktiv").waitFor();
+      expect(await page.locator(".admin-badge--sent").count() >= 4, "Mails nicht als gesendet markiert");
+      expect(await page.locator(".admin-badge--failed").count() === 0, "fehlgeschlagene Mails");
+      // HTML-Vorschau: nur mit Anmeldung
+      const previewHref = await page.locator(".admin-mail", { hasText: "Bestätigung an alex@example.com" }).locator('a[href^="/admin/mail/"]').first().getAttribute("href");
+      expect((await fetch(BASE + previewHref)).status === 401, "Vorschau ohne Anmeldung erreichbar");
+      const preview = await desk.newPage();
+      const pr = await preview.goto(BASE + previewHref);
+      expect(pr.status() === 200 && (pr.headers()["content-security-policy"] ?? "").includes("sandbox"), "Vorschau ohne Sandbox");
+      await preview.screenshot({ path: path.join(outDir, "mail-vorschau.png"), fullPage: true });
+      await preview.close();
+      // Test-Mail
+      await page.getByLabel("Test-E-Mail senden an").fill("test@faden.test");
+      await page.getByRole("button", { name: "Test senden" }).click();
+      await page.getByText("Test-E-Mail an test@faden.test wurde verschickt.").waitFor({ timeout: 15000 });
+      await waitForMail((x) => x.to.includes("test@faden.test"), "Test-Mail");
+      await page.locator(".admin-mail").first().locator("summary").click();
+      await page.screenshot({ path: path.join(outDir, "desktop-postausgang.png"), fullPage: true });
+      await page.getByLabel("Test-E-Mail senden an").fill("kaputt");
+      await page.getByRole("button", { name: "Test senden" }).click();
+      // Browser-Validierung (type=email) verhindert das Absenden; kein zusätzlicher Versand
+      await page.waitForTimeout(500);
+      expect(mails.filter((x) => x.to.includes("kaputt")).length === 0, "ungültige Adresse verschickt");
+    }
 
     await page.getByRole("link", { name: "Schließtage" }).click();
     await page.getByLabel("Bezeichnung (Deutsch)").waitFor();
@@ -361,6 +475,7 @@ try {
 } finally {
   await browser.close();
   server?.kill();
+  smtp?.close();
 }
 
 console.log(results.join("\n"));

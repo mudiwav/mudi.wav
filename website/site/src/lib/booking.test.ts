@@ -1,4 +1,8 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// Im Test nie wirklich verschicken
+vi.mock("./mailer", async (importOriginal) => ({ ...(await importOriginal<typeof import("./mailer")>()), kickMailer: vi.fn() }));
+
 import { cancelByCustomer, cancelBySalon, createBooking } from "./booking";
 import { addClosure, getBookingByToken, listOutbox, openDb, type Db } from "./db";
 import type { BookingInput } from "./validation";

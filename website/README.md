@@ -34,7 +34,84 @@ cd website/designs && python3 -m http.server 8765
 
 Dann `http://127.0.0.1:8765/` öffnen. Screenshots liegen in `designs/vorschau/`.
 
-## Phase 2 (nach Auswahl eines Entwurfs)
+## Phase 2: fertige Website (`site/`)
 
-Next.js + TypeScript, Tailwind CSS, Drizzle + SQLite, echtes Buchungssystem mit
-Verfügbarkeitsprüfung, Admin-Bereich für Termine und freie Tage, Tests mit Vitest und Playwright.
+Gewählt wurde **Entwurf 1 „Messing“**. Daraus ist eine vollständige, funktionierende Website entstanden.
+
+**Technik:** Next.js 16 (App Router) + React 19 + TypeScript. Eigenes CSS, keine UI- oder
+Animationsbibliothek. Die Datenbank ist das in Node.js eingebaute SQLite (`node:sqlite`), es gibt
+also keinen Datenbankserver und kein zusätzliches Paket. Getestet wird mit Vitest (Logik) und
+Playwright (Browser).
+
+### Was die Seite kann
+
+- **Startseite**: Hero, Leistungen und Preise mit animiertem Kategorie-Wechsel, Team,
+  Öffnungszeiten mit Live-Status in Krefelder Zeit, besondere Tage (NRW-Feiertage und
+  eingetragene Schließtage), Anfahrt.
+- **Echte Online-Buchung**: Leistung → Friseur:in (oder „egal wer“) → Tag → Uhrzeit → Daten.
+  - Freie Zeiten berechnet der Server aus Öffnungszeiten, Arbeitstagen, Feiertagen,
+    Schließtagen und bestehenden Terminen.
+  - Doppelbuchungen sind ausgeschlossen, weil der Server die Verfügbarkeit in einer
+    Schreib-Transaktion noch einmal prüft.
+  - 10 % Online-Rabatt, Buchungscode, Bestätigung per E-Mail.
+- **Termin verwalten**: über einen geheimen Link `/termin/<token>`. Online stornieren geht
+  bis 24 Stunden vorher, danach zeigt die Seite einen Hinweis, dass man anrufen soll.
+- **Admin-Bereich** `/admin`:
+  - Termine (14-Tage-Ansicht, Salon kann absagen).
+  - Schließtage und Sonderöffnungszeiten anlegen und löschen.
+  - Postausgang: Weil kein Mailserver angeschlossen ist, werden E-Mails hier gespeichert
+    statt verschickt.
+- **Sprachen**: Deutsch unter `/`, Englisch unter `/en`, umschaltbar über den Knopf oben rechts.
+- **Sicherheit**:
+  - Content-Security-Policy und Schutz vor Einbettung in fremde Seiten.
+  - Schreibende Anfragen nur von der eigenen Seite (Origin-Prüfung), Rate-Limits.
+  - Honeypot gegen Bots, Prüfung aller Eingaben auf dem Server.
+  - Admin-Login mit signiertem httpOnly-Cookie.
+- **SEO**: Metadaten, `hreflang`, strukturierte Daten (`HairSalon`), Sitemap.
+  Standardmäßig `noindex`, freischalten mit `SITE_INDEXABLE=true`.
+
+### Starten
+
+Voraussetzung: Node.js ab 22.13.
+
+```bash
+cd website/site
+npm install
+npm run dev          # http://localhost:3000, Admin-Passwort im Dev-Modus: faden-demo
+```
+
+Für den Produktivbetrieb `.env.example` nach `.env.local` kopieren und `ADMIN_PASSWORD`
+setzen (mindestens 8 Zeichen, ohne Passwort ist der Admin-Bereich gesperrt). Dann:
+
+```bash
+npm run build && npm start
+```
+
+Die Datenbank wird beim ersten Start unter `data/faden.db` angelegt. Node gibt dabei den
+Hinweis „SQLite is an experimental feature“ aus. Der ist harmlos.
+
+### Prüfen
+
+```bash
+npm run typecheck && npm run lint && npm test   # Typen, Lint, 31 Unit-Tests
+npm run build && npm run test:e2e               # 17 Browser-Prüfungen (Desktop, Tablet, Handy)
+```
+
+Für die E2E-Tests wird einmalig Chromium gebraucht: `npx playwright install chromium`.
+Der Test startet den Server selbst mit einer leeren Test-Datenbank. Screenshots landen in `e2e/out/`.
+
+### Wo was liegt
+
+| Pfad | Inhalt |
+|---|---|
+| `src/lib/content.ts` | Preise, Leistungen, Team, Öffnungszeiten, Startwerte für Schließtage |
+| `src/lib/i18n.ts` | alle Texte (DE/EN) |
+| `src/lib/schedule.ts`, `availability.ts`, `time.ts` | Öffnungszeiten, Feiertage, freie Zeiten |
+| `src/lib/db.ts`, `booking.ts`, `mail.ts` | Datenbank, Buchen/Stornieren, E-Mails |
+| `src/app/[lang]/` | öffentliche Seiten |
+| `src/app/admin/` | Admin-Bereich |
+| `src/app/api/` | Schnittstellen für Kalender, Uhrzeiten, Buchen, Stornieren |
+| `e2e/run.mjs` | Browser-Tests |
+
+Impressum und Datenschutz sind als Platzhalter gekennzeichnet. Vor einer echten
+Veröffentlichung müssen dort geprüfte Angaben stehen.

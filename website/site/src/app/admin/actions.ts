@@ -6,7 +6,7 @@ import { checkPassword, endSession, isAdmin, startSession, adminPassword } from 
 import { cancelBySalon } from "@/lib/booking";
 import { addClosure, deleteClosure, getBookingById, getDb, requeueMail } from "@/lib/db";
 import { enqueueTestMail } from "@/lib/mail";
-import { deliverDue, deliverNow, mailConfig, smtpSender } from "@/lib/mailer";
+import { deliverDue, deliverNow, errorHint, mailConfig, smtpSender } from "@/lib/mailer";
 import { EMAIL_RE } from "@/lib/validation";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
 import { diffDays, isDayKey, isHHMM, toMin } from "@/lib/time";
@@ -78,7 +78,9 @@ export async function sendTestMail(_prev: FormState, form: FormData): Promise<Fo
   const db = getDb();
   const result = await deliverNow(db, enqueueTestMail(db, to));
   revalidatePath("/admin");
-  return result.ok ? { ok: `Test-E-Mail an ${to} wurde verschickt.` } : { error: `Versand fehlgeschlagen: ${result.error}` };
+  if (result.ok) return { ok: `Test-E-Mail an ${to} wurde verschickt.` };
+  const hint = errorHint(result.error ?? null);
+  return { error: `Versand fehlgeschlagen: ${result.error}${hint ? ` – ${hint}` : ""}` };
 }
 
 export async function resendMail(form: FormData) {

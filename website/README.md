@@ -109,6 +109,26 @@ SITE_URL=https://deine-domain.de      # wichtig: daraus entstehen die Links in d
 
 Danach den Server neu starten. Unter `/admin` → Postausgang mit „Test senden“ prüfen.
 
+**Mit Gmail:**
+
+1. Im Google-Konto die Bestätigung in zwei Schritten einschalten
+   (myaccount.google.com → Sicherheit).
+2. Unter myaccount.google.com/apppasswords ein App-Passwort erstellen, z. B. mit dem
+   Namen „FADEN“. Das ergibt 16 Buchstaben. Die angezeigten Leerzeichen sind egal.
+3. `.env.local`:
+
+   ```bash
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_USER=deine.adresse@gmail.com
+   SMTP_PASS=abcdefghijklmnop
+   MAIL_FROM="FADEN Krefeld <deine.adresse@gmail.com>"
+   ```
+
+   Als Absender muss die eigene Gmail-Adresse stehen, der Name davor ist frei wählbar.
+   Gmail erlaubt rund 500 Empfänger pro Tag. Das reicht für Vorführungen und kleine Salons.
+   Der Admin-Bereich warnt, wenn etwas nicht zusammenpasst, und erklärt Fehlermeldungen.
+
 So funktioniert der Versand:
 
 - **Bestätigung** an die Kundin oder den Kunden: HTML- und Textfassung, Link zum Verwalten,
@@ -128,7 +148,7 @@ So funktioniert der Versand:
 ### Prüfen
 
 ```bash
-npm run typecheck && npm run lint && npm test   # Typen, Lint, 40 Unit-Tests
+npm run typecheck && npm run lint && npm test   # Typen, Lint, 43 Unit-Tests
 npm run build && npm run test:e2e               # 17 Browser-Prüfungen (Desktop, Tablet, Handy)
 ```
 

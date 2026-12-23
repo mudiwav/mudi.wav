@@ -4,7 +4,7 @@ import { getService, getStylist, TEAM } from "@/lib/content";
 import { adminPassword, isAdmin } from "@/lib/auth";
 import { bookingCode } from "@/lib/api";
 import { countOutbox, getDb, listBookings, listClosures, listOutbox, type MailStatus } from "@/lib/db";
-import { describeConfig, mailConfig } from "@/lib/mailer";
+import { configWarnings, describeConfig, errorHint, mailConfig } from "@/lib/mailer";
 import { longDate, shortDate } from "@/lib/format";
 import { money } from "@/lib/i18n";
 import { addDays, berlinNow, isDayKey, toHHMM } from "@/lib/time";
@@ -188,6 +188,7 @@ function Outbox() {
           <>
             <p><strong>E-Mail-Versand aktiv</strong> · Absender {config.from}{config.notify ? ` · Kopie an ${config.notify}` : ""}</p>
             <p className="muted">{describeConfig(config)}{config.replyTo ? ` · Antworten an ${config.replyTo}` : ""}</p>
+            {configWarnings(config).map((w) => <p key={w} className="admin-warn">⚠ {w}</p>)}
             <TestMailForm />
           </>
         ) : (
@@ -221,6 +222,7 @@ function Outbox() {
               {m.status === "pending" && m.nextAttemptAt && m.attempts > 0 && <> · nächster Versuch {when(m.nextAttemptAt)}</>}
             </small>
             {m.lastError && m.status !== "sent" && <small className="admin-mail__err">Fehler: {m.lastError}</small>}
+            {m.status !== "sent" && errorHint(m.lastError) && <small className="admin-mail__hint">→ {errorHint(m.lastError)}</small>}
           </summary>
           <div className="admin-mail__actions">
             {m.html && <a className="admin-link" href={`/admin/mail/${m.id}`} target="_blank" rel="noopener">Als E-Mail ansehen ↗</a>}

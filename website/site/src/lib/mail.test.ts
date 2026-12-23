@@ -6,7 +6,7 @@ vi.mock("./mailer", async (importOriginal) => ({ ...(await importOriginal<typeof
 import { createBooking } from "./booking";
 import { getMail, listOutbox, openDb, requeueMail, type Db } from "./db";
 import { buildIcs, foldLine } from "./ics";
-import { deliverDue, mailConfig, RETRY_MINUTES } from "./mailer";
+import { configWarnings, deliverDue, errorHint, mailConfig, RETRY_MINUTES } from "./mailer";
 import { enqueueTestMail } from "./mail";
 import { berlinToUtc } from "./time";
 import type { BookingInput } from "./validation";
@@ -61,6 +61,28 @@ describe("SMTP-Einstellungen", () => {
     expect(mailConfig(env({ SMTP_HOST: "smtp.example.com", MAIL_FROM: "a@b.de", SMTP_PORT: "465" }))).toMatchObject({ port: 465, tls: "ssl" });
     expect(mailConfig(env({ SMTP_HOST: "smtp.example.com", MAIL_FROM: "a@b.de", SMTP_TLS: "none" }))?.tls).toBe("starttls");
     expect(mailConfig(env({ SMTP_HOST: "127.0.0.1", MAIL_FROM: "a@b.de", SMTP_TLS: "none", SMTP_PORT: "2525" }))).toMatchObject({ port: 2525, tls: "none" });
+  });
+});
+
+describe("Gmail-Hilfen", () => {
+  const gmail = { SMTP_HOST: "smtp.gmail.com", SMTP_PORT: "465", SMTP_USER: "salon.demo@gmail.com", MAIL_FROM: "FADEN Krefeld <salon.demo@gmail.com>" };
+  it("entfernt Leerzeichen aus dem App-Passwort und erkennt passende Einstellungen", () => {
+    const c = mailConfig(env({ ...gmail, SMTP_PASS: "abcd efgh ijkl mnop" }))!;
+    expect(c).toMatchObject({ pass: "abcdefghijklmnop", tls: "ssl", port: 465 });
+    expect(configWarnings(c)).toEqual([]);
+  });
+  it("warnt bei fremdem Absender und falschem Passwort-Format", () => {
+    const c = mailConfig(env({ ...gmail, SMTP_PASS: "MeinNormalesPasswort1", MAIL_FROM: "termine@faden.de" }))!;
+    const w = configWarnings(c).join(" ");
+    expect(w).toContain("MAIL_FROM sollte salon.demo@gmail.com");
+    expect(w).toContain("16 Buchstaben");
+  });
+  it("übersetzt typische SMTP-Fehler in Hinweise", () => {
+    expect(errorHint("Invalid login: 535-5.7.8 Username and Password not accepted")).toMatch(/App-Passwort/);
+    expect(errorHint("getaddrinfo ENOTFOUND smtp.gmial.com")).toMatch(/SMTP_HOST/);
+    expect(errorHint("Connection timeout")).toMatch(/SMTP_PORT/);
+    expect(errorHint("ssl3_get_record:wrong version number")).toMatch(/SMTP_TLS/);
+    expect(errorHint("alles gut?")).toBeNull();
   });
 });
 

@@ -35,14 +35,53 @@ export function mailConfig(env: NodeJS.ProcessEnv = process.env): MailConfig | n
   // Unverschlüsselt nur zu einem Mailserver auf demselben Rechner (z. B. Test-Server), nie übers Netz
   if (tls === "none" && !LOCAL_HOSTS.has(host)) tls = "starttls";
   const port = Number(env.SMTP_PORT) || (tls === "ssl" ? 465 : 587);
+  let pass = env.SMTP_PASS ?? null;
+  // Google zeigt App-Passwörter in Vierergruppen mit Leerzeichen an – die gehören nicht dazu
+  if (pass && isGmail(host)) pass = pass.replace(/\s+/g, "");
   return {
     host, port, tls,
     user: env.SMTP_USER?.trim() || null,
-    pass: env.SMTP_PASS ?? null,
+    pass,
     from,
     replyTo: env.MAIL_REPLY_TO?.trim() || null,
     notify: env.MAIL_NOTIFY?.trim() || null,
   };
+}
+
+const isGmail = (host: string) => /(^|\.)(gmail|googlemail)\.com$/i.test(host);
+/** Reine Adresse aus "Name <adresse>" */
+const addressOf = (from: string) => (from.match(/<([^>]+)>/)?.[1] ?? from).trim().toLowerCase();
+
+/** Hinweise auf Einstellungen, die so wahrscheinlich nicht funktionieren */
+export function configWarnings(c: MailConfig): string[] {
+  const out: string[] = [];
+  if (!c.user && c.tls !== "none") out.push("SMTP_USER fehlt – die meisten Mailserver verlangen eine Anmeldung.");
+  if (c.user && !c.pass) out.push("SMTP_PASS fehlt.");
+  if (isGmail(c.host)) {
+    if (c.user && addressOf(c.from) !== c.user.toLowerCase()) {
+      out.push(`Gmail verschickt nur mit der eigenen Adresse als Absender: MAIL_FROM sollte ${c.user} enthalten, z. B. "FADEN Krefeld <${c.user}>".`);
+    }
+    if (c.pass && c.pass.length !== 16) out.push("Ein Gmail-App-Passwort hat genau 16 Buchstaben. Das normale Google-Passwort funktioniert nicht.");
+  }
+  return out;
+}
+
+/** Verständlicher Hinweis zu typischen SMTP-Fehlern */
+export function errorHint(error: string | null): string | null {
+  if (!error) return null;
+  const e = error.toLowerCase();
+  if (/535|534|invalid login|username and password not accepted|authentication (failed|unsuccessful)|application-specific password/.test(e)) {
+    return "Anmeldung abgelehnt: SMTP_USER/SMTP_PASS prüfen. Bei Gmail ein App-Passwort verwenden (nicht das normale Passwort, 2-Faktor-Anmeldung muss an sein).";
+  }
+  if (/enotfound|eai_again|getaddrinfo/.test(e)) return "Mailserver nicht gefunden: SMTP_HOST prüfen (Tippfehler?) und ob der Computer online ist.";
+  if (/econnrefused|etimedout|timeout|econnreset|greeting never received/.test(e)) {
+    return "Mailserver nicht erreichbar: SMTP_PORT prüfen (587 oder 465) – manche Netzwerke (z. B. Gäste-WLAN) sperren diese Ports.";
+  }
+  if (/wrong version number|ssl routines|certificate|self.signed|tls/.test(e)) return "Verschlüsselung passt nicht: bei Port 465 SMTP_TLS=ssl, bei Port 587 SMTP_TLS=starttls.";
+  if (/sender address|not owned by user|553|5\.7\.1/.test(e)) return "Absender abgelehnt: MAIL_FROM muss die Adresse des SMTP-Kontos sein.";
+  if (/550|recipient|mailbox unavailable|user unknown/.test(e)) return "Empfänger abgelehnt: Gibt es die Empfänger-Adresse wirklich?";
+  if (/daily (user )?sending limit|limit exceeded|421|452/.test(e)) return "Versandlimit erreicht oder Server ausgelastet – später erneut versuchen.";
+  return null;
 }
 
 /** Beschreibung für den Admin-Bereich (ohne Passwort) */

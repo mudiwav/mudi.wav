@@ -75,3 +75,5 @@
 .admin-badge--sent { color: var(--ok); }
 .admin-badge--pending, .admin-badge--sending { color: var(--accent); }
 .admin-badge--failed { color: var(--danger); }
+.admin-warn { color: var(--accent); font-size: 0.85rem; }
+.admin-mail__hint { color: var(--accent) !important; }

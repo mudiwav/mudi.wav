@@ -126,6 +126,28 @@ await check("Link direkt auf einen Abschnitt (#fragen) öffnet die Startseite do
   await p2.close();
 });
 
+await check("Bewertung zu einem vergangenen Termin abgeben", async () => {
+  const tok = "ab".repeat(16);
+  await page.evaluate((tk) => {
+    const y = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() - 86400000));
+    const list = JSON.parse(localStorage.getItem("faden-preview-bookings-v1") || "[]");
+    list.push({ id: 99, token: tk, serviceId: "fade", stylistId: "deniz", date: y, startMin: 600, endMin: 640, name: "Rita Testfrau",
+      email: "r@example.com", phone: "0151 1", note: "", priceCents: 3200, discountCents: 320, totalCents: 2880, lang: "de",
+      status: "confirmed", createdAt: new Date().toISOString(), cancelledAt: null, cancelledBy: null });
+    localStorage.setItem("faden-preview-bookings-v1", JSON.stringify(list));
+    location.hash = "buchung-" + tk;
+  }, tok);
+  await page.getByRole("heading", { name: "Wie war dein Termin?" }).waitFor({ timeout: 5000 });
+  await page.waitForTimeout(800); // Seitenübergang abwarten
+  await page.getByLabel("5 Sterne").check({ force: true });
+  await page.getByLabel(/darf mit „Rita T.“/).check();
+  await page.getByRole("button", { name: "Bewertung abschicken" }).click();
+  await page.getByText("Danke für deine Bewertung!").waitFor({ timeout: 5000 });
+  await page.evaluate(() => { location.hash = "start"; });
+  await page.locator("#leistungen").waitFor();
+  expect(await page.locator("#bewertungen").count() === 0, "ungeprüfte Bewertung sichtbar");
+});
+
 await check("Sprachwechsel nach Englisch und zurück", async () => {
   await page.evaluate(() => { location.hash = "start"; });
   await page.locator(".lang-btn").first().click();

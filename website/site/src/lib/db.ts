@@ -65,6 +65,22 @@ const MIGRATIONS: string[] = [
    ALTER TABLE outbox ADD COLUMN sent_at TEXT;
    ALTER TABLE outbox ADD COLUMN last_error TEXT;
    CREATE INDEX outbox_due ON outbox (status, next_attempt_at);`,
+  // 3: Bewertungen – nur zu einem echten, vergangenen Termin, erst nach Freigabe sichtbar
+  `CREATE TABLE reviews (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings (id),
+     rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+     text TEXT NOT NULL DEFAULT '',
+     author TEXT NOT NULL,
+     service_id TEXT NOT NULL,
+     stylist_id TEXT NOT NULL,
+     visit_date TEXT NOT NULL,
+     lang TEXT NOT NULL DEFAULT 'de',
+     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'hidden')),
+     created_at TEXT NOT NULL,
+     reviewed_at TEXT
+   );
+   CREATE INDEX reviews_status ON reviews (status, created_at);`,
 ];
 
 export function openDb(file: string): Db {
@@ -331,4 +347,67 @@ export function releaseStuckMails(db: Db, nowIso: string): number {
 export function requeueMail(db: Db, id: number): boolean {
   return db.prepare("UPDATE outbox SET status = 'pending', attempts = 0, next_attempt_at = ?, last_error = NULL WHERE id = ? AND status IN ('stored', 'failed')")
     .run(new Date().toISOString(), id).changes > 0;
+}
+
+/* ---------- Bewertungen ---------- */
+export type ReviewStatus = "pending" | "approved" | "hidden";
+
+export interface Review {
+  id: number;
+  bookingId: number;
+  rating: number;
+  text: string;
+  author: string;
+  serviceId: string;
+  stylistId: string;
+  visitDate: string;
+  lang: "de" | "en";
+  status: ReviewStatus;
+  createdAt: string;
+  reviewedAt: string | null;
+}
+
+interface ReviewRow {
+  id: number; booking_id: number; rating: number; text: string; author: string; service_id: string; stylist_id: string;
+  visit_date: string; lang: string; status: string; created_at: string; reviewed_at: string | null;
+}
+
+const toReview = (r: ReviewRow): Review => ({
+  id: r.id, bookingId: r.booking_id, rating: r.rating, text: r.text, author: r.author, serviceId: r.service_id,
+  stylistId: r.stylist_id, visitDate: r.visit_date, lang: r.lang === "en" ? "en" : "de",
+  status: r.status === "approved" ? "approved" : r.status === "hidden" ? "hidden" : "pending",
+  createdAt: r.created_at, reviewedAt: r.reviewed_at,
+});
+
+export type NewReview = Pick<Review, "bookingId" | "rating" | "text" | "author" | "serviceId" | "stylistId" | "visitDate" | "lang">;
+
+export function insertReview(db: Db, r: NewReview): Review {
+  const res = db.prepare(`INSERT INTO reviews (booking_id, rating, text, author, service_id, stylist_id, visit_date, lang, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(r.bookingId, r.rating, r.text, r.author, r.serviceId, r.stylistId, r.visitDate, r.lang, new Date().toISOString());
+  return toReview(db.prepare("SELECT * FROM reviews WHERE id = ?").get(Number(res.lastInsertRowid)) as unknown as ReviewRow);
+}
+
+export function getReviewForBooking(db: Db, bookingId: number): Review | null {
+  const r = db.prepare("SELECT * FROM reviews WHERE booking_id = ?").get(bookingId) as ReviewRow | undefined;
+  return r ? toReview(r) : null;
+}
+
+/** Neueste zuerst; ohne Status alle */
+export function listReviews(db: Db, status?: ReviewStatus, limit = 200): Review[] {
+  const rows = status
+    ? db.prepare("SELECT * FROM reviews WHERE status = ? ORDER BY created_at DESC, id DESC LIMIT ?").all(status, limit)
+    : db.prepare("SELECT * FROM reviews ORDER BY created_at DESC, id DESC LIMIT ?").all(limit);
+  return (rows as unknown as ReviewRow[]).map(toReview);
+}
+
+export function setReviewStatus(db: Db, id: number, status: ReviewStatus): boolean {
+  return db.prepare("UPDATE reviews SET status = ?, reviewed_at = ? WHERE id = ? AND status != ?")
+    .run(status, new Date().toISOString(), id, status).changes > 0;
+}
+
+/** Durchschnitt und Anzahl aller freigegebenen Bewertungen */
+export function reviewStats(db: Db): { count: number; average: number } {
+  const r = db.prepare("SELECT COUNT(*) AS n, AVG(rating) AS avg FROM reviews WHERE status = 'approved'").get() as { n: number; avg: number | null };
+  return { count: Number(r.n), average: r.avg ?? 0 };
 }

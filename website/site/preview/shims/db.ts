@@ -87,3 +87,37 @@ export function markCancelled(db: Db, id: number, by: "customer" | "salon"): boo
   save(db);
   return true;
 }
+
+/* ---------- Bewertungen ----------
+ * In der Vorschau gibt es keinen Admin-Bereich zum Freigeben: Bewertungen bleiben
+ * „wartet auf Freigabe“, der Bereich auf der Startseite erscheint deshalb nicht. */
+export type ReviewStatus = "pending" | "approved" | "hidden";
+export interface Review {
+  id: number; bookingId: number; rating: number; text: string; author: string; serviceId: string; stylistId: string;
+  visitDate: string; lang: "de" | "en"; status: ReviewStatus; createdAt: string; reviewedAt: string | null;
+}
+export type NewReview = Pick<Review, "bookingId" | "rating" | "text" | "author" | "serviceId" | "stylistId" | "visitDate" | "lang">;
+
+const RKEY = "faden-preview-reviews-v1";
+let reviewMemory: Review[] = [];
+function loadReviews(): Review[] {
+  try { const r = JSON.parse(localStorage.getItem(RKEY) ?? "[]"); return Array.isArray(r) ? r : []; } catch { return reviewMemory; }
+}
+function saveReviews(list: Review[]) {
+  reviewMemory = list;
+  try { localStorage.setItem(RKEY, JSON.stringify(list)); } catch { /* nur im Arbeitsspeicher */ }
+}
+
+export function insertReview(...[, r]: [Db, NewReview]): Review {
+  const list = loadReviews();
+  const review: Review = { ...r, id: list.reduce((m, x) => Math.max(m, x.id), 0) + 1, status: "pending", createdAt: new Date().toISOString(), reviewedAt: null };
+  saveReviews([...list, review]);
+  return review;
+}
+export const getReviewForBooking = (...[, bookingId]: [Db, number]) => loadReviews().find((r) => r.bookingId === bookingId) ?? null;
+export const listReviews = (...[, status, limit = 200]: [Db, ReviewStatus?, number?]) =>
+  loadReviews().filter((r) => !status || r.status === status).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit);
+export function reviewStats(...[]: [Db]) {
+  const ok = loadReviews().filter((r) => r.status === "approved");
+  return { count: ok.length, average: ok.length ? ok.reduce((s, r) => s + r.rating, 0) / ok.length : 0 };
+}

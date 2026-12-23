@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { checkPassword, endSession, isAdmin, startSession, adminPassword } from "@/lib/auth";
 import { cancelBySalon } from "@/lib/booking";
-import { addClosure, deleteClosure, getBookingById, getDb, requeueMail } from "@/lib/db";
+import { addClosure, deleteClosure, getBookingById, getDb, requeueMail, setReviewStatus, type ReviewStatus } from "@/lib/db";
 import { enqueueTestMail } from "@/lib/mail";
 import { deliverDue, deliverNow, errorHint, mailConfig, smtpSender } from "@/lib/mailer";
 import { EMAIL_RE } from "@/lib/validation";
@@ -96,4 +96,14 @@ export async function sendPendingNow() {
   const c = mailConfig();
   if (c) await deliverDue(getDb(), smtpSender(c), c, Date.now() + 24 * 3600_000); // auch geplante Wiederholungen sofort
   revalidatePath("/admin");
+}
+
+/* ---------- Bewertungen ---------- */
+export async function moderateReview(form: FormData) {
+  if (!(await isAdmin())) return;
+  const id = Number(form.get("id"));
+  const status = String(form.get("status") ?? "") as ReviewStatus;
+  if (Number.isInteger(id) && ["approved", "hidden", "pending"].includes(status)) setReviewStatus(getDb(), id, status);
+  revalidatePath("/admin");
+  revalidatePath("/", "layout"); // Startseite zeigt freigegebene Bewertungen
 }

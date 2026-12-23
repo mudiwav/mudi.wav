@@ -3,16 +3,17 @@ import { connection } from "next/server";
 import { getService, getStylist, TEAM } from "@/lib/content";
 import { adminPassword, isAdmin } from "@/lib/auth";
 import { bookingCode } from "@/lib/api";
-import { countOutbox, getDb, listBookings, listClosures, listOutbox, type MailStatus } from "@/lib/db";
+import { countOutbox, getDb, listBookings, listClosures, listOutbox, listReviews, reviewStats, type MailStatus, type Review } from "@/lib/db";
 import { configWarnings, describeConfig, errorHint, mailConfig } from "@/lib/mailer";
 import { longDate, shortDate } from "@/lib/format";
 import { money } from "@/lib/i18n";
 import { addDays, berlinNow, isDayKey, toHHMM } from "@/lib/time";
-import { cancelBooking, logout, removeClosure, resendMail, sendPendingNow } from "./actions";
+import { cancelBooking, logout, moderateReview, removeClosure, resendMail, sendPendingNow } from "./actions";
+import { Stars } from "@/components/Stars";
 import { ClosureForm, ConfirmSubmit, LoginForm, TestMailForm } from "./ui";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-const TABS = [["termine", "Termine"], ["tage", "Schließtage"], ["post", "Postausgang"]] as const;
+const TABS = [["termine", "Termine"], ["bewertungen", "Bewertungen"], ["tage", "Schließtage"], ["post", "Postausgang"]] as const;
 const RANGE = 14;
 
 export default async function AdminPage({ searchParams }: Props) {
@@ -44,6 +45,7 @@ export default async function AdminPage({ searchParams }: Props) {
   const week = listBookings(db, now.key, addDays(now.key, 6)).filter((b) => b.status === "confirmed");
   const mailCounts = countOutbox(db);
   const mailProblems = mailCounts.failed;
+  const reviewsWaiting = listReviews(db, "pending").length;
 
   return (
     <div className="admin-wrap">
@@ -65,12 +67,14 @@ export default async function AdminPage({ searchParams }: Props) {
         {TABS.map(([k, label]) => (
           <Link key={k} href={`/admin?tab=${k}`} aria-current={tab === k ? "page" : undefined}>
             {label}
+            {k === "bewertungen" && reviewsWaiting > 0 && <span className="admin-tabs__badge" aria-label={`${reviewsWaiting} warten auf Freigabe`}>{reviewsWaiting}</span>}
             {k === "post" && mailProblems > 0 && <span className="admin-tabs__badge" aria-label={`${mailProblems} fehlgeschlagen`}>{mailProblems}</span>}
           </Link>
         ))}
       </nav>
 
       {tab === "termine" && <Bookings from={from} to={to} today={now.key} />}
+      {tab === "bewertungen" && <ReviewsAdmin />}
       {tab === "tage" && <Closures today={now.key} />}
       {tab === "post" && <Outbox />}
     </div>
@@ -236,6 +240,53 @@ function Outbox() {
           </div>
           <pre>{m.body}</pre>
         </details>
+      ))}
+    </section>
+  );
+}
+
+const REVIEW_STATE: Record<Review["status"], string> = { pending: "wartet auf Freigabe", approved: "veröffentlicht", hidden: "ausgeblendet" };
+
+function ReviewsAdmin() {
+  const db = getDb();
+  const all = listReviews(db);
+  const { count, average } = reviewStats(db);
+  const groups = (["pending", "approved", "hidden"] as const).map((s) => [s, all.filter((r) => r.status === s)] as const);
+  const action = (r: Review, status: Review["status"], label: string, cls = "admin-link") => (
+    <form action={moderateReview}>
+      <input type="hidden" name="id" value={r.id} />
+      <input type="hidden" name="status" value={status} />
+      <button type="submit" className={cls}>{label}</button>
+    </form>
+  );
+  return (
+    <section aria-label="Bewertungen">
+      <p className="admin-note">
+        Bewerten kann nur, wer einen Termin hatte (über den persönlichen Termin-Link, bis 60 Tage danach). Bitte auch kritische
+        Bewertungen freigeben und nur bei Beleidigungen, persönlichen Daten oder Spam ausblenden – nur positive zu zeigen wäre
+        irreführend (§ 5b UWG).
+      </p>
+      <p className="muted">Auf der Website: {count ? `${count} Bewertung${count === 1 ? "" : "en"}, Ø ${average.toFixed(1).replace(".", ",")}` : "noch keine (der Bereich ist ausgeblendet)"}</p>
+      {all.length === 0 && <p className="muted">Noch keine Bewertungen eingegangen.</p>}
+      {groups.map(([status, list]) => list.length > 0 && (
+        <div className="admin-day" key={status}>
+          <h2 className="admin-day__title">{REVIEW_STATE[status].replace(/^./, (c) => c.toUpperCase())} ({list.length})</h2>
+          <ul>
+            {list.map((r) => (
+              <li key={r.id} className="admin-rv">
+                <span className="admin-rv__stars"><Stars value={r.rating} label={`${r.rating} von 5 Sternen`} /></span>
+                <span className="admin-bk__main">
+                  <strong>{r.author}</strong> · {getService(r.serviceId)?.name.de ?? r.serviceId} bei {getStylist(r.stylistId)?.name.split(" ")[0] ?? r.stylistId} am {shortDate("de", r.visitDate)}
+                  <small>{r.text ? `„${r.text}“` : "ohne Text"}</small>
+                </span>
+                <span className="admin-bk__act">
+                  {status !== "approved" && action(r, "approved", "Freigeben", "btn btn--solid admin-rv__ok")}
+                  {status !== "hidden" && action(r, "hidden", "Ausblenden", "admin-link admin-link--danger")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
     </section>
   );

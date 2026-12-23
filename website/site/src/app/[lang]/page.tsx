@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Faq, faqJsonLd } from "@/components/Faq";
+import { Reviews } from "@/components/Reviews";
 import { BookLink } from "@/components/booking/BookLink";
 import { Seal } from "@/components/Seal";
 import { ServicesTabs } from "@/components/ServicesTabs";
@@ -135,6 +136,8 @@ export default async function Home({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      <Reviews lang={lang} />
 
       <section className="section info" id="zeiten" aria-label={t(lang, "hours.kicker")}>
         <div data-reveal>

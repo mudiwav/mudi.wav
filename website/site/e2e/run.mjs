@@ -14,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { DatabaseSync } from "node:sqlite";
 
 const require = createRequire(import.meta.url);
 let playwright;
@@ -92,11 +93,13 @@ async function waitForMail(pred, label, timeout = 15000) {
 let server;
 let smtp;
 let BASE = process.env.BASE;
+let DB_FILE = null; // nur bei eigenem Testserver: erlaubt vergangene Termine für Bewertungen
 if (!BASE) {
   smtp = await startSmtpSink();
   smtpPort = smtp.address().port;
   const port = 3200 + Math.floor(Math.random() * 500);
   const db = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "faden-e2e-")), "test.db");
+  DB_FILE = db;
   BASE = `http://localhost:${port}`;
   server = spawn(process.execPath, [path.join(root, "node_modules/next/dist/bin/next"), "start", "-p", String(port)], {
     cwd: root,
@@ -547,6 +550,62 @@ try {
   });
 
   /* ---------------- Tablet & Handy ---------------- */
+  await check("Bewertung: nur nach dem Termin, erst nach Freigabe auf der Startseite", async () => {
+    if (!DB_FILE) { console.log("    (übersprungen: fremder Server)"); return; }
+    // Ein Termin, der gestern stattgefunden hat (über die Seite kann man nur in die Zukunft buchen)
+    const y = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() - 86400000));
+    const pastToken = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const sql = new DatabaseSync(DB_FILE);
+    sql.exec("PRAGMA busy_timeout = 5000");
+    sql.prepare(`INSERT INTO bookings (token, service_id, stylist_id, date, start_min, end_min, name, email, phone, note,
+      price_cents, discount_cents, total_cents, lang, created_at) VALUES (?, 'wsf-kurz', 'lena', ?, 600, 645, 'Rita Testfrau', 'rita@example.com', '0151 9999999', '', 4900, 490, 4410, 'de', ?)`)
+      .run(pastToken, y, new Date().toISOString());
+    sql.close();
+
+    await page.goto(`${BASE}/termin/${pastToken}`, { waitUntil: "networkidle" });
+    await page.getByRole("heading", { name: "Wie war dein Termin?" }).waitFor();
+    await page.getByRole("button", { name: "Bewertung abschicken" }).click();
+    await page.getByText("Bitte wähle 1 bis 5 Sterne.").waitFor();
+    await page.getByText("Bitte bestätige die Veröffentlichung.").waitFor();
+    await page.getByLabel("4 Sterne").check({ force: true });
+    await page.getByLabel(/optional/).fill("Ruhige Atmosphäre, Schnitt sitzt.");
+    await page.getByLabel(/darf mit „Rita T.“/).check();
+    await page.screenshot({ path: path.join(outDir, "desktop-bewertung-formular.png"), fullPage: true });
+    await page.getByRole("button", { name: "Bewertung abschicken" }).click();
+    await page.getByText("Danke für deine Bewertung!").waitFor({ timeout: 8000 });
+    await page.getByText("sobald der Salon sie geprüft hat").waitFor();
+    // ein zweites Mal geht nicht
+    const again = await page.evaluate(async (tk) => (await fetch(`/api/bookings/${tk}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rating: 5, consent: true }) })).status, pastToken);
+    expect(again === 409, "zweite Bewertung nicht abgewiesen: " + again);
+    // zu einem künftigen Termin nicht möglich
+    const future = await page.evaluate(async (tk) => (await fetch(`/api/bookings/${tk}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rating: 5, consent: true }) })).status, token);
+    expect(future === 409 || future === 404, "Bewertung vor dem Termin möglich: " + future);
+
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    expect(await page.locator("#bewertungen").count() === 0, "ungeprüfte Bewertung schon sichtbar");
+
+    await page.goto(BASE + "/admin?tab=bewertungen", { waitUntil: "networkidle" });
+    if (await page.getByLabel("Passwort").count()) {
+      await page.getByLabel("Passwort").fill(PASSWORD);
+      await page.getByRole("button", { name: "Anmelden" }).click();
+      await page.getByRole("button", { name: "Abmelden" }).waitFor({ timeout: 10000 });
+      await page.goto(BASE + "/admin?tab=bewertungen", { waitUntil: "networkidle" });
+    }
+    await page.getByText("Ruhige Atmosphäre, Schnitt sitzt.").waitFor();
+    await page.getByRole("button", { name: "Freigeben" }).first().click();
+    await page.getByRole("heading", { name: /Veröffentlicht \(1\)/ }).waitFor({ timeout: 8000 });
+
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const sec = page.locator("#bewertungen");
+    await sec.waitFor();
+    const txt = await sec.innerText();
+    expect(txt.includes("4,0") && txt.includes("Rita T.") && !txt.includes("Testfrau"), "Bewertung falsch angezeigt: " + txt.slice(0, 200));
+    expect(txt.includes("Verifizierter Termin"), "Hinweis „verifiziert“ fehlt");
+    await sec.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    await sec.screenshot({ path: path.join(outDir, "desktop-bewertungen.png") });
+  });
+
   for (const [label, opts] of [["tablet", { viewport: { width: 820, height: 1180 }, hasTouch: true }], ["handy", devices["iPhone 13"]], ["kleines Handy", devices["iPhone SE"]]]) {
     const ctx = await browser.newContext(opts);
     const p = await ctx.newPage();

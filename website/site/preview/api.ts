@@ -4,6 +4,7 @@
  */
 import * as bookings from "../src/app/api/bookings/route";
 import * as cancel from "../src/app/api/bookings/[token]/cancel/route";
+import * as review from "../src/app/api/bookings/[token]/review/route";
 import * as days from "../src/app/api/availability/days/route";
 import * as next from "../src/app/api/availability/next/route";
 import * as slots from "../src/app/api/availability/slots/route";
@@ -18,6 +19,8 @@ function match(method: string, path: string): { fn: Handler; params?: Record<str
   if (method === "POST" && path === "/api/bookings") return { fn: bookings.POST as Handler };
   const m = /^\/api\/bookings\/([^/]+)\/cancel$/.exec(path);
   if (method === "POST" && m) return { fn: cancel.POST as Handler, params: { token: decodeURIComponent(m[1]!) } };
+  const rv = /^\/api\/bookings\/([^/]+)\/review$/.exec(path);
+  if (method === "POST" && rv) return { fn: review.POST as Handler, params: { token: decodeURIComponent(rv[1]!) } };
   return null;
 }
 

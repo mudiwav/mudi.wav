@@ -72,6 +72,14 @@ Playwright (Browser).
   - Schließtage und Sonderöffnungszeiten anlegen und löschen.
   - Postausgang: alle E-Mails mit Versandstatus, „Erneut senden“, Test-Mail und
     HTML-Vorschau.
+- **Bewertungen** (echt, ohne ausgedachte Einträge):
+  - Bewerten kann nur, wer einen Termin hatte: über den persönlichen Termin-Link, ab Ende des
+    Termins bis 60 Tage danach, je Termin einmal. Mit Einwilligung zur Veröffentlichung.
+  - Öffentlich erscheint nur Vorname und Initial („Rita T.“), dazu Leistung und Monat.
+  - Sichtbar erst nach Freigabe im Admin-Bereich (Reiter „Bewertungen“). Ohne freigegebene
+    Bewertung ist der Bereich auf der Startseite ausgeblendet.
+  - Hinweis auf der Seite, wie geprüft wird (§ 5b UWG). Im Admin-Bereich der Hinweis, auch
+    kritische Bewertungen freizugeben.
 - **Häufige Fragen** (`#fragen`, auch in der Fußzeile): acht Antworten als aufklappbare Liste
   (ohne JavaScript bedienbar), mit strukturierten Daten für Suchmaschinen. Zahlen wie Rabatt,
   Stornofrist und Kinderpreis kommen direkt aus den Buchungsregeln und Preisen.
@@ -101,7 +109,7 @@ Playwright (Browser).
 ```bash
 cd website/site
 npm run preview:build      # → preview/dist/index.html
-NODE_PATH=$(npm root -g) npm run preview:check   # 9 Browser-Prüfungen
+NODE_PATH=$(npm root -g) npm run preview:check   # 10 Browser-Prüfungen
 ```
 
 - Es sind dieselben Seiten, Komponenten und API-Routen. Nur einige Server-Module sind ersetzt
@@ -191,8 +199,8 @@ So funktioniert der Versand:
 ### Prüfen
 
 ```bash
-npm run typecheck && npm run lint && npm test   # Typen, Lint, 49 Unit-Tests
-npm run build && npm run test:e2e               # 26 Browser-Prüfungen (Desktop, Tablet, zwei Handys)
+npm run typecheck && npm run lint && npm test   # Typen, Lint, 53 Unit-Tests
+npm run build && npm run test:e2e               # 27 Browser-Prüfungen (Desktop, Tablet, zwei Handys)
 ```
 
 Für die E2E-Tests wird einmalig Chromium gebraucht: `npx playwright install chromium`.

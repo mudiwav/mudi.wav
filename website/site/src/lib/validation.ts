@@ -18,7 +18,7 @@ export interface BookingInput {
 export type FieldErrors = Partial<Record<"name" | "email" | "phone" | "consent" | "slot", DictKey>>;
 
 // Steuerzeichen (außer Zeilenumbruch in der Anmerkung) entfernen
-const clean = (v: unknown, max: number, multiline = false) =>
+export const clean = (v: unknown, max: number, multiline = false) =>
   typeof v === "string"
     ? v.replace(multiline ? /[\u0000-\u0009\u000B-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g, "").trim().slice(0, max)
     : "";

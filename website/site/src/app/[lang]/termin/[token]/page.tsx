@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { BookLink } from "@/components/booking/BookLink";
 import { CancelBooking } from "@/components/booking/CancelBooking";
+import { ReviewForm } from "@/components/booking/ReviewForm";
+import { Stars } from "@/components/Stars";
 import { CONTACT, getService, getStylist, type Lang } from "@/lib/content";
 import { bookingCode } from "@/lib/api";
 import { customerCancelCheck } from "@/lib/booking";
-import { getBookingByToken, getDb } from "@/lib/db";
+import { getBookingByToken, getDb, getReviewForBooking } from "@/lib/db";
 import { longDate } from "@/lib/format";
 import { money, t } from "@/lib/i18n";
+import { authorName, reviewCheck } from "@/lib/reviews";
 import { berlinNow, toHHMM } from "@/lib/time";
 
 type Props = { params: Promise<{ lang: string; token: string }> };
@@ -23,13 +26,17 @@ export default async function ManagePage({ params }: Props) {
   const { lang: raw, token } = await params;
   const lang = raw as Lang;
   await connection();
-  const b = getBookingByToken(getDb(), token);
+  const db = getDb();
+  const b = getBookingByToken(db, token);
 
   if (!b) notFound();
+  const now = berlinNow();
+  const review = getReviewForBooking(db, b.id);
+  const canReview = reviewCheck(b, review, now) === "ok";
 
   const svc = getService(b.serviceId);
   const who = getStylist(b.stylistId);
-  const check = customerCancelCheck(b, berlinNow());
+  const check = customerCancelCheck(b, now);
   const from = svc?.from ? `${t(lang, "services.from")} ` : "";
 
   return (
@@ -60,6 +67,18 @@ export default async function ManagePage({ params }: Props) {
           </div>
         )}
       </div>
+      {canReview && <ReviewForm lang={lang} token={b.token} author={authorName(b.name)} />}
+      {review && (
+        <div className="review-done" role="status">
+          <p className="review-done__title">{t(lang, "rv.thanks")}</p>
+          {review.status !== "hidden" && <p>{t(lang, review.status === "approved" ? "rv.live" : "rv.pending")}</p>}
+          <div className="review-done__yours">
+            <span className="sr-only">{t(lang, "rv.yours")}: </span>
+            <Stars value={review.rating} label={t(lang, "rv.stars", { n: String(review.rating) })} />
+            {review.text && <p>{review.text}</p>}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

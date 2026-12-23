@@ -13,7 +13,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "node e2e/run.mjs"
+    "test:e2e": "node e2e/run.mjs",
+    "preview:build": "node preview/build.mjs",
+    "preview:check": "node preview/check.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -26,6 +28,7 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "playwright": "^1.63.0",

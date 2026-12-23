@@ -91,6 +91,25 @@ Playwright (Browser).
 - **SEO**: Metadaten, `hreflang`, strukturierte Daten (`HairSalon`), Sitemap.
   Standardmäßig `noindex`, freischalten mit `SITE_INDEXABLE=true`.
 
+### Vorschau ohne Server (zum Zeigen per Link)
+
+`preview/` baut dieselbe Seite als eine einzige HTML-Datei, die ohne Server läuft:
+
+```bash
+cd website/site
+npm run preview:build      # → preview/dist/index.html
+NODE_PATH=$(npm root -g) npm run preview:check   # 8 Browser-Prüfungen
+```
+
+- Es sind dieselben Seiten, Komponenten und API-Routen. Nur einige Server-Module sind ersetzt
+  (`preview/shims/`): Buchungen liegen im `localStorage` des Browsers statt in SQLite, E-Mails
+  entfallen, und die Seiten heißen in der Adresszeile `#start`, `#en-impressum`,
+  `#buchung-<token>` usw.
+- Buchen, die freien Zeiten, der Schutz gegen Doppelbuchungen und die 24-Stunden-Regel beim
+  Stornieren laufen dadurch mit dem echten Code.
+- Ehrlich gekennzeichnet: Bestätigung und Fußzeile sagen, dass Buchungen nur in diesem Browser
+  gespeichert werden. Den Admin-Bereich gibt es in der Vorschau nicht.
+
 ### Starten
 
 Voraussetzung: Node.js ab 22.13.

@@ -5,3 +5,4 @@ next-env.d.ts
 data/*.db*
 .env*.local
 e2e/out/
+preview/dist/

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Osman's Barbershop – Herrenfriseur in Krefeld-Fischeln & Willich · seit 2008</title>
+<meta name="description" content="Osman's Barbershop: Haarschnitt, Skin Fade, Bartpflege, Rasur mit dem Messer, Dampfbad und Kopfmassage. Krefeld, Kölner Str. 536 und Willich, Krusestraße 2. Ohne Termin – reinkommen und drankommen.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<!-- ================= LOADER: die Klinge schneidet ================= -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__half loader__half--top"></div>
+  <div class="loader__half loader__half--bottom"></div>
+  <div class="loader__center">
+    <p class="loader__since">seit 2008</p>
+    <div class="loader__word"><span>O</span><span>S</span><span>M</span><span>A</span><span>N</span><span>'</span><span>S</span></div>
+    <div class="loader__bar"><i></i></div>
+    <p class="loader__count"><b>0</b></p>
+  </div>
+  <div class="loader__slash"></div>
+</div>
+
+<!-- ================= Cursor, Effekte ================= -->
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__dot"></div>
+  <div class="cursor__ring"><span class="cursor__label"></span></div>
+</div>
+<canvas class="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<a class="demo-badge" href="#top" title="Konzeptentwurf">
+  <i></i>Entwurf · Neues Webdesign
+</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <a href="#top" class="logo" data-cursor="Start" aria-label="Osman's Barbershop – nach oben">
+    <span class="logo__word">Osman's</span>
+    <span class="logo__sub">Barbershop · est. 2008</span>
+  </a>
+  <nav class="nav__links" aria-label="Hauptnavigation">
+    <a href="#erlebnis">Erlebnis</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#preise">Preise</a>
+    <a href="#shops">Shops</a>
+  </nav>
+  <div class="nav__right">
+    <span class="status" data-status><i></i><b>…</b></span>
+    <button class="btn btn--gold btn--sm magnetic" data-book data-cursor="Los">Termin anfragen</button>
+    <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" aria-hidden="true">
+  <div class="menu__bg"></div>
+  <nav class="menu__links">
+    <a href="#erlebnis"><small>01</small>Erlebnis</a>
+    <a href="#galerie"><small>02</small>Galerie</a>
+    <a href="#preise"><small>03</small>Preise</a>
+    <a href="#shops"><small>04</small>Shops</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="tel:+4921519355979">Krefeld · 02151 935 59 79</a>
+    <a href="tel:+4921548940640">Willich · 02154 894 06 40</a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" data-spot>
+  <div class="hero__media">
+    <img src="img/team.jpg" alt="Das Team von Osman's Barbershop im Laden in Krefeld" class="hero__img">
+  </div>
+  <div class="hero__spot" aria-hidden="true"></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="kicker hero__kicker"><span class="kicker__line"></span>Herrenfriseur · Krefeld-Fischeln &amp; Willich</p>
+    <h1 class="hero__title">
+      <span class="row"><span class="t">Gentleman's</span></span>
+      <span class="row"><span class="t">Choice<b class="gold">.</b></span></span>
+    </h1>
+    <p class="hero__lead">Haarschnitt, Bart, heiße Rasur – <em>seit 2008</em>. Keine Voranmeldung nötig: <strong>reinkommen &amp; drankommen.</strong></p>
+    <div class="hero__cta">
+      <button class="btn btn--gold btn--lg magnetic" data-book data-cursor="Los">
+        <span>Termin anfragen</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <a href="#preise" class="btn btn--line magnetic" data-cursor="Preise">Preise ansehen</a>
+    </div>
+  </div>
+
+  <div class="hero__facts">
+    <div><b data-count="2008">2008</b><span>gegründet</span></div>
+    <div><b data-count="2">2</b><span>Shops</span></div>
+    <div><b>0</b><span>Termin nötig</span></div>
+  </div>
+
+  <a href="#erlebnis" class="scroll-cue" data-cursor="Runter" aria-label="Weiter nach unten">
+    <svg viewBox="0 0 120 120"><defs><path id="cue" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text textLength="272" lengthAdjust="spacing"><textPath href="#cue" textLength="272" lengthAdjust="spacing">scroll ✦ scroll ✦ scroll ✦ </textPath></text></svg>
+    <i>↓</i>
+  </a>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Haarschnitt</span><i>✦</i><span class="o">Skin Fade</span><i>✦</i><span>Bart formen</span><i>✦</i><span class="o">Messerrasur</span><i>✦</i><span>Dampfbad</span><i>✦</i><span class="o">Kopfmassage</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ================= ERLEBNIS ================= -->
+<section class="exp" id="erlebnis">
+  <div class="exp__head">
+    <p class="kicker"><span class="num">01</span>Das Erlebnis</p>
+    <p class="exp__statement" data-words>Bei uns bekommst du mehr als einen Haarschnitt. Bart- und Nackenrasur, Masken mit Dampfbad und Kopfmassage – und Ohrenhaare entfernen wir auf orientalische Art: <span class="fire" data-cursor="Heiß">mit Feuer.</span></p>
+  </div>
+
+  <div class="exp__grid">
+    <article class="ritual spotlight" data-cursor="Ansehen">
+      <span class="ritual__no">01</span>
+      <svg class="ritual__ico" viewBox="0 0 48 48"><circle cx="13" cy="35" r="6"/><circle cx="35" cy="35" r="6"/><path d="M17 31 L34 6 M31 31 L14 6"/></svg>
+      <h3>Haarschnitt</h3>
+      <p>Klassisch mit der Schere, mit Maschine oder als Skin Fade mit dem Messer – trocken oder nass.</p>
+      <span class="ritual__from">ab <b>13 €</b></span>
+    </article>
+    <article class="ritual spotlight" data-cursor="Ansehen">
+      <span class="ritual__no">02</span>
+      <svg class="ritual__ico" viewBox="0 0 48 48"><path d="M8 14 C 12 34, 36 34, 40 14"/><path d="M14 18 C 18 40, 30 40, 34 18"/><path d="M24 22 V 42"/></svg>
+      <h3>Bart</h3>
+      <p>Vollbart formen, Konturen sauber ziehen oder eine glatte Rasur, ganz klassisch mit der Klinge.</p>
+      <span class="ritual__from">ab <b>8 €</b></span>
+    </article>
+    <article class="ritual spotlight" data-cursor="Ansehen">
+      <span class="ritual__no">03</span>
+      <svg class="ritual__ico" viewBox="0 0 48 48"><path d="M16 40 C 10 30, 22 26, 16 16 M24 40 C 18 30, 30 26, 24 16 M32 40 C 26 30, 38 26, 32 16"/></svg>
+      <h3>Pflege</h3>
+      <p>Dampfbehandlung, Maske, Kopfmassage, Augenbrauen mit dem Faden – runterkommen inklusive.</p>
+      <span class="ritual__from">ab <b>6 €</b></span>
+    </article>
+    <article class="ritual ritual--special spotlight" data-cursor="Gönn dir">
+      <span class="ritual__no">04</span>
+      <svg class="ritual__ico" viewBox="0 0 48 48"><path d="M24 5 L29 18 L43 18 L32 27 L36 41 L24 32 L12 41 L16 27 L5 18 L19 18 Z"/></svg>
+      <h3>Osman's Special</h3>
+      <p>Das Paket für alle, die sich eine richtige Auszeit gönnen wollen. Exklusiv im Shop in Krefeld.</p>
+      <span class="ritual__from"><b data-count="50">50</b> €</span>
+    </article>
+  </div>
+</section>
+
+<!-- ================= GALERIE ================= -->
+<section class="gallery" id="galerie">
+  <div class="gallery__head">
+    <div>
+      <p class="kicker"><span class="num">02</span>Galerie</p>
+      <h2 class="h2">Zwei Shops.<br><em>Ein Stil.</em></h2>
+    </div>
+    <div class="filter" role="tablist" aria-label="Galerie filtern">
+      <span class="filter__pill"></span>
+      <button class="is-active" data-filter="all" role="tab">Alle</button>
+      <button data-filter="krefeld" role="tab">Krefeld</button>
+      <button data-filter="willich" role="tab">Willich</button>
+    </div>
+  </div>
+
+  <div class="gallery__grid" data-gallery>
+    <figure class="gi gi--wide" data-shop="krefeld" data-cursor="Öffnen">
+      <img src="img/krefeld-stuehle.jpg" alt="Barberstühle in Leder, Krefeld" loading="lazy">
+      <figcaption><b>Krefeld</b>Die Stuhlreihe</figcaption>
+    </figure>
+    <figure class="gi gi--tall" data-shop="willich" data-cursor="Öffnen">
+      <img src="img/willich-raum.jpg" alt="Der Laden in Willich" loading="lazy">
+      <figcaption><b>Willich</b>Der Laden</figcaption>
+    </figure>
+    <figure class="gi" data-shop="krefeld" data-cursor="Öffnen">
+      <img src="img/krefeld-lounge.jpg" alt="Lounge mit Chesterfield-Sofa und Grammophon, Krefeld" loading="lazy">
+      <figcaption><b>Krefeld</b>Chesterfield-Lounge</figcaption>
+    </figure>
+    <figure class="gi" data-shop="willich" data-cursor="Öffnen">
+      <img src="img/willich-plaetze.jpg" alt="Waschplätze mit Spiegeln, Willich" loading="lazy">
+      <figcaption><b>Willich</b>Waschplätze</figcaption>
+    </figure>
+    <figure class="gi gi--tall" data-shop="willich" data-cursor="Öffnen">
+      <img src="img/willich-spiegel.jpg" alt="Spiegelreihe in Willich" loading="lazy">
+      <figcaption><b>Willich</b>Spiegelreihe</figcaption>
+    </figure>
+    <figure class="gi gi--wide" data-shop="krefeld" data-cursor="Öffnen">
+      <img src="img/krefeld-stuhl.jpg" alt="Barberstuhl im Detail, Krefeld" loading="lazy">
+      <figcaption><b>Krefeld</b>Dein Platz</figcaption>
+    </figure>
+    <figure class="gi gi--wide" data-shop="krefeld" data-cursor="Öffnen">
+      <img src="img/krefeld-theke.jpg" alt="Theke mit großer Uhr, Krefeld" loading="lazy">
+      <figcaption><b>Krefeld</b>Empfang</figcaption>
+    </figure>
+    <figure class="gi gi--tall" data-shop="willich" data-cursor="Öffnen">
+      <img src="img/willich-theke.jpg" alt="Empfang in Willich" loading="lazy">
+      <figcaption><b>Willich</b>Empfang</figcaption>
+    </figure>
+    <figure class="gi gi--wide" data-shop="krefeld" data-cursor="Öffnen">
+      <img src="img/team.jpg" alt="Das Team von Osman's" loading="lazy">
+      <figcaption><b>Krefeld</b>Das Team</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PREISE ================= -->
+<section class="prices" id="preise">
+  <div class="prices__bg parallax"><img src="img/pinsel.jpg" alt="" data-speed="0.25"></div>
+  <div class="prices__inner">
+    <div class="prices__head">
+      <p class="kicker"><span class="num">03</span>Preisliste</p>
+      <h2 class="h2">Ehrliche <em>Preise.</em></h2>
+    </div>
+
+    <div class="prices__bar">
+      <div class="filter filter--shop" role="tablist" aria-label="Shop wählen">
+        <span class="filter__pill"></span>
+        <button class="is-active" data-shop="krefeld" role="tab">Krefeld</button>
+        <button data-shop="willich" role="tab">Willich</button>
+      </div>
+      <div class="cats" data-cats>
+        <button class="cat is-active" data-cat="all">Alles</button>
+        <button class="cat" data-cat="haar">Haare</button>
+        <button class="cat" data-cat="bart">Bart</button>
+        <button class="cat" data-cat="pflege">Pflege &amp; Extras</button>
+      </div>
+    </div>
+
+    <ul class="plist" data-plist></ul>
+    <p class="prices__note">Alle Preise in Euro inkl. MwSt. · Änderungen vorbehalten</p>
+  </div>
+</section>
+
+<!-- ================= SHOPS ================= -->
+<section class="shops" id="shops">
+  <div class="shops__head">
+    <p class="kicker"><span class="num">04</span>Unsere Shops</p>
+    <h2 class="h2">Komm <em>vorbei.</em></h2>
+    <p class="shops__walkin"><span class="walkin">Walk-in</span>Kein Termin nötig – natürlich kannst du dir aber auch einen geben lassen.</p>
+  </div>
+
+  <div class="shops__grid">
+    <article class="shop spotlight" data-tilt>
+      <div class="shop__img"><img src="img/krefeld-lounge.jpg" alt="Shop Krefeld" loading="lazy"></div>
+      <div class="shop__body">
+        <p class="shop__city">Krefeld <small>Fischeln</small></p>
+        <address>Kölner Straße 536<br>47807 Krefeld</address>
+        <button class="shop__tel" data-copy="02151 935 59 79" data-cursor="Kopieren"><span data-scramble>02151 – 935 59 79</span><small>Tippen zum Kopieren</small></button>
+        <div class="shop__btns">
+          <a class="btn btn--gold btn--sm" href="tel:+4921519355979" data-cursor="Anrufen">Anrufen</a>
+          <a class="btn btn--line btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=K%C3%B6lner+Str.+536,+47807+Krefeld" target="_blank" rel="noopener" data-cursor="Route">Route ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="shop spotlight" data-tilt>
+      <div class="shop__img"><img src="img/willich-plaetze.jpg" alt="Shop Willich" loading="lazy"></div>
+      <div class="shop__body">
+        <p class="shop__city">Willich</p>
+        <address>Krusestraße 2<br>47877 Willich</address>
+        <button class="shop__tel" data-copy="02154 894 06 40" data-cursor="Kopieren"><span data-scramble>02154 – 894 06 40</span><small>Tippen zum Kopieren</small></button>
+        <div class="shop__btns">
+          <a class="btn btn--gold btn--sm" href="tel:+4921548940640" data-cursor="Anrufen">Anrufen</a>
+          <a class="btn btn--line btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Krusestra%C3%9Fe+2,+47877+Willich" target="_blank" rel="noopener" data-cursor="Route">Route ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="hours spotlight">
+      <div class="hours__top">
+        <h3>Öffnungs&shy;zeiten</h3>
+        <span class="status" data-status><i></i><b>…</b></span>
+      </div>
+      <ul class="hours__list" data-hours></ul>
+      <p class="hours__note">Gilt für beide Shops.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOCIAL / BEWERTUNGEN ================= -->
+<section class="social">
+  <div class="social__grid">
+    <a class="insta spotlight" href="https://www.instagram.com/osmans_barbershop_fischeln/" target="_blank" rel="noopener" data-cursor="Folgen">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <span class="insta__label">Instagram · Krefeld-Fischeln</span>
+      <b>@osmans_barbershop_fischeln</b>
+      <i>↗</i>
+    </a>
+    <a class="insta spotlight" href="https://www.instagram.com/osman_herren_friseur/" target="_blank" rel="noopener" data-cursor="Folgen">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <span class="insta__label">Instagram</span>
+      <b>@osman_herren_friseur</b>
+      <i>↗</i>
+    </a>
+    <div class="reviews spotlight">
+      <div class="reviews__stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+      <p class="reviews__title">Eure Google-Bewertungen</p>
+      <p class="reviews__text">Platzhalter: Hier werden beim Livegang die echten Google-Bewertungen eurer Kunden automatisch eingebunden.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <p class="kicker kicker--center">Bereit für einen frischen Schnitt?</p>
+  <button class="cta__big" data-book data-cursor="Los">
+    <span class="cta__line"><span>Stuhl</span></span>
+    <span class="cta__line"><span><em>reservieren</em></span></span>
+    <i class="cta__arrow">→</i>
+  </button>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__word" aria-hidden="true">
+    <span>O</span><span>S</span><span>M</span><span>A</span><span>N</span><span>'</span><span>S</span>
+  </div>
+  <div class="footer__row">
+    <span>© <span data-year>2026</span> Osman's Barbershop · Krefeld &amp; Willich</span>
+    <span class="footer__links">
+      <a href="https://de-de.facebook.com/Friseurosman" target="_blank" rel="noopener" data-cursor="Facebook">Facebook</a>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </span>
+    <a href="#top" class="footer__up" data-cursor="Hoch">Nach oben ↑</a>
+  </div>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" aria-hidden="true" role="dialog" aria-label="Bildansicht">
+  <div class="lightbox__bg" data-lb-close></div>
+  <figure class="lightbox__fig">
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button class="lightbox__btn lightbox__prev" data-lb-prev aria-label="Vorheriges Bild" data-cursor="Zurück">←</button>
+  <button class="lightbox__btn lightbox__next" data-lb-next aria-label="Nächstes Bild" data-cursor="Weiter">→</button>
+  <button class="lightbox__close" data-lb-close aria-label="Schließen" data-cursor="Schließen">×</button>
+  <p class="lightbox__count"></p>
+</div>
+
+<!-- ================= TERMIN-ANFRAGE ================= -->
+<div class="book" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Termin anfragen">
+  <div class="book__bg" data-close></div>
+  <div class="book__panel">
+    <button class="book__x" data-close aria-label="Schließen" data-cursor="Schließen">×</button>
+    <div class="book__progress"><span></span></div>
+    <p class="book__label">Schritt <b data-stepno>1</b> von 4</p>
+
+    <div class="book__step is-active" data-step="1">
+      <h3>Welcher <em>Shop?</em></h3>
+      <div class="pick" data-pick="shop">
+        <button class="pick__opt"><img src="img/krefeld-lounge.jpg" alt=""><span><b>Krefeld</b>Kölner Straße 536</span></button>
+        <button class="pick__opt"><img src="img/willich-plaetze.jpg" alt=""><span><b>Willich</b>Krusestraße 2</span></button>
+      </div>
+    </div>
+
+    <div class="book__step" data-step="2">
+      <h3>Was dürfen wir <em>machen?</em></h3>
+      <p class="book__hint">Mehrfachauswahl möglich</p>
+      <div class="chips" data-chips="service" data-multi>
+        <button class="chip">Haarschnitt</button>
+        <button class="chip">Skin Fade</button>
+        <button class="chip">Bart formen</button>
+        <button class="chip">Glatt-Rasur</button>
+        <button class="chip">Kinderhaarschnitt</button>
+        <button class="chip">Dampfbad</button>
+        <button class="chip">Kopfmassage</button>
+        <button class="chip" data-krefeld-only>Osman's Special Paket</button>
+      </div>
+    </div>
+
+    <div class="book__step" data-step="3">
+      <h3>Wann passt's <em>dir?</em></h3>
+      <div class="days" data-days></div>
+      <div class="chips chips--sm" data-chips="time">
+        <button class="chip">9 – 12 Uhr</button>
+        <button class="chip">12 – 15 Uhr</button>
+        <button class="chip" data-not-sat>15 – 18 Uhr</button>
+      </div>
+    </div>
+
+    <div class="book__step" data-step="4">
+      <h3>Wie erreichen <em>wir dich?</em></h3>
+      <label class="field"><span>Name</span><input data-name autocomplete="name" placeholder="Dein Name"></label>
+      <label class="field"><span>Handy</span><input data-tel type="tel" autocomplete="tel" placeholder="Für die Bestätigung"></label>
+    </div>
+
+    <div class="book__step book__done" data-step="5">
+      <div class="done__ico"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27 l7 7 l15 -16"/></svg></div>
+      <h3>Anfrage <em>ist raus!</em></h3>
+      <p class="done__sum" data-summary></p>
+      <p class="done__demo">Demo-Hinweis: Im Livebetrieb landet die Anfrage direkt beim Shop (z. B. per E-Mail oder WhatsApp) und ihr bestätigt den Termin.</p>
+      <div class="done__btns">
+        <a class="btn btn--gold" data-call href="tel:+4921519355979">Lieber direkt anrufen</a>
+        <button class="btn btn--line" data-close>Fertig</button>
+      </div>
+    </div>
+
+    <div class="book__nav">
+      <button class="btn btn--line btn--sm" data-prev>Zurück</button>
+      <button class="btn btn--gold btn--sm" data-next>Weiter</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

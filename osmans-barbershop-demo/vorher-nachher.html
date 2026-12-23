@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Osman's Barbershop – Vorher / Nachher</title>
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url("fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Bodoni"; src: url("fonts/bodoni-moda-latin-opsz-italic.woff2") format("woff2"); font-style: italic; font-weight: 400 900; }
+  @font-face { font-family: "Familjen"; src: url("fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; }
+  :root { --bg: #0c0b0a; --bg2: #161411; --cream: #efe6d6; --dim: rgba(239,230,214,.65); --line: rgba(239,230,214,.12); --gold: #c9a35c; --red: #d0583f; --green: #6fcf97; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--cream); font: 17px/1.6 "Familjen", system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font: 900 clamp(3rem, 10vw, 7rem)/.85 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 0 0 1rem; }
+  h1 em, h2 em { font-family: "Bodoni", Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); text-transform: none; }
+  h2 { font: 800 clamp(2rem, 5vw, 3.4rem)/.95 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; margin: 4rem 0 1.4rem; }
+  .lead { color: var(--dim); max-width: 60ch; font-size: 1.1rem; }
+  .cta { display: inline-block; margin-top: 1.4rem; padding: 1rem 1.5rem; background: var(--gold); color: var(--bg); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem 1.5rem; }
+  .card h3 { margin: 0 0 .9rem; font: 800 1.6rem/1 "Big Shoulders", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  .old h3 { color: var(--red); } .new h3 { color: var(--green); }
+  ul { margin: 0; padding-left: 1.1rem; } li { margin: .55rem 0; } li b { color: var(--cream); } li { color: var(--dim); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.6rem; }
+  figure { margin: 0; } figure img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  figcaption { font-size: .85rem; color: var(--dim); margin-top: .5rem; }
+  .tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: .2rem .5rem; border-radius: 3px; margin-right: .5rem; }
+  .tag--old { background: rgba(208,88,63,.18); color: var(--red); } .tag--new { background: rgba(111,207,151,.15); color: var(--green); }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 640px; }
+  ol { padding-left: 1.2rem; } ol li { color: var(--dim); }
+  .note { font-size: .85rem; color: var(--dim); border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 1.2rem; }
+  @media (max-width: 760px) { .grid, .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="letter-spacing:.24em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:var(--gold)">Gesprächshilfe · Osman's Barbershop</p>
+  <h1>Vorher <em>/</em> Nachher</h1>
+  <p class="lead">Was an der jetzigen Website (osmanherren-friseur.de) bremst, was der neue Entwurf besser macht und wie du das Gespräch führen kannst.</p>
+  <a class="cta" href="index.html">Neuen Entwurf öffnen →</a>
+
+  <h2>Auf einen <em>Blick</em></h2>
+  <div class="grid">
+    <div class="card old">
+      <h3>Jetzige Seite</h3>
+      <ul>
+        <li><b>Tippfehler im Startbild:</b> „GENTLEMAN CHOISE“ ist das Erste, was jeder Besucher sieht.</li>
+        <li><b>Veraltete Technik:</b> WordPress 5.4 (von 2020) mit Slider Revolution 6.1.3 und LayerSlider 6.9.2. Alte Versionen sind ein Sicherheitsrisiko und machen die Seite langsam.</li>
+        <li><b>Leere Shop-Seiten:</b> „Krefeld“ und „Willich“ zeigen nur einen Bilder-Slider, ohne Adresse, Öffnungszeiten oder Text.</li>
+        <li><b>Reste vom Template:</b> Die Seite lädt noch ein Bild vom Demo-Server des gekauften Themes (qodeinteractive.com).</li>
+        <li><b>Preise unübersichtlich:</b> zwei lange Listen untereinander, Krefeld oder Willich steht nur auf einem Bild daneben.</li>
+        <li><b>Keine Terminanfrage</b>, keine Bewertungen, Instagram nur als kleines Symbol.</li>
+        <li><b>Look:</b> Clipart-Icons auf hellgrauem Grund passen nicht zum edlen Laden mit Chesterfield-Sofas und Kupferlampen.</li>
+      </ul>
+    </div>
+    <div class="card new">
+      <h3>Neuer Entwurf</h3>
+      <ul>
+        <li><b>Edles, dunkles Design</b> in den Farben des Ladens: Holz, Leder, Messing.</li>
+        <li><b>Live-Anzeige</b> „Jetzt geöffnet · bis 18 Uhr“ mit Hervorhebung des heutigen Tages.</li>
+        <li><b>Galerie beider Shops</b> mit Filter (Krefeld / Willich) und Vollbild-Ansicht zum Durchwischen.</li>
+        <li><b>Preise umschaltbar</b> nach Shop und Kategorie (Haare, Bart, Pflege).</li>
+        <li><b>Terminanfrage in 4 Schritten:</b> Shop, Leistung, Tag (Sonntage und Feiertage gesperrt), Kontakt.</li>
+        <li><b>Ein Tipp genügt:</b> anrufen, Route planen oder Nummer kopieren, für beide Shops.</li>
+        <li><b>Fürs Handy gebaut</b>, schnell, ohne schwere Baukasten-Plugins.</li>
+        <li><b>Tippfehler korrigiert:</b> „Gentleman's Choice.“</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Startseite</h2>
+  <div class="pair">
+    <figure><img src="pitch/alt-start.jpg" alt="Alte Startseite" loading="lazy"><figcaption><span class="tag tag--old">Vorher</span>Tippfehler „CHOISE“, überladenes Menü</figcaption></figure>
+    <figure><img src="pitch/neu-start.jpg" alt="Neue Startseite" loading="lazy"><figcaption><span class="tag tag--new">Nachher</span>Klare Botschaft, Live-Status, Termin-Button</figcaption></figure>
+  </div>
+
+  <h2>Shops &amp; <em>Galerie</em></h2>
+  <div class="pair">
+    <figure><img src="pitch/alt-unterseite-krefeld.jpg" alt="Alte Unterseite Krefeld" loading="lazy"><figcaption><span class="tag tag--old">Vorher</span>Unterseite „Krefeld“: nur ein Slider, keine Infos</figcaption></figure>
+    <figure><img src="pitch/neu-galerie.jpg" alt="Neue Galerie" loading="lazy"><figcaption><span class="tag tag--new">Nachher</span>Galerie mit Filter und Vollbild</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure><img src="pitch/alt-startseite-unten.jpg" alt="Alte Startseite unten" loading="lazy"><figcaption><span class="tag tag--old">Vorher</span>Clipart-Icons, Adressen klein am Rand</figcaption></figure>
+    <figure><img src="pitch/neu-shops.jpg" alt="Neue Shop-Karten" loading="lazy"><figcaption><span class="tag tag--new">Nachher</span>Beide Shops mit Anrufen, Route und Öffnungszeiten</figcaption></figure>
+  </div>
+
+  <h2>Preise &amp; <em>Termin</em></h2>
+  <div class="pair">
+    <figure><img src="pitch/alt-preise.jpg" alt="Alte Preisliste" loading="lazy"><figcaption><span class="tag tag--old">Vorher</span>Zwei Listen untereinander</figcaption></figure>
+    <figure><img src="pitch/neu-preise.jpg" alt="Neue Preisliste" loading="lazy"><figcaption><span class="tag tag--new">Nachher</span>Umschalter Krefeld / Willich und Kategorien</figcaption></figure>
+  </div>
+  <div class="pair">
+    <div></div>
+    <figure><img src="pitch/neu-termin.jpg" alt="Neue Terminanfrage" loading="lazy"><figcaption><span class="tag tag--new">Neu</span>Terminanfrage: Sonntage und Feiertage automatisch gesperrt</figcaption></figure>
+  </div>
+
+  <h2>Auf dem <em>Handy</em></h2>
+  <div class="phones">
+    <figure><img src="pitch/alt-handy.jpg" alt="Alte Seite auf dem Handy" loading="lazy"><figcaption><span class="tag tag--old">Vorher</span></figcaption></figure>
+    <figure><img src="pitch/neu-handy.jpg" alt="Neue Seite auf dem Handy" loading="lazy"><figcaption><span class="tag tag--new">Nachher</span></figcaption></figure>
+  </div>
+
+  <h2>So führst du das <em>Gespräch</em></h2>
+  <ol>
+    <li><b>Kurz vorstellen</b> und sagen, dass du dir ihre Website angesehen und einfach mal einen Entwurf gebaut hast.</li>
+    <li><b>Erst die alte Seite zeigen</b> (Handy, Startbild mit „CHOISE“), dann die neue öffnen. Der Unterschied spricht für sich.</li>
+    <li><b>Selbst klicken lassen:</b> Galerie öffnen, Preise umschalten, Terminanfrage ausprobieren.</li>
+    <li><b>Fragen stellen:</b> Wie kommen neue Kunden heute zu euch? Wer pflegt die Seite? Sollen Termine eher per Telefon, WhatsApp oder online laufen?</li>
+    <li><b>Nächste Schritte nennen:</b> Impressum und Datenschutz übernehmen, echte Google-Bewertungen einbinden, Anfragen per E-Mail oder WhatsApp anschließen, auf die bestehende Domain umziehen.</li>
+  </ol>
+
+  <p class="note">Alle Fakten über die jetzige Seite wurden am 23.12.2026 direkt auf osmanherren-friseur.de geprüft (Quelltext und Screenshots). Fotos, Preise, Adressen und Öffnungszeiten im Entwurf stammen von dieser Website.</p>
+</div>
+</body>
+</html>

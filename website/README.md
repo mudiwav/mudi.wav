@@ -45,44 +45,15 @@ Playwright (Browser).
 
 ### Was die Seite kann
 
-- **Startseite**: Hero, Leistungen und Preise mit animiertem Kategorie-Wechsel, Team,
-  Öffnungszeiten mit Live-Status in Krefelder Zeit, besondere Tage (NRW-Feiertage und
-  eingetragene Schließtage), Anfahrt.
+- **Startseite** bewusst kurz (auf dem Handy etwa 7 Bildschirmhöhen): Einstieg, nächste
+  freie Termine, Leistungen und Preise mit Kategorie-Wechsel, Team als drei Zeilen (Tipp =
+  Termin bei dieser Person), Öffnungszeiten mit Live-Status in Krefelder Zeit, die nächsten
+  drei besonderen Tage (NRW-Feiertage und eingetragene Schließtage), Kontakt.
 - **Nächste freie Termine**: direkt unter dem Einstieg, live aus dem Buchungskalender.
   - Je Tag die früheste Zeit und weitere Zeiten über den Tag verteilt, jeweils mit der
     Person, die den Termin bekäme.
   - Ein Tipp auf eine Zeit öffnet die Buchung bei Schritt 5, nur noch Name und Kontakt fehlen.
   - Die Liste aktualisiert sich jede Minute und sofort nach einer Buchung.
-- **Looks-Galerie**: 12 Trend-Schnitte mit Längen-Filter.
-  - Grafiken statt Fotos: Jede Strähnen-Zeichnung wird aus Länge, Spitzen, Wellen, Pony,
-    Fade, Bart und Farbton erzeugt.
-  - Dauer und Preis kommen aus der Preisliste.
-  - „Diesen Look buchen“ wählt Leistung und Person vor und trägt den Wunsch-Look als
-    Anmerkung ein.
-- **Echte Online-Buchung**: Leistung → Friseur:in (oder „egal wer“) → Tag → Uhrzeit → Daten.
-  - Freie Zeiten berechnet der Server aus Öffnungszeiten, Arbeitstagen, Feiertagen,
-    Schließtagen und bestehenden Terminen.
-  - Doppelbuchungen sind ausgeschlossen, weil der Server die Verfügbarkeit in einer
-    Schreib-Transaktion noch einmal prüft.
-  - 10 % Online-Rabatt, Buchungscode, Bestätigung per E-Mail mit Kalender-Anhang.
-- **Termin verwalten**: über einen geheimen Link `/termin/<token>`. Online stornieren geht
-  bis 24 Stunden vorher, danach zeigt die Seite einen Hinweis, dass man anrufen soll.
-- **Admin-Bereich** `/admin`:
-  - Termine (14-Tage-Ansicht, Salon kann absagen).
-  - Schließtage und Sonderöffnungszeiten anlegen und löschen.
-  - Postausgang: alle E-Mails mit Versandstatus, „Erneut senden“, Test-Mail und
-    HTML-Vorschau.
-- **Bewertungen** (echt, ohne ausgedachte Einträge):
-  - Bewerten kann nur, wer einen Termin hatte: über den persönlichen Termin-Link, ab Ende des
-    Termins bis 60 Tage danach, je Termin einmal. Mit Einwilligung zur Veröffentlichung.
-  - Öffentlich erscheint nur Vorname und Initial („Rita T.“), dazu Leistung und Monat.
-  - Sichtbar erst nach Freigabe im Admin-Bereich (Reiter „Bewertungen“). Ohne freigegebene
-    Bewertung ist der Bereich auf der Startseite ausgeblendet.
-  - Hinweis auf der Seite, wie geprüft wird (§ 5b UWG). Im Admin-Bereich der Hinweis, auch
-    kritische Bewertungen freizugeben.
-- **Häufige Fragen** (`#fragen`, auch in der Fußzeile): acht Antworten als aufklappbare Liste
-  (ohne JavaScript bedienbar), mit strukturierten Daten für Suchmaschinen. Zahlen wie Rabatt,
-  Stornofrist und Kinderpreis kommen direkt aus den Buchungsregeln und Preisen.
 - **Auf dem Handy**:
   - Buchungsleiste unten („Termin buchen · −10 %“ und Anrufen). Sie erscheint nach dem
     Einstieg und verschwindet bei anderen Buchen-Knöpfen und bei geöffnetem Menü.
@@ -199,8 +170,8 @@ So funktioniert der Versand:
 ### Prüfen
 
 ```bash
-npm run typecheck && npm run lint && npm test   # Typen, Lint, 53 Unit-Tests
-npm run build && npm run test:e2e               # 27 Browser-Prüfungen (Desktop, Tablet, zwei Handys)
+npm run typecheck && npm run lint && npm test   # Typen, Lint, 50 Unit-Tests
+npm run build && npm run test:e2e               # 26 Browser-Prüfungen (Desktop, Tablet, zwei Handys)
 ```
 
 Für die E2E-Tests wird einmalig Chromium gebraucht: `npx playwright install chromium`.
@@ -215,7 +186,6 @@ Screenshots landen in `e2e/out/`.
 | `src/lib/content.ts` | Preise, Leistungen, Team, Öffnungszeiten, Startwerte für Schließtage |
 | `src/lib/i18n.ts` | alle Texte (DE/EN) |
 | `src/lib/schedule.ts`, `availability.ts`, `time.ts` | Öffnungszeiten, Feiertage, freie Zeiten |
-| `src/lib/looks.ts`, `src/components/LookArt.tsx` | Looks-Galerie: Inhalte und erzeugte Grafiken |
 | `src/lib/openings.ts`, `src/components/NextSlots.tsx` | Nächste freie Termine |
 | `src/lib/db.ts`, `booking.ts` | Datenbank, Buchen/Stornieren |
 | `src/lib/mail.ts`, `mailer.ts`, `ics.ts` | E-Mail-Inhalte, SMTP-Versand mit Wiederholung, Kalender-Anhang |

@@ -11,7 +11,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       </div>
       <p className="site-foot__demo">{t(lang, "footer.demo")}</p>
       <nav className="site-foot__links" aria-label="Footer">
-        <Link href={`${href(lang, "/")}#fragen`}>{t(lang, "faq.title")}</Link>
         <Link href={href(lang, "/termin")}>{t(lang, "page.booking")}</Link>
         <Link href={href(lang, "/impressum")}>{t(lang, "footer.imprint")}</Link>
         <Link href={href(lang, "/datenschutz")}>{t(lang, "footer.privacy")}</Link>

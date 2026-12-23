@@ -425,57 +425,34 @@ try {
     await nx.screenshot({ path: path.join(outDir, "desktop-freie-termine.png") });
   });
 
-  await check("Looks: Filter, Look buchen mit vorausgefüllter Anmerkung", async () => {
+  await check("Startseite kompakt; Tipp auf eine Person öffnet die Buchung bei ihr", async () => {
     const page = vpage;
-    const lk = page.locator("#looks");
-    await lk.scrollIntoViewIfNeeded();
-    expect(await lk.locator(".look").count() === 12, "nicht 12 Looks");
-    await lk.getByRole("button", { name: /^Kurz/ }).click();
-    expect(await lk.locator(".look").count() === 4, "Filter Kurz ≠ 4");
-    const lens = await lk.locator(".look__len").allTextContents();
-    expect(lens.every((x) => x === "Kurz"), `falsche Längen: ${lens}`);
-    await lk.getByRole("button", { name: /^Alle/ }).click();
-    expect(await lk.locator(".look").count() === 12, "Alle ≠ 12");
-    await lk.getByRole("link", { name: /Glossy Bob buchen/ }).click();
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const ids = await page.evaluate(() => [...document.querySelectorAll("main > section[id]")].map((x) => x.id));
+    expect(ids.join(",") === "frei,leistungen,team,zeiten", `Abschnitte ${ids}`);
+    const h = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    expect(h < 7, `Startseite ${h.toFixed(1)} Bildschirmhöhen lang`);
+    const team = page.locator("#team");
+    expect(await team.locator(".team__item").count() === 3, "nicht drei Personen");
+    const mara = team.locator(".team__item", { hasText: "Mara" });
+    expect((await mara.getAttribute("href")) === "/termin?stylist=mara", "Link ohne JavaScript falsch");
+    await mara.click();
     const dlg = page.locator("dialog.bk");
     await dlg.waitFor({ state: "visible" });
-    expect((await dlg.locator(".flow__kicker").textContent()).includes("3"), "Look startet nicht bei Schritt 3");
-    await bookViaUi(page, {});
-    expect((await dlg.locator(".summary").textContent()).includes("Mara"), "Person des Looks fehlt");
-    expect((await dlg.locator("textarea").inputValue()) === "Wunsch-Look: Glossy Bob", "Anmerkung nicht vorausgefüllt");
+    expect((await dlg.locator(".flow__h").textContent()).includes("Mara"), "Buchung nicht bei Mara");
     await page.keyboard.press("Escape");
     await page.waitForTimeout(600);
-    // ohne JavaScript: normale Links auf die Buchungsseite
-    const href = await lk.getByRole("link", { name: /Glossy Bob buchen/ }).getAttribute("href");
-    expect(href === "/termin?service=wsf-kurz&stylist=mara&look=glossy-bob", `Link ${href}`);
+    await team.screenshot({ path: path.join(outDir, "desktop-team.png") });
+    // Termin-Links von außen (z. B. aus „Nächste freie Termine“ ohne JavaScript)
     const next = await page.evaluate(async () => (await (await fetch("/api/availability/next?service=fade&stylist=deniz")).json()).days[0]);
     await page.goto(`${BASE}/termin?service=fade&stylist=deniz&date=${next.date}&time=${next.slots[0].time}`, { waitUntil: "networkidle" });
     expect((await page.locator(".flow__kicker").textContent()).includes("5"), "Termin-Link öffnet nicht Schritt 5");
-    await page.goto(BASE + "/termin?service=wsf-kurz&stylist=mara&look=glossy-bob&date=kaputt", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/termin?service=wsf-kurz&stylist=mara&date=kaputt", { waitUntil: "networkidle" });
     expect((await page.locator(".flow__kicker").textContent()).includes("3"), "ungültiges Datum nicht ignoriert");
   });
   activePage = page;
 
   /* ---------------- Admin ---------------- */
-  await check("Häufige Fragen: Fußzeilen-Link, eine Antwort offen, Tastatur", async () => {
-    await page.goto(BASE + "/impressum", { waitUntil: "networkidle" });
-    await page.locator(".site-foot a", { hasText: "Häufige Fragen" }).click();
-    await page.waitForURL(/\/#fragen$/);
-    const items = page.locator("#fragen details");
-    expect(await items.count() === 8, `Anzahl ${await items.count()}`);
-    const openCount = () => page.locator("#fragen details[open]").count();
-    expect(await openCount() === 1 && await items.first().evaluate((d) => d.open), "erste Antwort nicht offen");
-    await items.nth(2).locator("summary").click();
-    expect(await openCount() === 1 && await items.nth(2).evaluate((d) => d.open), "es bleibt mehr als eine Antwort offen");
-    expect((await items.nth(2).locator(".faq__a").innerText()).includes("24"), "Storno-Antwort ohne 24 Stunden");
-    await items.nth(4).locator("summary").focus();
-    await page.keyboard.press("Enter");
-    expect(await items.nth(4).evaluate((d) => d.open), "Tastatur öffnet die Antwort nicht");
-    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(ld.some((x) => x.includes('"FAQPage"')), "strukturierte Daten fehlen");
-    await page.locator("#fragen").screenshot({ path: path.join(outDir, "desktop-fragen.png") });
-  });
-
   await check("Admin: Anmeldung, Termine, Postausgang, Schließtag anlegen und löschen", async () => {
     await page.goto(BASE + "/admin", { waitUntil: "networkidle" });
     await page.getByLabel("Passwort").fill("falsch");
@@ -667,7 +644,7 @@ try {
       await dlg.waitFor({ state: "visible" });
       await p.keyboard.press("Escape");
       await p.waitForTimeout(600);
-      await p.evaluate(() => document.querySelector(".cta").scrollIntoView());
+      await p.evaluate(() => document.querySelector(".site-foot").scrollIntoView());
       await p.waitForFunction(() => !document.querySelector(".mbar")?.classList.contains("is-visible"));
       const progress = await p.evaluate(() => Number(getComputedStyle(document.documentElement).getPropertyValue("--progress")));
       expect(progress > 0.5, `Fortschrittslinie ${progress}`);

@@ -4,7 +4,6 @@ import { dayState, freeSlots, nextOpenings, pickStylist, priceFor, skilledFor } 
 import { dayInfo, openStatus, upcomingSpecialDays, type Closure } from "./schedule";
 import { addDays, berlinNow, easter, holidaysNRW, isDayKey } from "./time";
 import { parseBookingInput, validateContact } from "./validation";
-import { LOOKS, lookProblems } from "./looks";
 import { switchLangPath, href, t } from "./i18n";
 
 const closures: Closure[] = [
@@ -139,13 +138,6 @@ describe("Nächste freie Termine", () => {
     const days = nextOpenings({ service: fade, choice: "any", closures, busyByDay: new Map(), now: { key: "2026-12-23", minutes: 1200 }, lang: "de", days: 2 });
     expect(days[0]).toMatchObject({ date: "2026-12-24", special: "Heiligabend 09:00–13:00" });
     expect(days[1]!.date).toBe("2027-01-05"); // 25./26.12. Feiertage, 28.12.–2.1. Betriebsferien
-  });
-});
-
-describe("Looks", () => {
-  it("zeigen auf echte Leistungen und Personen, die sie anbieten", () => {
-    expect(lookProblems()).toEqual([]);
-    expect(new Set(LOOKS.map((l) => l.id)).size).toBe(LOOKS.length);
   });
 });
 

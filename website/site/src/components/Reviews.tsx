@@ -3,7 +3,7 @@ import { getDb, listReviews, reviewStats } from "@/lib/db";
 import { locale, t } from "@/lib/i18n";
 import { Stars } from "./Stars";
 
-const SHOWN = 6;
+const SHOWN = 3;
 
 /** Freigegebene Bewertungen. Ohne Bewertungen erscheint der Bereich gar nicht. */
 export function Reviews({ lang }: { lang: Lang }) {

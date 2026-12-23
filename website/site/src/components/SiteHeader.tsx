@@ -79,7 +79,6 @@ export function SiteHeader({ lang, statusSlot }: Props) {
         </button>
         <nav id="site-nav" ref={navRef} className="site-nav" aria-label={t(lang, "nav.main")}>
           <a href={anchor("leistungen")} onClick={close}>{t(lang, "nav.services")}</a>
-          <a href={anchor("looks")} onClick={close}>{t(lang, "nav.looks")}</a>
           <a href={anchor("team")} onClick={close}>{t(lang, "nav.team")}</a>
           <a href={anchor("zeiten")} onClick={close}>{t(lang, "nav.hours")}</a>
           <a href={anchor("kontakt")} onClick={close}>{t(lang, "nav.contact")}</a>

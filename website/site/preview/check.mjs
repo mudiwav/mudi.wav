@@ -114,15 +114,15 @@ await check("Unterseiten, Abschnitts-Links, Zurück-Knopf und 404", async () => 
   await page.getByText("Diesen Termin gibt es nicht.").waitFor({ timeout: 4000 });
 });
 
-await check("Link direkt auf einen Abschnitt (#fragen) öffnet die Startseite dort", async () => {
+await check("Link direkt auf einen Abschnitt (#zeiten) öffnet die Startseite dort", async () => {
   const p2 = await ctx.newPage();
   p2.on("pageerror", (e) => problems.push(e.message));
-  await p2.goto(URL_ + "#fragen");
-  await p2.locator("#fragen summary").first().waitFor({ timeout: 5000 });
+  await p2.goto(URL_ + "#zeiten");
+  await p2.locator("#zeiten .hours__row").first().waitFor({ timeout: 5000 });
   await p2.waitForTimeout(600);
-  const top = await p2.evaluate(() => document.getElementById("fragen").getBoundingClientRect().top);
+  const top = await p2.evaluate(() => document.getElementById("zeiten").getBoundingClientRect().top);
   expect(Math.abs(top) < 200, "nicht zum Abschnitt gesprungen: " + top);
-  expect(await p2.locator("#fragen details").count() === 8, "Fragen fehlen");
+  expect(await p2.locator("#zeiten .hours__row").count() === 7, "Öffnungszeiten fehlen");
   await p2.close();
 });
 

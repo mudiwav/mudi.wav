@@ -32,6 +32,11 @@ describe("Rate-Limit", () => {
     expect([1, 2, 3].map(() => rateLimit("k", 3, 1000, t0))).toEqual([true, true, true]);
     expect(rateLimit("k", 3, 1000, t0 + 10)).toBe(false);
     expect(rateLimit("k", 3, 1000, t0 + 1001)).toBe(true);
+    const { clientIp } = await import("./rateLimit");
+    // vordere Einträge sind fälschbar, der letzte stammt vom eigenen Server/Proxy
+    expect(clientIp(new Headers({ "x-forwarded-for": "6.6.6.6, 203.0.113.9" }))).toBe("203.0.113.9");
+    expect(clientIp(new Headers({ "x-real-ip": "198.51.100.2" }))).toBe("198.51.100.2");
+    expect(clientIp(new Headers())).toBe("local");
     expect(sameOrigin(new Headers({ origin: "http://localhost:3000", host: "localhost:3000" }))).toBe(true);
     expect(sameOrigin(new Headers({ origin: "https://evil.example", host: "localhost:3000" }))).toBe(false);
     expect(sameOrigin(new Headers({ host: "localhost:3000" }))).toBe(false);

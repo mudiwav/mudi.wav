@@ -347,6 +347,87 @@ try {
     expect((await page.locator(".flow__kicker").textContent()).includes("3"), "springt nicht zu Schritt 3");
   });
 
+  // neue Besucherin (eigene Adresse wie hinter einem Proxy), damit die Buchungssperre
+  // der vorherigen Tests nicht greift
+  const visitor = await browser.newContext({ viewport: { width: 1440, height: 900 }, extraHTTPHeaders: { "x-forwarded-for": "203.0.113.7" } });
+  const vpage = await visitor.newPage();
+  watch(vpage, "desktop-2");
+  await check("Nächste freie Termine: Leistung wechseln, Zeit antippen, buchen, Liste aktualisiert sich", async () => {
+    const page = vpage;
+    activePage = page;
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const nx = page.locator("#frei");
+    await nx.scrollIntoViewIfNeeded();
+    expect((await nx.locator(".nx__live").textContent()).includes("Live"), "Live-Hinweis fehlt");
+    await nx.getByRole("button", { name: "Fade", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("#frei .nx__cap")?.textContent?.includes("Fade") && !document.querySelector("#frei .nx.is-loading"));
+    expect((await nx.getByRole("button", { name: "Fade", exact: true }).getAttribute("aria-pressed")) === "true", "Chip nicht aktiv");
+    expect(await nx.locator(".nx-day").count() >= 1, "keine Tage");
+    // andere Leistung über die Auswahl
+    await nx.locator("select").selectOption("rasur");
+    await page.waitForFunction(() => document.querySelector("#frei .nx__cap")?.textContent?.includes("Nassrasur"));
+    await nx.getByRole("button", { name: "Fade", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("#frei .nx__cap")?.textContent?.includes("Fade") && !document.querySelector("#frei .nx.is-loading"));
+    const slot = nx.locator(".nx-slot").first();
+    const label = await slot.getAttribute("aria-label");
+    const time = (await slot.locator(".nx-slot__time").textContent()).trim();
+    await slot.click();
+    const dlg = page.locator("dialog.bk");
+    await dlg.waitFor({ state: "visible" });
+    expect((await dlg.locator(".flow__kicker").textContent()).includes("5"), "startet nicht bei Schritt 5");
+    expect((await dlg.locator(".summary").textContent()).includes(`${time} Uhr`), "Uhrzeit nicht übernommen");
+    await dlg.getByLabel("Vor- und Nachname").fill("Live Test");
+    await dlg.getByLabel("E-Mail").fill("live@example.com");
+    await dlg.getByLabel("Telefon").fill("0151 3333333");
+    await dlg.getByLabel(/einverstanden/).check();
+    await dlg.getByRole("button", { name: "Verbindlich buchen" }).click();
+    await dlg.getByText("Dein Termin steht.").waitFor({ timeout: 10000 });
+    await dlg.getByRole("button", { name: "Buchung schließen" }).click();
+    // nach der Buchung aktualisiert sich die Liste von selbst
+    await page.waitForFunction((old) => document.querySelector("#frei .nx-slot")?.getAttribute("aria-label") !== old, label, { timeout: 8000 });
+    // „weitere Zeiten“ öffnet die Zeitauswahl des Tages
+    await nx.locator(".nx-day__more").first().click();
+    await dlg.waitFor({ state: "visible" });
+    expect((await dlg.locator(".flow__kicker").textContent()).includes("4"), "„weitere Zeiten“ öffnet nicht Schritt 4");
+    await dlg.locator(".slot").first().waitFor({ timeout: 10000 });
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(600);
+    const bad = await page.evaluate(async () => (await fetch("/api/availability/next?service=gibtsnicht")).status);
+    expect(bad === 400, `ungültige Leistung: ${bad}`);
+    await nx.screenshot({ path: path.join(outDir, "desktop-freie-termine.png") });
+  });
+
+  await check("Looks: Filter, Look buchen mit vorausgefüllter Anmerkung", async () => {
+    const page = vpage;
+    const lk = page.locator("#looks");
+    await lk.scrollIntoViewIfNeeded();
+    expect(await lk.locator(".look").count() === 12, "nicht 12 Looks");
+    await lk.getByRole("button", { name: /^Kurz/ }).click();
+    expect(await lk.locator(".look").count() === 4, "Filter Kurz ≠ 4");
+    const lens = await lk.locator(".look__len").allTextContents();
+    expect(lens.every((x) => x === "Kurz"), `falsche Längen: ${lens}`);
+    await lk.getByRole("button", { name: /^Alle/ }).click();
+    expect(await lk.locator(".look").count() === 12, "Alle ≠ 12");
+    await lk.getByRole("link", { name: /Glossy Bob buchen/ }).click();
+    const dlg = page.locator("dialog.bk");
+    await dlg.waitFor({ state: "visible" });
+    expect((await dlg.locator(".flow__kicker").textContent()).includes("3"), "Look startet nicht bei Schritt 3");
+    await bookViaUi(page, {});
+    expect((await dlg.locator(".summary").textContent()).includes("Mara"), "Person des Looks fehlt");
+    expect((await dlg.locator("textarea").inputValue()) === "Wunsch-Look: Glossy Bob", "Anmerkung nicht vorausgefüllt");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(600);
+    // ohne JavaScript: normale Links auf die Buchungsseite
+    const href = await lk.getByRole("link", { name: /Glossy Bob buchen/ }).getAttribute("href");
+    expect(href === "/termin?service=wsf-kurz&stylist=mara&look=glossy-bob", `Link ${href}`);
+    const next = await page.evaluate(async () => (await (await fetch("/api/availability/next?service=fade&stylist=deniz")).json()).days[0]);
+    await page.goto(`${BASE}/termin?service=fade&stylist=deniz&date=${next.date}&time=${next.slots[0].time}`, { waitUntil: "networkidle" });
+    expect((await page.locator(".flow__kicker").textContent()).includes("5"), "Termin-Link öffnet nicht Schritt 5");
+    await page.goto(BASE + "/termin?service=wsf-kurz&stylist=mara&look=glossy-bob&date=kaputt", { waitUntil: "networkidle" });
+    expect((await page.locator(".flow__kicker").textContent()).includes("3"), "ungültiges Datum nicht ignoriert");
+  });
+  activePage = page;
+
   /* ---------------- Admin ---------------- */
   await check("Admin: Anmeldung, Termine, Postausgang, Schließtag anlegen und löschen", async () => {
     await page.goto(BASE + "/admin", { waitUntil: "networkidle" });

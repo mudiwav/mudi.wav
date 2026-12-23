@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { getService } from "./content";
-import { dayState, freeSlots, pickStylist, priceFor, skilledFor } from "./availability";
+import { dayState, freeSlots, nextOpenings, pickStylist, priceFor, skilledFor } from "./availability";
 import { dayInfo, openStatus, upcomingSpecialDays, type Closure } from "./schedule";
 import { addDays, berlinNow, easter, holidaysNRW, isDayKey } from "./time";
 import { parseBookingInput, validateContact } from "./validation";
+import { LOOKS, lookProblems } from "./looks";
 import { switchLangPath, href, t } from "./i18n";
 
 const closures: Closure[] = [
@@ -115,6 +116,36 @@ describe("Verfügbarkeit", () => {
   it("rechnet den Online-Rabatt in Cent", () => {
     expect(priceFor(fade)).toEqual({ priceCents: 3200, discountCents: 320, totalCents: 2880 });
     expect(priceFor(getService("rasur")!)).toEqual({ priceCents: 2600, discountCents: 260, totalCents: 2340 });
+  });
+});
+
+describe("Nächste freie Termine", () => {
+  it("überspringt Ruhetage und verteilt die Zeiten über den Tag", () => {
+    // Sonntag 15.02.: So/Mo zu, Di 16.02. erster Tag
+    const days = nextOpenings({ service: fade, choice: "any", closures, busyByDay: new Map(), now: { key: "2027-02-14", minutes: 600 }, lang: "de" });
+    expect(days.map((d) => d.date)).toEqual(["2027-02-16", "2027-02-17", "2027-02-18", "2027-02-19"]);
+    expect(days[0]!.slots.map((s) => s.time)).toEqual(["09:00", "10:30", "12:00"]);
+    expect(days[0]!.total).toBe(38);
+  });
+  it("berücksichtigt Vorlauf, Belegung und wählt die freie Person", () => {
+    const busy = new Map([["2027-02-16", [{ stylistId: "deniz", startMin: 720, endMin: 760 }]]]);
+    // Dienstag 10:00 → frühestens 12:00 (2 h Vorlauf); Deniz ist 12:00–12:40 belegt → Mara
+    const [today] = nextOpenings({ service: fade, choice: "any", closures, busyByDay: busy, now: { key: "2027-02-16", minutes: 600 }, lang: "de", days: 1 });
+    expect(today!.slots[0]).toEqual({ time: "12:00", stylist: "mara" });
+    const [only] = nextOpenings({ service: fade, choice: "deniz", closures, busyByDay: busy, now: { key: "2027-02-16", minutes: 600 }, lang: "de", days: 1 });
+    expect(only!.slots[0]).toEqual({ time: "12:45", stylist: "deniz" });
+  });
+  it("kennzeichnet Sonderöffnungszeiten und lässt Schließtage aus", () => {
+    const days = nextOpenings({ service: fade, choice: "any", closures, busyByDay: new Map(), now: { key: "2026-12-23", minutes: 1200 }, lang: "de", days: 2 });
+    expect(days[0]).toMatchObject({ date: "2026-12-24", special: "Heiligabend 09:00–13:00" });
+    expect(days[1]!.date).toBe("2027-01-05"); // 25./26.12. Feiertage, 28.12.–2.1. Betriebsferien
+  });
+});
+
+describe("Looks", () => {
+  it("zeigen auf echte Leistungen und Personen, die sie anbieten", () => {
+    expect(lookProblems()).toEqual([]);
+    expect(new Set(LOOKS.map((l) => l.id)).size).toBe(LOOKS.length);
   });
 });
 

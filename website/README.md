@@ -48,6 +48,17 @@ Playwright (Browser).
 - **Startseite**: Hero, Leistungen und Preise mit animiertem Kategorie-Wechsel, Team,
   Öffnungszeiten mit Live-Status in Krefelder Zeit, besondere Tage (NRW-Feiertage und
   eingetragene Schließtage), Anfahrt.
+- **Nächste freie Termine**: direkt unter dem Einstieg, live aus dem Buchungskalender.
+  - Je Tag die früheste Zeit und weitere Zeiten über den Tag verteilt, jeweils mit der
+    Person, die den Termin bekäme.
+  - Ein Tipp auf eine Zeit öffnet die Buchung bei Schritt 5, nur noch Name und Kontakt fehlen.
+  - Die Liste aktualisiert sich jede Minute und sofort nach einer Buchung.
+- **Looks-Galerie**: 12 Trend-Schnitte mit Längen-Filter.
+  - Grafiken statt Fotos: Jede Strähnen-Zeichnung wird aus Länge, Spitzen, Wellen, Pony,
+    Fade, Bart und Farbton erzeugt.
+  - Dauer und Preis kommen aus der Preisliste.
+  - „Diesen Look buchen“ wählt Leistung und Person vor und trägt den Wunsch-Look als
+    Anmerkung ein.
 - **Echte Online-Buchung**: Leistung → Friseur:in (oder „egal wer“) → Tag → Uhrzeit → Daten.
   - Freie Zeiten berechnet der Server aus Öffnungszeiten, Arbeitstagen, Feiertagen,
     Schließtagen und bestehenden Terminen.
@@ -64,7 +75,11 @@ Playwright (Browser).
 - **Sprachen**: Deutsch unter `/`, Englisch unter `/en`, umschaltbar über den Knopf oben rechts.
 - **Sicherheit**:
   - Content-Security-Policy und Schutz vor Einbettung in fremde Seiten.
-  - Schreibende Anfragen nur von der eigenen Seite (Origin-Prüfung), Rate-Limits.
+  - Schreibende Anfragen nur von der eigenen Seite (Origin-Prüfung).
+  - Rate-Limits je Besucher und eine Obergrenze für alle Buchungen zusammen.
+    - Hinter einem Reverse-Proxy muss dieser `X-Forwarded-For` setzen; bei nginx ist das
+      `proxy_add_x_forwarded_for`.
+    - Gezählt wird der letzte Eintrag, denn nur den setzt der eigene Server.
   - Honeypot gegen Bots, Prüfung aller Eingaben auf dem Server.
   - Admin-Login mit signiertem httpOnly-Cookie.
 - **SEO**: Metadaten, `hreflang`, strukturierte Daten (`HairSalon`), Sitemap.
@@ -148,8 +163,8 @@ So funktioniert der Versand:
 ### Prüfen
 
 ```bash
-npm run typecheck && npm run lint && npm test   # Typen, Lint, 43 Unit-Tests
-npm run build && npm run test:e2e               # 17 Browser-Prüfungen (Desktop, Tablet, Handy)
+npm run typecheck && npm run lint && npm test   # Typen, Lint, 47 Unit-Tests
+npm run build && npm run test:e2e               # 19 Browser-Prüfungen (Desktop, Tablet, Handy)
 ```
 
 Für die E2E-Tests wird einmalig Chromium gebraucht: `npx playwright install chromium`.
@@ -164,6 +179,8 @@ Screenshots landen in `e2e/out/`.
 | `src/lib/content.ts` | Preise, Leistungen, Team, Öffnungszeiten, Startwerte für Schließtage |
 | `src/lib/i18n.ts` | alle Texte (DE/EN) |
 | `src/lib/schedule.ts`, `availability.ts`, `time.ts` | Öffnungszeiten, Feiertage, freie Zeiten |
+| `src/lib/looks.ts`, `src/components/LookArt.tsx` | Looks-Galerie: Inhalte und erzeugte Grafiken |
+| `src/lib/openings.ts`, `src/components/NextSlots.tsx` | Nächste freie Termine |
 | `src/lib/db.ts`, `booking.ts` | Datenbank, Buchen/Stornieren |
 | `src/lib/mail.ts`, `mailer.ts`, `ics.ts` | E-Mail-Inhalte, SMTP-Versand mit Wiederholung, Kalender-Anhang |
 | `src/app/[lang]/` | öffentliche Seiten |

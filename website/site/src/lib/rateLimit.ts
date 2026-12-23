@@ -17,8 +17,14 @@ export function rateLimit(key: string, limit: number, windowMs: number, now = Da
   return true;
 }
 
+/**
+ * Adresse des Besuchers für die Sperren. Next.js setzt X-Forwarded-For selbst, wenn der
+ * Header fehlt; ein vorgeschalteter Server (z. B. nginx) hängt die echte Adresse hinten an.
+ * Deshalb zählt der letzte Eintrag – vordere Einträge kann jeder selbst mitschicken.
+ */
 export function clientIp(headers: Headers): string {
-  return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip") || "local";
+  const parts = (headers.get("x-forwarded-for") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  return parts.at(-1) || headers.get("x-real-ip")?.trim() || "local";
 }
 
 /** Schreibende Anfragen nur von der eigenen Seite (Schutz gegen CSRF) */

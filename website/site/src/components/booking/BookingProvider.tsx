@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/content";
 import { t } from "@/lib/i18n";
 import { BookingFlow } from "./BookingFlow";
 
-interface OpenOptions { service?: string; stylist?: string }
+export interface OpenOptions { service?: string; stylist?: string; date?: string; time?: string; note?: string }
 const Ctx = createContext<((o?: OpenOptions) => void) | null>(null);
 export const useBooking = () => useContext(Ctx);
 
@@ -54,7 +54,11 @@ export function BookingProvider({ lang, children }: { lang: Lang; children: Reac
       >
         <div className="bk__panel">
           {session && (
-            <BookingFlow key={session.key} lang={lang} initialService={session.opts.service} initialStylist={session.opts.stylist} onClose={close} />
+            <BookingFlow
+              key={session.key} lang={lang} onClose={close}
+              initialService={session.opts.service} initialStylist={session.opts.stylist}
+              initialDate={session.opts.date} initialTime={session.opts.time} initialNote={session.opts.note}
+            />
           )}
         </div>
       </dialog>

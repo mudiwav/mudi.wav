@@ -147,6 +147,9 @@ export const TEAM: Stylist[] = [
   },
 ];
 
+/** Schnellwahl bei „Nächste freie Termine“ (der erste Eintrag ist voreingestellt) */
+export const QUICK_SERVICES = ["herrenschnitt", "wsf-kurz", "fade", "bart"] as const;
+
 export const getService = (id: string) => SERVICES.find((x) => x.id === id);
 export const getStylist = (id: string) => TEAM.find((x) => x.id === id);
 export const isLang = (v: unknown): v is Lang => v === "de" || v === "en";

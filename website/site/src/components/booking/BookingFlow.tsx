@@ -6,7 +6,7 @@ import { CATEGORIES, SERVICES, getService, getStylist, type Lang } from "@/lib/c
 import { skilledFor, priceFor } from "@/lib/availability";
 import { longDate, shortDate } from "@/lib/format";
 import { href, money, t, type DictKey } from "@/lib/i18n";
-import { addDays, berlinNow, dateOf, type DayKey } from "@/lib/time";
+import { addDays, berlinNow, dateOf, isDayKey, isHHMM, type DayKey } from "@/lib/time";
 import { validateContact, type FieldErrors } from "@/lib/validation";
 
 type Step = 1 | 2 | 3 | 4 | 5 | "done";
@@ -19,12 +19,17 @@ interface DayData {
   special?: string | null;
 }
 interface MonthData { today: DayKey; maxDate: DayKey; days: DayData[] }
-interface Done { code: string; token: string | null; email: string }
+interface Done { code: string; token: string | null; email: string; mailed: boolean }
 
 export interface BookingFlowProps {
   lang: Lang;
   initialService?: string;
   initialStylist?: string;
+  /** Vorauswahl aus „Nächste freie Termine“ */
+  initialDate?: string;
+  initialTime?: string;
+  /** Vorbelegte Anmerkung, z. B. der gewählte Look */
+  initialNote?: string;
   /** Im Seitenpanel: Schließen-Knopf anzeigen */
   onClose?: () => void;
 }
@@ -36,7 +41,7 @@ const shiftMonth = (month: string, n: number) => {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
 };
 
-export function BookingFlow({ lang, initialService, initialStylist, onClose }: BookingFlowProps) {
+export function BookingFlow({ lang, initialService, initialStylist, initialDate, initialTime, initialNote, onClose }: BookingFlowProps) {
   const L = (key: DictKey, vars?: Record<string, string>) => t(lang, key, vars);
   const uid = useId();
 
@@ -45,21 +50,26 @@ export function BookingFlow({ lang, initialService, initialStylist, onClose }: B
   const preStylist = initialStylist && getStylist(initialStylist) ? initialStylist : null;
   const preCompatible = !!(preService && preStylist && skilledFor(getService(preService)!, preStylist).length);
 
-  const [step, setStep] = useState<Step>(preService ? (preCompatible ? 3 : 2) : 1);
+  // Datum/Uhrzeit nur übernehmen, wenn Leistung und Person dazu passen; ob der Termin
+  // noch frei ist, prüft der Server beim Absenden (sonst zurück zur Zeitauswahl).
+  const preDate = preService && (!preStylist || preCompatible) && isDayKey(initialDate) ? initialDate : null;
+  const preTime = preDate && isHHMM(initialTime) ? initialTime : null;
+
+  const [step, setStep] = useState<Step>(preDate ? (preTime ? 5 : 4) : preService ? (preCompatible ? 3 : 2) : 1);
   const [serviceId, setServiceId] = useState<string | null>(preService);
   const [stylist, setStylist] = useState<string>(preStylist && (!preService || preCompatible) ? preStylist : "any");
   const [stylistLocked, setStylistLocked] = useState(!!preStylist && (!preService || preCompatible));
-  const [date, setDate] = useState<DayKey | null>(null);
-  const [time, setTime] = useState<string | null>(null);
+  const [date, setDate] = useState<DayKey | null>(preDate);
+  const [time, setTime] = useState<string | null>(preTime);
 
-  const [month, setMonth] = useState(() => monthOf(berlinNow().key));
+  const [month, setMonth] = useState(() => monthOf(preDate ?? berlinNow().key));
   const [monthRes, setMonthRes] = useState<{ key: string; data?: MonthData; error?: boolean } | null>(null);
   const autoAdvanced = useRef(false);
 
   const [slotRes, setSlotRes] = useState<{ key: string; slots?: string[]; error?: boolean } | null>(null);
   const [slotNotice, setSlotNotice] = useState<string | null>(null);
 
-  const [form, setForm] = useState({ name: "", email: "", phone: "", note: "", consent: false, website: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", note: (initialNote ?? "").slice(0, 500), consent: false, website: "" });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -205,6 +215,8 @@ export function BookingFlow({ lang, initialService, initialStylist, onClose }: B
       if (res.status === 201) {
         setDone(data as Done);
         setStep("done");
+        // Andere Bereiche (z. B. „Nächste freie Termine“) aktualisieren sich
+        window.dispatchEvent(new Event("faden:booked"));
       } else if (res.status === 409) {
         setTime(null);
         setSlotNotice(L("bk.taken"));
@@ -403,7 +415,7 @@ export function BookingFlow({ lang, initialService, initialStylist, onClose }: B
           <section className="flow__step done" aria-labelledby={`${uid}-h`}>
             <div className="done__icon" aria-hidden="true">✓</div>
             <h3 className="done__title" id={`${uid}-h`} ref={headingRef} tabIndex={-1}>{L("bk.doneTitle")}</h3>
-            <p className="muted" style={{ marginTop: ".8rem" }}>{L("bk.doneText", { email: done.email })}</p>
+            <p className="muted" style={{ marginTop: ".8rem" }}>{done.mailed ? L("bk.doneText", { email: done.email }) : L("bk.doneTextNoMail")}</p>
             <p style={{ marginTop: "1.4rem" }}>
               <span className="muted" style={{ fontSize: ".75rem", letterSpacing: ".2em", textTransform: "uppercase" }}>{L("bk.doneCode")}</span><br />
               <span className="done__code">{done.code}</span>

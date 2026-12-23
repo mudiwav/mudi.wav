@@ -4,7 +4,7 @@
  */
 import { BOOKING_RULES, TEAM, type Service, type Stylist } from "./content";
 import { dayInfo, type Closure } from "./schedule";
-import { diffDays, toHHMM, toMin, weekday, type DayKey, type Now } from "./time";
+import { addDays, diffDays, toHHMM, toMin, weekday, type DayKey, type Now } from "./time";
 
 export interface BusyBlock {
   stylistId: string;
@@ -97,4 +97,63 @@ export function priceFor(service: Service): Price {
   const priceCents = Math.round(service.price * 100);
   const discountCents = Math.round(priceCents * BOOKING_RULES.onlineDiscount);
   return { priceCents, discountCents, totalCents: priceCents - discountCents };
+}
+
+export interface Opening {
+  time: string;
+  stylist: string;
+}
+export interface OpeningDay {
+  date: DayKey;
+  /** Besonderer Tag (z. B. „Heiligabend 09:00–13:00“) */
+  special: string | null;
+  slots: Opening[];
+  /** So viele freie Startzeiten gibt es an dem Tag insgesamt */
+  total: number;
+}
+
+interface OpeningsInput {
+  service: Service;
+  choice: StylistChoice;
+  closures: Closure[];
+  /** Belegung je Tag */
+  busyByDay: Map<DayKey, BusyBlock[]>;
+  now: Now;
+  lang: "de" | "en";
+  /** So viele Tage mit freien Zeiten zurückgeben */
+  days?: number;
+  /** So viele Zeiten je Tag zeigen */
+  perDay?: number;
+  /** Mindestabstand der gezeigten Zeiten (Minuten), damit sie über den Tag verteilt sind */
+  gap?: number;
+  /** So weit voraus suchen (Tage) */
+  horizon?: number;
+}
+
+/**
+ * Die nächsten Tage mit freien Terminen: je Tag die früheste Zeit und weitere,
+ * über den Tag verteilte Zeiten – jeweils mit der Person, die den Termin bekäme.
+ */
+export function nextOpenings({ service, choice, closures, busyByDay, now, lang, days = 4, perDay = 3, gap = 90, horizon = 21 }: OpeningsInput): OpeningDay[] {
+  const out: OpeningDay[] = [];
+  const last = Math.min(horizon, BOOKING_RULES.maxDaysAhead);
+  for (let i = 0; i <= last && out.length < days; i++) {
+    const date = addDays(now.key, i);
+    const busy = busyByDay.get(date) ?? [];
+    const free = freeSlots({ date, service, choice, closures, busy, now });
+    if (!free.length) continue;
+    const picked: Opening[] = [];
+    let lastMin = -Infinity;
+    for (const s of free) {
+      if (picked.length >= perDay) break;
+      const m = toMin(s.time);
+      if (m - lastMin < gap) continue;
+      picked.push({ time: s.time, stylist: pickStylist(s.stylists, busy)! });
+      lastMin = m;
+    }
+    const info = dayInfo(date, closures);
+    const special = info.type === "special" && info.hours ? `${info.label?.[lang] ?? ""} ${info.hours[0]}–${info.hours[1]}`.trim() : null;
+    out.push({ date, special, slots: picked, total: free.length });
+  }
+  return out;
 }

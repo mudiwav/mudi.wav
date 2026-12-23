@@ -4,7 +4,7 @@ import { BookLink } from "@/components/booking/BookLink";
 import { Seal } from "@/components/Seal";
 import { ServicesTabs } from "@/components/ServicesTabs";
 import { Threads } from "@/components/Threads";
-import { CONTACT, SERVICES, TEAM, WEEKLY_HOURS, isLang, type Lang } from "@/lib/content";
+import { CONTACT, QUICK_SERVICES, SERVICES, TEAM, WEEKLY_HOURS, getService, isLang, type Lang } from "@/lib/content";
 import { getDb, listClosures } from "@/lib/db";
 import { shortDate, statusText, weekdayName } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -12,6 +12,9 @@ import { openStatus, upcomingSpecialDays } from "@/lib/schedule";
 import { pageMeta, siteOrigin } from "@/lib/seo";
 import { berlinNow, weekday } from "@/lib/time";
 import { LiveStatus } from "@/components/LiveStatus";
+import { Looks } from "@/components/Looks";
+import { NextSlots } from "@/components/NextSlots";
+import { loadOpenings } from "@/lib/openings";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -26,7 +29,9 @@ export default async function Home({ params }: Props) {
   const { lang: raw } = await params;
   const lang = raw as Lang;
   await connection();
-  const closures = listClosures(getDb());
+  const db = getDb();
+  const closures = listClosures(db);
+  const openings = loadOpenings(db, getService(QUICK_SERVICES[0])!, "any", lang);
   const now = berlinNow();
   const status = openStatus(now, closures);
   const today = weekday(now.key);
@@ -73,6 +78,17 @@ export default async function Home({ params }: Props) {
         <p className="hero__walkin">{t(lang, "offer")}</p>
       </section>
 
+      <section className="section next" id="frei" aria-labelledby="nx-title">
+        <div className="section__head" data-reveal>
+          <p className="eyebrow">{t(lang, "nx.kicker")}</p>
+          <h2 className="h2" id="nx-title">{t(lang, "nx.title")}</h2>
+          <p className="section__lead">{t(lang, "nx.lead")}</p>
+        </div>
+        <div data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+          <NextSlots lang={lang} initial={openings} />
+        </div>
+      </section>
+
       <section className="section services" id="leistungen" aria-labelledby="svc-title">
         <div className="section__head" data-reveal>
           <p className="eyebrow">{t(lang, "services.kicker")}</p>
@@ -80,6 +96,17 @@ export default async function Home({ params }: Props) {
           <p className="section__lead">{t(lang, "services.lead")}</p>
         </div>
         <ServicesTabs lang={lang} />
+      </section>
+
+      <section className="section looks-sec" id="looks" aria-labelledby="lk-title">
+        <div className="section__head" data-reveal>
+          <p className="eyebrow">{t(lang, "lk.kicker")}</p>
+          <h2 className="h2" id="lk-title">{t(lang, "lk.title")}</h2>
+          <p className="section__lead">{t(lang, "lk.lead")}</p>
+        </div>
+        <div data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+          <Looks lang={lang} />
+        </div>
       </section>
 
       <section className="section team" id="team" aria-labelledby="team-title">

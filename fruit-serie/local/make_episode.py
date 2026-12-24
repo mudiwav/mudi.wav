@@ -128,7 +128,7 @@ run("ffmpeg", "-y", "-f", "lavfi", "-i", f"anoisesrc=color=brown:amplitude=0.6:d
 
 run("ffmpeg", "-y", "-i", str(video), "-i", str(voice_track), "-i", str(bed), "-filter_complex",
     f"[0:v]ass={sub}:fontsdir={fonts},format=yuv420p[v];"
-    "[2:a]volume=0.22[bg];[1:a][bg]amix=inputs=2:duration=first:normalize=0,"
+    "[2:a]volume=0.22[bg];[1:a][bg]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5,"
     "alimiter=limit=0.95[a]",
     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high",
     "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",

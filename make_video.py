@@ -1,24 +1,35 @@
 #!/usr/bin/env python3
-"""Build a 16:9 YouTube beat video: clips cut on the beat, text on top, the beat as audio.
+"""Build a 16:9 YouTube type-beat video: beat-synced scenes or visualizer, bold text, the beat as audio.
 
-Example:
-  python3 make_video.py --beat beats/midnight.mp3 --clips footage/ --title "Midnight" \
-      --subtitle "Travis Scott Type Beat" --out out/midnight.mp4
+Examples:
+  # with footage: a few 10-15 s scenes from the clips folder, repeated over the beat
+  python3 make_video.py --beat "#12 (D 94BPM).wav" --clips footage/ --title "Asphalt" \
+      --artists "Artist A x Artist B" --out out/asphalt.mp4
+  # without footage: dark visualizer background
+  python3 make_video.py --beat beat.wav --title "Asphalt" --artists "Artist A" --out out/asphalt.mp4
+
+BPM and key are read from the file name ("#12 (D 94BPM)", "21_106BPM_D_MINOR") and detected otherwise.
 """
-import argparse, json, os, random, subprocess, tempfile
+import argparse, json, os, random, re, subprocess, tempfile
 
 import librosa
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT_BOLD = os.path.join(HERE, "assets/fonts/InterDisplay-Bold.otf")
-FONT_REG = os.path.join(HERE, "assets/fonts/Inter-Regular.otf")
+FONT = {k: os.path.join(HERE, "assets/fonts", f) for k, f in {
+    "display": "Anton-Regular.ttf", "label": "BebasNeue-Regular.ttf", "body": "Inter-Regular.otf"}.items()}
 W, H, FPS = 1920, 1080, 30
+BAR = 92  # height of the cinematic black bars
 VIDEO_EXT = (".mp4", ".mov", ".mkv", ".webm", ".m4v")
+NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+MAJOR = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88])
+MINOR = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
 
 
 def run(*cmd):
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    p = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if p.returncode:
+        raise SystemExit(p.stderr[-3000:])
 
 
 def duration(path):
@@ -27,21 +38,41 @@ def duration(path):
     return float(json.loads(out)["format"]["duration"])
 
 
-NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-MAJOR = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88])
-MINOR = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
+# ---------- analysis ----------
+def from_name(path):
+    """(bpm, root, mode) from names like '#12 (D 94BPM).wav', '21_106BPM_D_MINOR.wav'; None where missing."""
+    name = os.path.basename(path)
+    bpm = re.search(r"(\d{2,3})\s*BPM", name, re.I)
+    key = re.search(r"(?:^|[\s_(])([A-G][#b]?)(?:[\s_]+(MINOR|MAJOR|min|maj)(?=[\s_).]|$))?(?=[\s_).]|$)", name, re.I)
+    mode = key and key.group(2) and ("maj" if key.group(2).lower().startswith("maj") else "min")
+    return (float(bpm.group(1)) if bpm else None), (key.group(1).upper() if key else None), mode or None
 
 
-def detect_key(y, sr):
-    """Krumhansl-Schmuckler key estimate from the harmonic part, e.g. 'C# min'."""
+def detect_key(y, sr, root=None):
+    """Krumhansl-Schmuckler key estimate, e.g. 'C# min'; with root given only major/minor is chosen."""
     chroma = librosa.feature.chroma_cqt(y=librosa.effects.harmonic(y), sr=sr).mean(axis=1)
+    roots = [NOTES.index(root.replace("Db", "C#").replace("Eb", "D#").replace("Gb", "F#")
+                         .replace("Ab", "G#").replace("Bb", "A#"))] if root else range(12)
     best = max(((np.corrcoef(chroma, np.roll(prof, i))[0, 1], f"{NOTES[i]} {name}")
-                for prof, name in ((MAJOR, "maj"), (MINOR, "min")) for i in range(12)))
+                for prof, name in ((MAJOR, "maj"), (MINOR, "min")) for i in roots))
     return best[1]
 
 
+def analyse(beat, bpm=None, key=None, root=None):
+    """Return (bpm, key, first beat in seconds, length)."""
+    y, sr = librosa.load(beat, sr=22050, mono=True)
+    tempo, frames = librosa.beat.beat_track(y=y, sr=sr, start_bpm=bpm or 120, tightness=400 if bpm else 100)
+    bpm = bpm or float(np.atleast_1d(tempo)[0])
+    times = librosa.frames_to_time(frames, sr=sr)
+    spb = 60 / bpm
+    # phase of the beat grid: the offset that best matches the tracked beats
+    first = float(np.median(np.mod(times, spb))) if len(times) else 0.0
+    return bpm, key or detect_key(y, sr, root), first, len(y) / sr
+
+
+# ---------- footage ----------
 def black_bars(path, length):
-    """Crop that removes black borders (letterbox / pillarbox), e.g. 'crop=1080:920:0:500', or ''."""
+    """Crop that removes black borders (letterbox / pillarbox), e.g. 'crop=1080:920:0:500,', or ''."""
     err = subprocess.run(["ffmpeg", "-ss", f"{length / 3:.2f}", "-i", path, "-t", "4", "-an",
                           "-vf", "cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
@@ -49,118 +80,164 @@ def black_bars(path, length):
     return f"crop={found[-1]}," if found else ""
 
 
-def analyse(beat):
-    """Return (bpm, key, beat times in seconds, total length)."""
-    y, sr = librosa.load(beat, sr=22050, mono=True)
-    tempo, frames = librosa.beat.beat_track(y=y, sr=sr)
-    bpm = float(np.atleast_1d(tempo)[0])
-    return bpm, detect_key(y, sr), librosa.frames_to_time(frames, sr=sr).tolist(), len(y) / sr
-
-
-def cut_points(beats, length, beats_per_cut, min_len=1.0):
-    """Cut every `beats_per_cut` beats, starting at the first beat; segments cover 0..length."""
-    pts = [0.0] + [t for t in beats[::beats_per_cut] if t > min_len]
-    pts = [p for i, p in enumerate(pts) if i == 0 or p - pts[i - 1] >= min_len]
-    if length - pts[-1] < min_len and len(pts) > 1:
-        pts.pop()
+def scene_plan(length, first, spb, scene_sec):
+    """Cut points on bar lines, each scene about scene_sec long (whole bars)."""
+    bar = 4 * spb
+    bars = max(1, round(scene_sec / bar))
+    pts = [0.0]
+    t = first + bars * bar
+    while t < length - bar:
+        pts.append(t)
+        t += bars * bar
     return list(zip(pts, pts[1:] + [length]))
 
 
-def render_segments(segments, clips, tmp, rng):
+def render_footage(segments, clips, n_scenes, tmp, rng):
+    """A small pool of scenes (clip, start), cycled over the segments."""
     lens = {c: duration(c) for c in clips}
     crops = {c: black_bars(c, lens[c]) for c in clips}
-    files, last = [], None
+    longest = max(b - a for a, b in segments)
+    order = clips[:]
+    rng.shuffle(order)
+    pool = [(c, rng.uniform(0, max(0.0, lens[c] - longest))) for c in (order * n_scenes)[:n_scenes]]
+    files = []
     for i, (a, b) in enumerate(segments):
+        clip, start = pool[i % len(pool)]
         seg = b - a
-        choices = [c for c in clips if c != last] or clips
-        clip = rng.choice(choices)
-        last = clip
-        start = rng.uniform(0, max(0.0, lens[clip] - seg))
         out = os.path.join(tmp, f"seg{i:04d}.mp4")
-        loop = ["-stream_loop", "-1"] if lens[clip] < seg else []
+        loop = ["-stream_loop", "-1"] if lens[clip] < seg + start else []
         run("ffmpeg", "-y", *loop, "-ss", f"{start:.3f}", "-i", clip, "-t", f"{seg:.3f}", "-an",
-            "-vf", f"{crops[clip]}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1",
+            "-vf", f"{crops[clip]}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+                   f"fps={FPS},setsar=1",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out)
         files.append(out)
-    return files
+    lst = os.path.join(tmp, "list.txt")
+    with open(lst, "w") as f:
+        f.writelines(f"file '{x}'\n" for x in files)
+    return lst
 
 
-def text_file(tmp, name, text):
-    p = os.path.join(tmp, name)
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(text)
-    return p.replace("\\", "/").replace(":", "\\:")
+# ---------- text and effects ----------
+def esc(path):
+    return path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
 
-def overlay_filter(tmp, args, length, bpm):
-    intro = 5.0  # seconds the big title stays in the middle
-    fade = lambda t0, t1: (f"alpha='if(lt(t,{t0}+0.6),max(0,(t-{t0})/0.6),"
-                           f"if(lt(t,{t1}-0.6),1,max(0,({t1}-t)/0.6)))'")
-    f = [f"eq=brightness={-args.darken}:saturation=0.9", "vignette=PI/5",
-         f"fade=t=in:st=0:d=0.8", f"fade=t=out:st={max(0, length - 2):.2f}:d=2"]
-    title = text_file(tmp, "title.txt", args.title)
-    f.append(f"drawtext=fontfile={FONT_BOLD}:textfile={title}:fontsize=128:fontcolor=white:"
-             f"x=(w-text_w)/2:y=(h-text_h)/2-40:shadowcolor=black@0.6:shadowx=0:shadowy=4:"
-             f"{fade(0.3, intro)}")
-    lines = [s for s in [args.subtitle, f"{round(bpm)} BPM" + (f" · {args.key}" if args.key else "")
-                         if args.show_bpm else None] if s]
-    if lines:
-        sub = text_file(tmp, "sub.txt", "   ·   ".join(lines).upper())
-        f.append(f"drawtext=fontfile={FONT_REG}:textfile={sub}:fontsize=40:fontcolor=white@0.9:"
-                 f"x=(w-text_w)/2:y=(h/2)+70:{fade(0.6, intro)}")
-    f.append(f"drawtext=fontfile={FONT_BOLD}:textfile={title}:fontsize=44:fontcolor=white:"
-             f"x=70:y=h-text_h-70:shadowcolor=black@0.6:shadowy=2:{fade(intro, length + 1)}")
-    if args.tag:
-        tag = text_file(tmp, "tag.txt", args.tag)
-        f.append(f"drawtext=fontfile={FONT_REG}:textfile={tag}:fontsize=34:fontcolor=white@0.75:"
-                 f"x=w-text_w-70:y=h-text_h-74:{fade(0.3, length + 1)}")
+class Text:
+    def __init__(self, tmp):
+        self.tmp, self.n = tmp, 0
+
+    def __call__(self, text, font, size, x, y, color="white", alpha="1", extra=""):
+        self.n += 1
+        p = os.path.join(self.tmp, f"t{self.n}.txt")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+        return (f"drawtext=fontfile={esc(FONT[font])}:textfile={esc(p)}:fontsize={size}:"
+                f"fontcolor={color}:x={x}:y={y}:alpha='{alpha}'{extra}")
+
+
+def window(t0, t1, fade=0.5):
+    """Alpha expression: fade in at t0, fade out at t1."""
+    return (f"if(lt(t\\,{t0:.2f})\\,0\\,if(lt(t\\,{t0 + fade:.2f})\\,(t-{t0:.2f})/{fade}\\,"
+            f"if(lt(t\\,{t1 - fade:.2f})\\,1\\,if(lt(t\\,{t1:.2f})\\,({t1:.2f}-t)/{fade}\\,0))))")
+
+
+def spaced(s):
+    return "\u2009".join(s.upper())
+
+
+def overlay(tmp, a, length, bpm, key, first, cuts, footage):
+    spb = 60 / bpm
+    T = Text(tmp)
+    intro, outro = min(7.0, length / 3), max(length - 7.0, length * 2 / 3)
+    pulse = lambda base, amt: f"'{base}*(1+{amt}*exp(-9*mod(max(t-{first:.3f}\\,0)\\,{spb:.4f})))'"
+    title = f"\u201c{a.title.upper()}\u201d"
+    info = f"{round(bpm)} BPM  \u2022  {key.upper()}"
+    sub = f"{a.artists.upper()} TYPE BEAT" if a.artists else "TYPE BEAT"
+
+    f = []
+    if footage:
+        f += [f"eq=contrast=1.12:brightness={-a.darken}:saturation=0.85",
+              "curves=r='0/0 0.5/0.47 1/1':b='0/0.03 0.5/0.53 1/1'"]
+    # glitch + flash on every scene cut
+    hit = "+".join(f"between(t\\,{c:.3f}\\,{c + 0.12:.3f})" for c in cuts) or "0"
+    f += [f"rgbashift=rh=-14:bh=14:enable='{hit}'", f"eq=brightness=0.25:enable='{hit}'",
+          "noise=alls=10:allf=t", "vignette=PI/4.5",
+          f"drawbox=x=0:y=0:w=iw:h={BAR}:color=black:t=fill",
+          f"drawbox=x=0:y=ih-{BAR}:w=iw:h={BAR}:color=black:t=fill"]
+    # intro and outro: big title in the middle, pulsing on the beat
+    for t0, t1 in ((0.2, intro), (outro, length - 0.3)):
+        f.append(T(spaced(sub), "label", 52, "(w-text_w)/2", "h/2-200", alpha=window(t0 + 0.2, t1)))
+        f.append(T(title, "display", pulse(170, 0.06), "(w-text_w)/2", "(h-text_h)/2",
+                   alpha=window(t0, t1), extra=":shadowcolor=black@0.7:shadowx=0:shadowy=6"))
+        f.append(T(info, "label", 48, "(w-text_w)/2", "h/2+140", color="white@0.85",
+                   alpha=window(t0 + 0.4, t1)))
+        f.append(f"drawbox=x=(iw-160)/2:y=ih/2+122:w=160:h=4:color=white@0.85:t=fill:"
+                 f"enable='between(t\\,{t0 + 0.4:.2f}\\,{t1:.2f})'")
+    # always on: branding in the bars
+    mid = window(intro - 0.3, outro + 0.3)
+    f.append(T("MUDI.WAV", "display", 40, "60", f"({BAR}-text_h)/2", alpha=window(0.5, length + 1)))
+    f.append(T(info, "label", 40, "w-text_w-60", f"({BAR}-text_h)/2", color="white@0.8", alpha=mid))
+    f.append(T(f"{title}  \u2014  {sub}", "label", 40, "60", f"h-{BAR}+({BAR}-text_h)/2", alpha=mid))
+    if a.tag:
+        f.append(T(a.tag.upper(), "label", 40, "w-text_w-60", f"h-{BAR}+({BAR}-text_h)/2",
+                   color="white@0.8", alpha=window(0.5, length + 1)))
+    f += ["fade=t=in:st=0:d=0.6", f"fade=t=out:st={length - 1.5:.2f}:d=1.5"]
     return ",".join(f)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--beat", required=True, help="audio file (mp3/wav)")
-    p.add_argument("--clips", required=True, help="folder with video clips")
-    p.add_argument("--title", required=True, help="beat name, e.g. Midnight")
-    p.add_argument("--subtitle", help='e.g. "Travis Scott Type Beat"')
+    p.add_argument("--beat", required=True, help="audio file (wav/mp3)")
+    p.add_argument("--clips", help="folder with video clips; without it a visualizer background is used")
+    p.add_argument("--title", required=True, help="beat name, e.g. Asphalt")
+    p.add_argument("--artists", help='e.g. "Artist A x Artist B" -> ARTIST A X ARTIST B TYPE BEAT')
     p.add_argument("--tag", default="prod. mudi.wav", help='producer tag, "" for none')
-    p.add_argument("--key", help='override the detected key, e.g. "C# min"')
-    p.add_argument("--bpm", type=float, help="override the detected BPM")
-    p.add_argument("--show-bpm", action="store_true", help="show BPM and key under the title")
-    p.add_argument("--beats-per-cut", type=int, default=8, help="cut every N beats (8 = 2 bars)")
-    p.add_argument("--darken", type=float, default=0.06, help="0 = original brightness")
-    p.add_argument("--seed", type=int, help="same seed = same clip choice")
+    p.add_argument("--bpm", type=float, help="override BPM (else file name, else detected)")
+    p.add_argument("--key", help='override key, e.g. "C# min"')
+    p.add_argument("--scene-sec", type=float, default=12, help="target scene length (rounded to bars)")
+    p.add_argument("--scenes", type=int, default=5, help="how many different scenes before repeating")
+    p.add_argument("--darken", type=float, default=0.05)
+    p.add_argument("--seed", type=int)
+    p.add_argument("--preview", type=float, help="render only the first N seconds")
     p.add_argument("--out", required=True)
-    args = p.parse_args()
+    a = p.parse_args()
 
-    clips = sorted(os.path.join(args.clips, f) for f in os.listdir(args.clips)
-                   if f.lower().endswith(VIDEO_EXT))
-    if not clips:
-        raise SystemExit(f"No video clips in {args.clips}")
-    bpm, key, beats, length = analyse(args.beat)
-    args.key = args.key or key
-    if args.bpm:
-        bpm = args.bpm
-    segments = cut_points(beats, length, args.beats_per_cut)
-    print(f"{bpm:.0f} BPM, {args.key}, {length:.1f}s, {len(segments)} cuts from {len(clips)} clips")
+    nb, root, mode = from_name(a.beat)
+    key = a.key or (f"{root} {mode}" if root and mode else None)
+    bpm, key, first, length = analyse(a.beat, a.bpm or nb, key, root)
+    if a.preview:
+        length = min(length, a.preview)
+    segments = scene_plan(length, first, 60 / bpm, a.scene_sec)
+    cuts = [s for s, _ in segments[1:]]
+    print(f"{bpm:.0f} BPM, {key}, {length:.1f}s, {len(segments)} scenes")
 
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        files = render_segments(segments, clips, tmp, random.Random(args.seed))
-        lst = os.path.join(tmp, "list.txt")
-        with open(lst, "w") as f:
-            f.writelines(f"file '{x}'\n" for x in files)
-        run("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", args.beat,
-            "-map", "0:v", "-map", "1:a", "-vf", overlay_filter(tmp, args, length, bpm),
+        if a.clips:
+            clips = sorted(os.path.join(a.clips, f) for f in os.listdir(a.clips) if f.lower().endswith(VIDEO_EXT))
+            if not clips:
+                raise SystemExit(f"No video clips in {a.clips}")
+            lst = render_footage(segments, clips, a.scenes, tmp, random.Random(a.seed))
+            inputs = ["-f", "concat", "-safe", "0", "-i", lst]
+            graph = f"[0:v]{overlay(tmp, a, length, bpm, key, first, cuts, True)}[v]"
+        else:
+            inputs = ["-f", "lavfi", "-i", f"color=c=0x0b0b0e:s={W}x{H}:r={FPS}:d={length:.3f}"]
+            graph = (f"[1:a]aformat=channel_layouts=mono,showwaves=s={W}x260:mode=cline:rate={FPS}:"
+                     f"colors=white,format=rgba,colorchannelmixer=aa=0.7[wav];"
+                     f"[0:v][wav]overlay=0:H-{BAR}-300[bg];"
+                     f"[bg]{overlay(tmp, a, length, bpm, key, first, cuts, False)}[v]")
+        run("ffmpeg", "-y", *inputs, "-i", a.beat, "-filter_complex", graph, "-map", "[v]", "-map", "1:a",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
-            "-c:a", "aac", "-b:a", "320k", "-t", f"{length:.3f}", "-movflags", "+faststart", args.out)
+            "-c:a", "aac", "-b:a", "320k", "-t", f"{length:.3f}", "-movflags", "+faststart", a.out)
 
-    name = f"{args.subtitle} - \"{args.title}\"" if args.subtitle else f"\"{args.title}\""
-    with open(os.path.splitext(args.out)[0] + ".txt", "w", encoding="utf-8") as f:
-        f.write(f"Titel:\n{name} | prod. mudi.wav\n\n"
-                f"Beschreibung:\n{args.title}\nBPM: {round(bpm)}" + (f"\nKey: {args.key}" if args.key else "") +
-                "\nprod. mudi.wav\n")
-    print("Fertig:", args.out)
+    sub = f"{a.artists} Type Beat" if a.artists else "Type Beat"
+    tags = [t.strip() for t in re.split(r"\s+[xX]\s+", a.artists or "") if t.strip()]
+    with open(os.path.splitext(a.out)[0] + ".txt", "w", encoding="utf-8") as f:
+        f.write(f"TITEL\n{sub} - \"{a.title}\" | prod. mudi.wav\n\n"
+                f"BESCHREIBUNG\n\"{a.title}\" | {sub}\n{round(bpm)} BPM | {key}\nprod. mudi.wav\n\n"
+                "TAGS\n" + ", ".join([f"{t} type beat" for t in tags] +
+                                      ["deutschrap type beat", "deutschrap beat", "mudi.wav"]) + "\n")
+    print("Fertig:", a.out)
 
 
 if __name__ == "__main__":

@@ -92,14 +92,46 @@ def scene_plan(length, first, spb, scene_sec):
     return list(zip(pts, pts[1:] + [length]))
 
 
+def best_scenes(path, length, seg):
+    """Non-overlapping windows of seg seconds as (score, start), most movement first."""
+    fps, w, h = 4, 96, 54
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-an", "-vf", f"fps={fps},scale={w}:{h},format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.float32)
+    if len(frames) < 3 or length <= seg:
+        return [(0.0, 0.0)]
+    move = np.abs(np.diff(frames, axis=0)).mean(axis=(1, 2))
+    move = np.minimum(move, np.percentile(move, 90))      # hard cuts must not dominate
+    move[frames[1:].mean(axis=(1, 2)) < 12] = 0           # skip black frames
+    starts = np.arange(0, length - seg, 0.5)
+    scored = sorted(((float(move[int(t * fps):int((t + seg) * fps)].mean()), float(t)) for t in starts), reverse=True)
+    picked = []
+    for score, t in scored:
+        if all(abs(t - p) >= seg for _, p in picked):
+            picked.append((score, t))
+    return picked
+
+
+def scene_pool(clips, lens, seg, n, rng):
+    """The best scene of every clip first, then the second best, ... up to n scenes, in mixed order."""
+    ranked = {c: best_scenes(c, lens[c], seg) for c in clips}
+    pool = []
+    for rank in range(max(map(len, ranked.values()))):
+        row = sorted(((ranked[c][rank], c) for c in clips if rank < len(ranked[c])), reverse=True)
+        pool += [(c, t) for (_, t), c in row]
+    pool = pool[:n]
+    rng.shuffle(pool)
+    return pool
+
+
 def render_footage(segments, clips, n_scenes, tmp, rng):
     """A small pool of scenes (clip, start), cycled over the segments."""
     lens = {c: duration(c) for c in clips}
     crops = {c: black_bars(c, lens[c]) for c in clips}
     longest = max(b - a for a, b in segments)
-    order = clips[:]
-    rng.shuffle(order)
-    pool = [(c, rng.uniform(0, max(0.0, lens[c] - longest))) for c in (order * n_scenes)[:n_scenes]]
+    pool = scene_pool(clips, lens, longest, n_scenes, rng)
+    for c, t in pool:
+        print(f"  scene: {os.path.basename(c)} @ {t:.1f}s")
     files = []
     for i, (a, b) in enumerate(segments):
         clip, start = pool[i % len(pool)]
@@ -146,10 +178,8 @@ def spaced(s):
 
 
 def overlay(tmp, a, length, bpm, key, first, cuts, footage):
-    spb = 60 / bpm
     T = Text(tmp)
     intro, outro = min(7.0, length / 3), max(length - 7.0, length * 2 / 3)
-    pulse = lambda base, amt: f"'{base}*(1+{amt}*exp(-9*mod(max(t-{first:.3f}\\,0)\\,{spb:.4f})))'"
     title = f"\u201c{a.title.upper()}\u201d"
     info = f"{round(bpm)} BPM  \u2022  {key.upper()}"
     sub = f"{a.artists.upper()} TYPE BEAT" if a.artists else "TYPE BEAT"
@@ -164,9 +194,9 @@ def overlay(tmp, a, length, bpm, key, first, cuts, footage):
           "noise=alls=6:allf=t", "vignette=PI/4.5",
           f"drawbox=x=0:y=0:w=iw:h={BAR}:color=black:t=fill",
           f"drawbox=x=0:y=ih-{BAR}:w=iw:h={BAR}:color=black:t=fill"]
-    # intro and outro: big title in the middle, pulsing on the beat
+    # intro and outro: big title in the middle, standing still
     for t0, t1 in ((0.2, intro), (outro, length - 0.3)):
-        f.append(T(title, "display", pulse(170, 0.06), "(w-text_w)/2", "(h-text_h)/2",
+        f.append(T(title, "display", 170, "(w-text_w)/2", "(h-text_h)/2",
                    alpha=window(t0, t1), extra=":shadowcolor=black@0.7:shadowx=0:shadowy=6"))
         f.append(T(info, "label", 48, "(w-text_w)/2", "h/2+140", color="white@0.85",
                    alpha=window(t0 + 0.4, t1)))
@@ -189,7 +219,7 @@ SMOKE = ("128+30*(sin(X/41+T*0.30)+sin((X+Y)/57-T*0.20)+sin((Y-X/2)/33+T*0.25)"
 
 
 def visual_inputs(length):
-    return ["-f", "lavfi", "-i", f"gradients=s={W}x{H}:c0=0x070709:c1=0x2a0a10:c2=0x0a1424:c3=0x050506:"
+    return ["-f", "lavfi", "-i", f"gradients=s=480x270:c0=0x070709:c1=0x2a0a10:c2=0x0a1424:c3=0x050506:"
                                   f"n=4:speed=0.006:type=radial:r={FPS}:d={length:.3f}",
             "-f", "lavfi", "-i", f"nullsrc=s=480x270:r={FPS}:d={length:.3f},geq=lum='{SMOKE}':cb=128:cr=128"]
 
@@ -200,7 +230,9 @@ def visual_graph(length, bpm, first):
     outro = max(length - 7.0, length * 2 / 3)
     spb = 60 / bpm
     return (f"[1:v]format=gray,gblur=sigma=10,scale={W}:{H},curves=all='0/0 0.55/0.08 1/0.45'[smoke];"
-            f"[0:v][smoke]blend=all_mode=screen:all_opacity=0.6[base];"
+            # heavy blur: the radial gradient sometimes shrinks to a small target-like ring
+            f"[0:v]format=yuv444p,gblur=sigma=45,scale={W}:{H}:flags=bicubic,format=yuv420p[grad];"
+            f"[grad][smoke]blend=all_mode=screen:all_opacity=0.6[base];"
             f"[2:a]avectorscope=s=900x900:mode=lissajous_xy:draw=line:rc=255:gc=255:bc=255:ac=255:"
             f"rf=40:gf=40:bf=40:af=40:zoom=1.5:rate={FPS},format=rgba,gblur=sigma=1.2,"
             f"fade=t=in:st={intro:.2f}:d=1.5:alpha=1,fade=t=out:st={outro - 1.5:.2f}:d=1.5:alpha=1[sc];"

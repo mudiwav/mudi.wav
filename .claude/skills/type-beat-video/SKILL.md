@@ -31,12 +31,14 @@ Only footage the user may publish: their own recordings, footage they licensed o
 Never download or cut clips from other artists' music videos or other YouTube videos, however short the scenes:
 Content ID matches them, the upload gets claimed or blocked, and repeated strikes can cost the channel.
 If the user asks for that, say no briefly, explain the channel risk once, and offer the allowed options.
-Without footage, `make_video.py` renders a dark visualizer background.
+Without footage, `make_video.py` renders a dark visualizer background. The user does not want that look:
+they want real, sharp footage behind the text. Ask for footage before rendering a batch without it.
 
 Stock footage: `python3 fetch_stock.py --out footage/<name> "night drive city" "smoke dark" "plattenbau night"`
 downloads ~1080p landscape clips (>= 12 s) from Pexels. Pick 3-5 search terms that match the beat's mood
 (dark/aggressive: night city, cars, smoke, rain, neon, concrete; chill: sunset drive, rooftop, ocean).
-The key is a network secret for api.pexels.com, header `Authorization`, no prefix. A 401 means it is not set yet:
+No key needed: the user can download clips on pexels.com in the browser and upload them in the chat (preferred; they
+did not want to set up a key). For the script, the key is a network secret for api.pexels.com, header `Authorization`, no prefix. A 401 means it is not set yet:
 the user adds it in the environment's settings (environment menu in the session title bar, Edit, Network secrets).
 
 ## 4. Render
@@ -47,6 +49,8 @@ python3 make_video.py --beat "<beat.wav>" --clips <footage folder> --title "<Nam
     --artists "Artist A x Artist B" --out out/<name>.mp4
 ```
 
+- The title stands still (no beat pulse); the type-beat line goes only into the YouTube title, not the video.
+- The scenes with the most movement are picked from the clips automatically.
 - Scenes are ~12 s (rounded to whole bars, `--scene-sec`), a pool of 5 (`--scenes`) repeats over the beat,
   every cut lands on a bar line with a short glitch/flash. Black bars in clips are removed automatically.
 - `--preview 20` renders only 20 s: use it to check the look before a full render (a full beat takes several minutes).

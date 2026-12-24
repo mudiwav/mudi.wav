@@ -161,7 +161,7 @@ def overlay(tmp, a, length, bpm, key, first, cuts, footage):
     # glitch + flash on every scene cut
     hit = "+".join(f"between(t\\,{c:.3f}\\,{c + 0.12:.3f})" for c in cuts) or "0"
     f += [f"rgbashift=rh=-14:bh=14:enable='{hit}'", f"eq=brightness=0.25:enable='{hit}'",
-          "noise=alls=10:allf=t", "vignette=PI/4.5",
+          "noise=alls=6:allf=t", "vignette=PI/4.5",
           f"drawbox=x=0:y=0:w=iw:h={BAR}:color=black:t=fill",
           f"drawbox=x=0:y=ih-{BAR}:w=iw:h={BAR}:color=black:t=fill"]
     # intro and outro: big title in the middle, pulsing on the beat
@@ -251,7 +251,7 @@ def main():
             graph = visual_graph(length, bpm, first) + f"[bg]{overlay(tmp, a, length, bpm, key, first, cuts, False)}[v]"
         audio = "1:a" if a.clips else "2:a"
         run("ffmpeg", "-y", *inputs, "-i", a.beat, "-filter_complex", graph, "-map", "[v]", "-map", audio,
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "320k", "-t", f"{length:.3f}", "-movflags", "+faststart", a.out)
 
     sub = f"{a.artists} Type Beat" if a.artists else "Type Beat"

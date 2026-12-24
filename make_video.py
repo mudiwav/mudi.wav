@@ -2,7 +2,7 @@
 """Build a 16:9 YouTube type-beat video: beat-synced scenes or visualizer, bold text, the beat as audio.
 
 Examples:
-  # with footage: a few 10-15 s scenes from the clips folder, repeated over the beat
+  # with footage: the best action scenes, about 15 s in total, looped over the beat
   python3 make_video.py --beat "#12 (D 94BPM).wav" --clips footage/ --title "Asphalt" \
       --artists "Artist A x Artist B" --out out/asphalt.mp4
   # without footage: dark visualizer background
@@ -132,17 +132,20 @@ def render_footage(segments, clips, n_scenes, tmp, rng):
     pool = scene_pool(clips, lens, longest, n_scenes, rng)
     for c, t in pool:
         print(f"  scene: {os.path.basename(c)} @ {t:.1f}s")
-    files = []
+    files, done = [], {}
     for i, (a, b) in enumerate(segments):
         clip, start = pool[i % len(pool)]
-        seg = b - a
-        out = os.path.join(tmp, f"seg{i:04d}.mp4")
-        loop = ["-stream_loop", "-1"] if lens[clip] < seg + start else []
-        run("ffmpeg", "-y", *loop, "-ss", f"{start:.3f}", "-i", clip, "-t", f"{seg:.3f}", "-an",
-            "-vf", f"{crops[clip]}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-                   f"fps={FPS},setsar=1",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out)
-        files.append(out)
+        frames = round(b * FPS) - round(a * FPS)          # whole frames, so cuts never drift off the beat
+        have = (i % len(pool), frames)
+        if have not in done:
+            out = done[have] = os.path.join(tmp, f"seg{i:04d}.mp4")
+            loop = ["-stream_loop", "-1"] if lens[clip] < start + frames / FPS else []
+            run("ffmpeg", "-y", *loop, "-ss", f"{start:.3f}", "-i", clip, "-an",
+                "-vf", f"{crops[clip]}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+                       f"crop={W}:{H},fps={FPS},setsar=1",
+                "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "15",
+                "-pix_fmt", "yuv420p", out)
+        files.append(done[have])
     lst = os.path.join(tmp, "list.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{x}'\n" for x in files)
@@ -216,12 +219,21 @@ def overlay(tmp, a, length, bpm, key, first, cuts, footage):
 def plain_overlay(tmp, a, length, bpm, key):
     """Still text on black for the whole video: title, BPM and key, producer tag."""
     T = Text(tmp)
-    f = [T(f"\u201c{a.title.upper()}\u201d", "display", 170, "(w-text_w)/2", "(h-text_h)/2"),
+    f = [T(f"\u201c{a.title.upper()}\u201d", "display", 170, "(w-text_w)/2", "(h-text_h)/2",
+           extra=":shadowcolor=black@0.7:shadowx=0:shadowy=6"),
          "drawbox=x=(iw-160)/2:y=ih/2+122:w=160:h=4:color=white@0.85:t=fill",
          T(f"{round(bpm)} BPM  \u2022  {key.upper()}", "label", 48, "(w-text_w)/2", "h/2+140", color="white@0.85")]
     if a.tag:
         f.append(T(a.tag.upper(), "label", 40, "(w-text_w)/2", f"h-{BAR}+({BAR}-text_h)/2", color="white@0.8"))
     return ",".join(f + ["fade=t=in:st=0:d=0.6", f"fade=t=out:st={length - 1.5:.2f}:d=1.5"])
+
+
+def footage_overlay(tmp, a, length, bpm, key, loop_starts):
+    """Graded, sharp footage with cinematic bars and the still text on top; short glitch when the loop restarts."""
+    hit = "+".join(f"between(t\\,{c:.3f}\\,{c + 0.12:.3f})" for c in loop_starts) or "0"
+    return (f"eq=contrast=1.1:brightness={-a.darken}:saturation=0.85,rgbashift=rh=-14:bh=14:enable='{hit}',"
+            f"vignette=PI/5,drawbox=x=0:y=0:w=iw:h={BAR}:color=black:t=fill,"
+            f"drawbox=x=0:y=ih-{BAR}:w=iw:h={BAR}:color=black:t=fill,") + plain_overlay(tmp, a, length, bpm, key)
 
 
 # ---------- generated background (no footage) ----------
@@ -261,8 +273,8 @@ def main():
     p.add_argument("--tag", default="prod. mudi.wav", help='producer tag, "" for none')
     p.add_argument("--bpm", type=float, help="override BPM (else file name, else detected)")
     p.add_argument("--key", help='override key, e.g. "C# min"')
-    p.add_argument("--scene-sec", type=float, default=12, help="target scene length (rounded to bars)")
-    p.add_argument("--scenes", type=int, default=5, help="how many different scenes before repeating")
+    p.add_argument("--scene-sec", type=float, default=2.5, help="target scene length (rounded to whole bars)")
+    p.add_argument("--scenes", type=int, default=6, help="scenes in the loop (6 x 1 bar is about 15 s)")
     p.add_argument("--darken", type=float, default=0.05)
     p.add_argument("--seed", type=int)
     p.add_argument("--preview", type=float, help="render only the first N seconds")
@@ -289,7 +301,7 @@ def main():
                 raise SystemExit(f"No video clips in {a.clips}")
             lst = render_footage(segments, clips, a.scenes, tmp, random.Random(a.seed))
             inputs = ["-f", "concat", "-safe", "0", "-i", lst]
-            graph = f"[0:v]{overlay(tmp, a, length, bpm, key, first, cuts, True)}[v]"
+            graph = f"[0:v]{footage_overlay(tmp, a, length, bpm, key, cuts[a.scenes - 1::a.scenes])}[v]"
         elif a.plain:
             inputs = ["-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={FPS}:d={length:.3f}"]
             graph = f"[0:v]{plain_overlay(tmp, a, length, bpm, key)}[v]"

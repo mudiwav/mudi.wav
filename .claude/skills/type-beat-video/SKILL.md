@@ -52,8 +52,9 @@ python3 make_video.py --beat "<beat.wav>" --clips <footage folder> --title "<Nam
 - `--plain`: still text on black, no footage or animation; renders in under a minute (use when there is no footage yet).
 - The title stands still (no beat pulse); the type-beat line goes only into the YouTube title, not the video.
 - The scenes with the most movement are picked from the clips automatically.
-- Scenes are ~12 s (rounded to whole bars, `--scene-sec`), a pool of 5 (`--scenes`) repeats over the beat,
-  every cut lands on a bar line with a short glitch/flash. Black bars in clips are removed automatically.
+- With footage: 6 scenes of 1 bar each (about 15 s in total, `--scenes`, `--scene-sec`) loop over the whole beat,
+  cut on the bar lines, text still in the middle. Black bars in clips are removed automatically.
+- Use only footage the user sent or agreed to; do not swap in other film material unasked.
 - `--preview 20` renders only 20 s: use it to check the look before a full render (a full beat takes several minutes).
 - Check two frames (`ffmpeg -ss 3 -i out.mp4 -frames:v 1 f.png`, intro and mid-beat) before sending.
 - Next to every video a `.txt` holds title, description and tags.

@@ -1,0 +1,99 @@
+# OBSTVIERTEL – Folge 13: Der Hacker
+
+**Hook (Text-Overlay 0–3 s):** Er weiß alles über jeden.  
+**TikTok-Caption:** Folge 13 – Der Hacker 🍏 Was ist auf dem Video? #obstviertel #kiserie #aivideo #fruchtserie #serie #fyp #viral #deutsch #storytime #crime  
+**Länge:** 1:30 · **Bilder:** 22 · **Wörter Voiceover:** 182
+
+## Voiceover (deutsche Erzählerstimme)
+
+Am nächsten Tag treffen Bruno und Oskar den Hacker. Der Treffpunkt: eine verlassene U-Bahn-Station. Apfel sitzt auf einer Bank. Laptop auf dem Schoß. Ihr seid spät, sagt er, ohne aufzusehen. Bruno setzt sich neben ihn. Du hast was, das ich brauche. Apfel grinst. Ich hab vieles. Kommt drauf an, was du zahlst. Bruno legt einen Umschlag auf die Bank. Apfel zählt nach. Okay. Dann schaut mal her. Auf dem Bildschirm: die Tiefgarage. Säule Nummer sieben. Birne. Und Kommissar Zitrone. Zusammen. Man sieht genau, wie Birne das Geld nimmt. Bruno starrt auf den Bildschirm. Zehn Jahre. Zehn Jahre war er mein Freund. Oskar sieht, wie Brunos Hand zittert. Schick mir das Video, sagt Bruno. Apfel tippt. Erledigt. Aber da ist noch was, sagt Apfel plötzlich. Birne redet nicht nur mit Zitrone. Er hat auch Nachrichten an Don Kokos geschickt. Bruno steht langsam auf. Er spielt mit allen. Er hat Kokos erzählt, dass wir ihn am Hafen reinlegen wollten. Deshalb der Kiosk. Deshalb Drago. Alles wegen Birne. Oskar fragt leise: Was machen wir jetzt? Bruno lächelt zum ersten Mal. Wir stellen ihm eine Falle.
+
+## Shotlist & Flux-2-Pro-Prompts
+
+### Bild 01 · 0:00.00 · 4.5 s
+**Sprecher:** Am nächsten Tag treffen Bruno und Oskar den Hacker.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) and Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) walking into an old abandoned subway passage, graffiti on the walls. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 02 · 0:04.46 · 3.0 s
+**Sprecher:** Der Treffpunkt: eine verlassene U-Bahn-Station.  
+**Prompt:** an abandoned subway station with broken tiles, dim lights, old train tracks. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 03 · 0:07.46 · 4.5 s
+**Sprecher:** Apfel sitzt auf einer Bank. Laptop auf dem Schoß.  
+**Prompt:** Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) sitting on a platform bench with a glowing laptop on his lap. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 04 · 0:11.95 · 3.6 s
+**Sprecher:** Ihr seid spät, sagt er, ohne aufzusehen.  
+**Prompt:** close-up of Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) typing without looking up, laptop light on his face. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 05 · 0:15.54 · 5.0 s
+**Sprecher:** Bruno setzt sich neben ihn. Du hast was, das ich brauche.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) sitting down next to Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) on the bench, serious. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 06 · 0:20.54 · 5.0 s
+**Sprecher:** Apfel grinst. Ich hab vieles. Kommt drauf an, was du zahlst.  
+**Prompt:** Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) grinning cheekily, raising an eyebrow. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 07 · 0:25.54 · 4.9 s
+**Sprecher:** Bruno legt einen Umschlag auf die Bank. Apfel zählt nach.  
+**Prompt:** an envelope of cash on the bench, Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) flipping through the bills. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 08 · 0:30.47 · 3.0 s
+**Sprecher:** Okay. Dann schaut mal her.  
+**Prompt:** Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) turning his laptop towards Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) and Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie). hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 09 · 0:33.47 · 4.0 s
+**Sprecher:** Auf dem Bildschirm: die Tiefgarage. Säule Nummer sieben.  
+**Prompt:** laptop screen showing a grainy video of a parking garage with a pillar number 7. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 10 · 0:37.51 · 3.0 s
+**Sprecher:** Birne. Und Kommissar Zitrone. Zusammen.  
+**Prompt:** laptop screen showing Benno Birne (a lanky man whose head is a giant green pear, shifty eyes and a sly smirk, wearing a worn black leather jacket) and Kommissar Zitrone (a police detective whose head is a giant yellow lemon with a sour, suspicious expression and narrowed eyes, wearing a beige trench coat and a police badge) talking together in the parking garage. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 11 · 0:40.51 · 4.0 s
+**Sprecher:** Man sieht genau, wie Birne das Geld nimmt.  
+**Prompt:** laptop screen close-up showing Benno Birne (a lanky man whose head is a giant green pear, shifty eyes and a sly smirk, wearing a worn black leather jacket) grabbing an envelope of cash. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 12 · 0:44.55 · 5.0 s
+**Sprecher:** Bruno starrt auf den Bildschirm. Zehn Jahre. Zehn Jahre war er mein Freund.  
+**Prompt:** close-up of Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) staring at the screen, the screen light reflected in his huge eyes, betrayal. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 13 · 0:49.55 · 3.1 s
+**Sprecher:** Oskar sieht, wie Brunos Hand zittert.  
+**Prompt:** close-up of the hand of Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) trembling on his knee. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 14 · 0:52.69 · 4.5 s
+**Sprecher:** Schick mir das Video, sagt Bruno. Apfel tippt. Erledigt.  
+**Prompt:** Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) pressing a key, a progress bar on screen, Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) holding out his phone. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 15 · 0:57.18 · 4.0 s
+**Sprecher:** Aber da ist noch was, sagt Apfel plötzlich.  
+**Prompt:** Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) looking up seriously for the first time, worried face. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 16 · 1:01.22 · 3.1 s
+**Sprecher:** Birne redet nicht nur mit Zitrone.  
+**Prompt:** close-up of Apfel (a skinny teenage hacker whose head is a giant shiny green apple with clever eyes, wearing a grey hoodie and headphones around the neck) speaking in a low voice, dim subway light. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 17 · 1:04.36 · 4.0 s
+**Sprecher:** Er hat auch Nachrichten an Don Kokos geschickt.  
+**Prompt:** laptop screen showing chat messages with a coconut profile picture. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 18 · 1:08.40 · 4.0 s
+**Sprecher:** Bruno steht langsam auf. Er spielt mit allen.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) standing up slowly, towering over the bench, cold anger. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 19 · 1:12.44 · 5.0 s
+**Sprecher:** Er hat Kokos erzählt, dass wir ihn am Hafen reinlegen wollten.  
+**Prompt:** flashback image of the harbor standoff between Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) and Don Kokos (an old crime boss whose head is a giant hairy brown coconut with deep wrinkles and cold calm eyes, wearing an expensive dark tailored suit and gold rings) in fog. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 20 · 1:17.44 · 4.0 s
+**Sprecher:** Deshalb der Kiosk. Deshalb Drago. Alles wegen Birne.  
+**Prompt:** quick composite feeling, the destroyed kiosk at night with blue lights. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 21 · 1:21.48 · 3.6 s
+**Sprecher:** Oskar fragt leise: Was machen wir jetzt?  
+**Prompt:** Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) looking up at Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) in the abandoned station, unsure. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 22 · 1:25.07 · 4.9 s
+**Sprecher:** Bruno lächelt zum ersten Mal. Wir stellen ihm eine Falle.  
+**Prompt:** close-up of Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) smiling coldly, subway lights flickering behind him. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark

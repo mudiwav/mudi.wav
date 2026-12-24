@@ -1,0 +1,99 @@
+# OBSTVIERTEL – Folge 12: Notaufnahme
+
+**Hook (Text-Overlay 0–3 s):** Wer hat Drago verraten?  
+**TikTok-Caption:** Folge 12 – Notaufnahme 🏥 Gute Besserung Drago? #obstviertel #kiserie #aivideo #fruchtserie #serie #fyp #viral #deutsch #storytime #crime  
+**Länge:** 1:30 · **Bilder:** 22 · **Wörter Voiceover:** 188
+
+## Voiceover (deutsche Erzählerstimme)
+
+Bruno fährt wie ein Verrückter durch die Stadt. Oskar sitzt neben ihm. Keiner sagt ein Wort. Im elften Stock finden sie Drago. Am Boden. Kaum bei Bewusstsein. Andi trägt ihn die Treppen runter. Elf Stockwerke. Mit Vollgas zum Krankenhaus. Die Notaufnahme. Grelles Licht. Hektik. Die Ärzte schieben Drago sofort in einen Raum. Bruno, Oskar und Andi warten auf dem Flur. Bruno starrt auf den Boden. Er sagt die ganze Zeit nichts. Nach zwei Stunden kommt eine Ärztin raus. Er wird wieder. Bruno atmet tief aus. Zum ersten Mal in dieser Nacht. Sie dürfen kurz rein. Drago liegt im Bett. Verbände überall. Tut mir leid, Boss, flüstert er. Ich hätte auf dich hören sollen. Wer hat dir die Adresse gegeben? fragt Bruno. Drago zögert. Dann sagt er einen Namen. Birne. Bruno und Oskar sehen sich an. Jetzt ist es klar. Oskar hatte recht. Von Anfang an. Bruno legt Oskar die Hand auf die Schulter. Ich schulde dir was. Draußen vor dem Krankenhaus parkt ein Auto. Zitrone beobachtet den Eingang. Und er lächelt. Denn Birne hat ihm gerade eine Nachricht geschickt. Die Bande ist geschwächt. Jetzt ist der perfekte Moment.
+
+## Shotlist & Flux-2-Pro-Prompts
+
+### Bild 01 · 0:00.00 · 3.8 s
+**Sprecher:** Bruno fährt wie ein Verrückter durch die Stadt.  
+**Prompt:** a black car speeding through a city at night, red lights blurring, rain spraying. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 02 · 0:03.84 · 3.9 s
+**Sprecher:** Oskar sitzt neben ihm. Keiner sagt ein Wort.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) driving with a tense face, Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) in the passenger seat holding on. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 03 · 0:07.71 · 5.0 s
+**Sprecher:** Im elften Stock finden sie Drago. Am Boden. Kaum bei Bewusstsein.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) and Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) kneeling next to Drago (a man whose head is a giant hot-pink dragon fruit with green-tipped spiky scales, glowing angry eyes and gritted teeth, wearing a black leather jacket) on the floor of an empty apartment. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 04 · 0:12.71 · 3.9 s
+**Sprecher:** Andi trägt ihn die Treppen runter. Elf Stockwerke.  
+**Prompt:** Andi (a huge muscular man whose head is a giant pineapple with a tall spiky green crown, stoic grim face, wearing a grey tracksuit) carrying Drago (a man whose head is a giant hot-pink dragon fruit with green-tipped spiky scales, glowing angry eyes and gritted teeth, wearing a black leather jacket) down a dark stairwell, emergency lights glowing green. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 05 · 0:16.58 · 3.0 s
+**Sprecher:** Mit Vollgas zum Krankenhaus.  
+**Prompt:** a black car racing towards a hospital entrance with a glowing red NOTAUFNAHME sign. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 06 · 0:19.58 · 3.0 s
+**Sprecher:** Die Notaufnahme. Grelles Licht. Hektik.  
+**Prompt:** bright hospital emergency entrance at night, a stretcher rushed inside by medics. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 07 · 0:22.58 · 3.9 s
+**Sprecher:** Die Ärzte schieben Drago sofort in einen Raum.  
+**Prompt:** medics pushing Drago (a man whose head is a giant hot-pink dragon fruit with green-tipped spiky scales, glowing angry eyes and gritted teeth, wearing a black leather jacket) on a stretcher through a bright hospital corridor. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 08 · 0:26.45 · 3.9 s
+**Sprecher:** Bruno, Oskar und Andi warten auf dem Flur.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain), Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) and Andi (a huge muscular man whose head is a giant pineapple with a tall spiky green crown, stoic grim face, wearing a grey tracksuit) sitting on plastic chairs in a hospital corridor, fluorescent light. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 09 · 0:30.32 · 5.0 s
+**Sprecher:** Bruno starrt auf den Boden. Er sagt die ganze Zeit nichts.  
+**Prompt:** close-up of Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) staring at the floor, hands folded, guilty expression. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 10 · 0:35.32 · 4.7 s
+**Sprecher:** Nach zwei Stunden kommt eine Ärztin raus. Er wird wieder.  
+**Prompt:** a doctor in a white coat with a strawberry head speaking to the gang in the corridor. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 11 · 0:40.04 · 4.7 s
+**Sprecher:** Bruno atmet tief aus. Zum ersten Mal in dieser Nacht.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) exhaling and leaning his head back against the wall, relief. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 12 · 0:44.76 · 4.7 s
+**Sprecher:** Sie dürfen kurz rein. Drago liegt im Bett. Verbände überall.  
+**Prompt:** Drago (a man whose head is a giant hot-pink dragon fruit with green-tipped spiky scales, glowing angry eyes and gritted teeth, wearing a black leather jacket) lying in a hospital bed with bandages, monitors beeping beside him. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 13 · 0:49.48 · 5.0 s
+**Sprecher:** Tut mir leid, Boss, flüstert er. Ich hätte auf dich hören sollen.  
+**Prompt:** close-up of Drago (a man whose head is a giant hot-pink dragon fruit with green-tipped spiky scales, glowing angry eyes and gritted teeth, wearing a black leather jacket) in the hospital bed whispering, ashamed eyes. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 14 · 0:54.48 · 3.9 s
+**Sprecher:** Wer hat dir die Adresse gegeben? fragt Bruno.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) sitting at the bedside, leaning in, serious. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 15 · 0:58.35 · 3.9 s
+**Sprecher:** Drago zögert. Dann sagt er einen Namen. Birne.  
+**Prompt:** close-up of Drago (a man whose head is a giant hot-pink dragon fruit with green-tipped spiky scales, glowing angry eyes and gritted teeth, wearing a black leather jacket) saying the name, the heart monitor glowing beside him. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 16 · 1:02.22 · 4.7 s
+**Sprecher:** Bruno und Oskar sehen sich an. Jetzt ist es klar.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) and Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) exchanging a meaningful look in the hospital room. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 17 · 1:06.94 · 3.0 s
+**Sprecher:** Oskar hatte recht. Von Anfang an.  
+**Prompt:** close-up of Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie) with a serious, justified expression. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 18 · 1:09.95 · 5.0 s
+**Sprecher:** Bruno legt Oskar die Hand auf die Schulter. Ich schulde dir was.  
+**Prompt:** Bruno (a broad-shouldered man whose head is a giant glossy deep-blue blueberry with a small star-shaped crown on top, huge intense eyes, furious frown, a small scar on the cheek, wearing a black puffer jacket and a silver chain) putting his hand on the shoulder of Oskar (a slim young man whose head is a giant bright orange with a tiny green leaf on top, nervous wide eyes, wearing a black hoodie), warm hospital light. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 19 · 1:14.95 · 3.4 s
+**Sprecher:** Draußen vor dem Krankenhaus parkt ein Auto.  
+**Prompt:** a car parked in the dark hospital parking lot, rain on the windows. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 20 · 1:18.39 · 3.4 s
+**Sprecher:** Zitrone beobachtet den Eingang. Und er lächelt.  
+**Prompt:** Kommissar Zitrone (a police detective whose head is a giant yellow lemon with a sour, suspicious expression and narrowed eyes, wearing a beige trench coat and a police badge) sitting in his car watching the hospital entrance, a sly smile. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 21 · 1:21.83 · 3.9 s
+**Sprecher:** Denn Birne hat ihm gerade eine Nachricht geschickt.  
+**Prompt:** close-up of a phone screen in the hand of Kommissar Zitrone (a police detective whose head is a giant yellow lemon with a sour, suspicious expression and narrowed eyes, wearing a beige trench coat and a police badge) showing a new message. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark
+
+### Bild 22 · 1:25.70 · 4.3 s
+**Sprecher:** Die Bande ist geschwächt. Jetzt ist der perfekte Moment.  
+**Prompt:** Kommissar Zitrone (a police detective whose head is a giant yellow lemon with a sour, suspicious expression and narrowed eyes, wearing a beige trench coat and a police badge) starting his car engine, headlights turning on, determined face. hyperrealistic cinematic film still, vertical 9:16 frame, characters are humans with a giant photorealistic fruit as their head, the fruit has a realistic expressive face with eyes and mouth formed naturally from the fruit skin, real fruit texture and pores, gritty German city crime drama, dark moody low-key lighting, wet reflections, teal and orange color grade, 35mm lens, shallow depth of field, subtle film grain, ultra detailed, no text, no watermark

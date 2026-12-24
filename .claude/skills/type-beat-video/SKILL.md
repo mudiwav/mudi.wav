@@ -33,6 +33,12 @@ Content ID matches them, the upload gets claimed or blocked, and repeated strike
 If the user asks for that, say no briefly, explain the channel risk once, and offer the allowed options.
 Without footage, `make_video.py` renders a dark visualizer background.
 
+Stock footage: `python3 fetch_stock.py --out footage/<name> "night drive city" "smoke dark" "plattenbau night"`
+downloads ~1080p landscape clips (>= 12 s) from Pexels. Pick 3-5 search terms that match the beat's mood
+(dark/aggressive: night city, cars, smoke, rain, neon, concrete; chill: sunset drive, rooftop, ocean).
+The key is a network secret for api.pexels.com, header `Authorization`, no prefix. A 401 means it is not set yet:
+the user adds it in the environment's settings (environment menu in the session title bar, Edit, Network secrets).
+
 ## 4. Render
 
 ```

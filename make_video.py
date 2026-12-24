@@ -166,20 +166,18 @@ def overlay(tmp, a, length, bpm, key, first, cuts, footage):
           f"drawbox=x=0:y=ih-{BAR}:w=iw:h={BAR}:color=black:t=fill"]
     # intro and outro: big title in the middle, pulsing on the beat
     for t0, t1 in ((0.2, intro), (outro, length - 0.3)):
-        f.append(T(spaced(sub), "label", 52, "(w-text_w)/2", "h/2-200", alpha=window(t0 + 0.2, t1)))
         f.append(T(title, "display", pulse(170, 0.06), "(w-text_w)/2", "(h-text_h)/2",
                    alpha=window(t0, t1), extra=":shadowcolor=black@0.7:shadowx=0:shadowy=6"))
         f.append(T(info, "label", 48, "(w-text_w)/2", "h/2+140", color="white@0.85",
                    alpha=window(t0 + 0.4, t1)))
         f.append(f"drawbox=x=(iw-160)/2:y=ih/2+122:w=160:h=4:color=white@0.85:t=fill:"
                  f"enable='between(t\\,{t0 + 0.4:.2f}\\,{t1:.2f})'")
-    # always on: branding in the bars
+    # always on: info in the bars (the type-beat line only goes into the YouTube title, not the video)
     mid = window(intro - 0.3, outro + 0.3)
-    f.append(T("MUDI.WAV", "display", 40, "60", f"({BAR}-text_h)/2", alpha=window(0.5, length + 1)))
     f.append(T(info, "label", 40, "w-text_w-60", f"({BAR}-text_h)/2", color="white@0.8", alpha=mid))
-    f.append(T(f"{title}  \u2014  {sub}", "label", 40, "60", f"h-{BAR}+({BAR}-text_h)/2", alpha=mid))
+    f.append(T(title, "label", 40, "60", f"h-{BAR}+({BAR}-text_h)/2", alpha=mid))
     if a.tag:
-        f.append(T(a.tag.upper(), "label", 40, "w-text_w-60", f"h-{BAR}+({BAR}-text_h)/2",
+        f.append(T(a.tag.upper(), "label", 40, "(w-text_w)/2", f"h-{BAR}+({BAR}-text_h)/2",
                    color="white@0.8", alpha=window(0.5, length + 1)))
     f += ["fade=t=in:st=0:d=0.6", f"fade=t=out:st={length - 1.5:.2f}:d=1.5"]
     return ",".join(f)

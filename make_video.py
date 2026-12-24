@@ -213,6 +213,17 @@ def overlay(tmp, a, length, bpm, key, first, cuts, footage):
     return ",".join(f)
 
 
+def plain_overlay(tmp, a, length, bpm, key):
+    """Still text on black for the whole video: title, BPM and key, producer tag."""
+    T = Text(tmp)
+    f = [T(f"\u201c{a.title.upper()}\u201d", "display", 170, "(w-text_w)/2", "(h-text_h)/2"),
+         "drawbox=x=(iw-160)/2:y=ih/2+122:w=160:h=4:color=white@0.85:t=fill",
+         T(f"{round(bpm)} BPM  \u2022  {key.upper()}", "label", 48, "(w-text_w)/2", "h/2+140", color="white@0.85")]
+    if a.tag:
+        f.append(T(a.tag.upper(), "label", 40, "(w-text_w)/2", f"h-{BAR}+({BAR}-text_h)/2", color="white@0.8"))
+    return ",".join(f + ["fade=t=in:st=0:d=0.6", f"fade=t=out:st={length - 1.5:.2f}:d=1.5"])
+
+
 # ---------- generated background (no footage) ----------
 SMOKE = ("128+30*(sin(X/41+T*0.30)+sin((X+Y)/57-T*0.20)+sin((Y-X/2)/33+T*0.25)"
          "+sin(hypot(X-240\\,Y-135)/19-T*0.5))")
@@ -244,6 +255,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--beat", required=True, help="audio file (wav/mp3)")
     p.add_argument("--clips", help="folder with video clips; without it a visualizer background is used")
+    p.add_argument("--plain", action="store_true", help="still text on black, no footage or animation")
     p.add_argument("--title", required=True, help="beat name, e.g. Asphalt")
     p.add_argument("--artists", help='e.g. "Artist A x Artist B" -> ARTIST A X ARTIST B TYPE BEAT')
     p.add_argument("--tag", default="prod. mudi.wav", help='producer tag, "" for none')
@@ -278,10 +290,13 @@ def main():
             lst = render_footage(segments, clips, a.scenes, tmp, random.Random(a.seed))
             inputs = ["-f", "concat", "-safe", "0", "-i", lst]
             graph = f"[0:v]{overlay(tmp, a, length, bpm, key, first, cuts, True)}[v]"
+        elif a.plain:
+            inputs = ["-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={FPS}:d={length:.3f}"]
+            graph = f"[0:v]{plain_overlay(tmp, a, length, bpm, key)}[v]"
         else:
             inputs = visual_inputs(length)
             graph = visual_graph(length, bpm, first) + f"[bg]{overlay(tmp, a, length, bpm, key, first, cuts, False)}[v]"
-        audio = "1:a" if a.clips else "2:a"
+        audio = "1:a" if a.clips or a.plain else "2:a"
         run("ffmpeg", "-y", *inputs, "-i", a.beat, "-filter_complex", graph, "-map", "[v]", "-map", audio,
             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "320k", "-t", f"{length:.3f}", "-movflags", "+faststart", a.out)

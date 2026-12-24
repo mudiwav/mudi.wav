@@ -49,6 +49,7 @@ python3 make_video.py --beat "<beat.wav>" --clips <footage folder> --title "<Nam
     --artists "Artist A x Artist B" --out out/<name>.mp4
 ```
 
+- `--plain`: still text on black, no footage or animation; renders in under a minute (use when there is no footage yet).
 - The title stands still (no beat pulse); the type-beat line goes only into the YouTube title, not the video.
 - The scenes with the most movement are picked from the clips automatically.
 - Scenes are ~12 s (rounded to whole bars, `--scene-sec`), a pool of 5 (`--scenes`) repeats over the beat,

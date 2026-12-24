@@ -185,6 +185,31 @@ def overlay(tmp, a, length, bpm, key, first, cuts, footage):
     return ",".join(f)
 
 
+# ---------- generated background (no footage) ----------
+SMOKE = ("128+30*(sin(X/41+T*0.30)+sin((X+Y)/57-T*0.20)+sin((Y-X/2)/33+T*0.25)"
+         "+sin(hypot(X-240\\,Y-135)/19-T*0.5))")
+
+
+def visual_inputs(length):
+    return ["-f", "lavfi", "-i", f"gradients=s={W}x{H}:c0=0x070709:c1=0x2a0a10:c2=0x0a1424:c3=0x050506:"
+                                  f"n=4:speed=0.006:type=radial:r={FPS}:d={length:.3f}",
+            "-f", "lavfi", "-i", f"nullsrc=s=480x270:r={FPS}:d={length:.3f},geq=lum='{SMOKE}':cb=128:cr=128"]
+
+
+def visual_graph(length, bpm, first):
+    """Dark moving gradient + smoke, a beat-reactive line figure after the intro, brightness pulse on the beat."""
+    intro = min(7.0, length / 3)
+    outro = max(length - 7.0, length * 2 / 3)
+    spb = 60 / bpm
+    return (f"[1:v]format=gray,gblur=sigma=10,scale={W}:{H},curves=all='0/0 0.55/0.08 1/0.45'[smoke];"
+            f"[0:v][smoke]blend=all_mode=screen:all_opacity=0.6[base];"
+            f"[2:a]avectorscope=s=900x900:mode=lissajous_xy:draw=line:rc=255:gc=255:bc=255:ac=255:"
+            f"rf=40:gf=40:bf=40:af=40:zoom=1.5:rate={FPS},format=rgba,gblur=sigma=1.2,"
+            f"fade=t=in:st={intro:.2f}:d=1.5:alpha=1,fade=t=out:st={outro - 1.5:.2f}:d=1.5:alpha=1[sc];"
+            f"[base][sc]overlay=(W-w)/2:(H-h)/2:format=auto:shortest=1,"
+            f"eq=brightness='0.06*exp(-8*mod(max(t-{first:.3f}\\,0)\\,{spb:.4f}))':eval=frame[bg];")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--beat", required=True, help="audio file (wav/mp3)")
@@ -203,6 +228,9 @@ def main():
     a = p.parse_args()
 
     nb, root, mode = from_name(a.beat)
+    collab = re.search(r"collab[\s_]+([A-Za-z0-9._]+?)(?:\.\w+)?$", os.path.basename(a.beat), re.I)
+    if collab and a.tag == "prod. mudi.wav":
+        a.tag = f"prod. mudi.wav x {collab.group(1)}"
     key = a.key or (f"{root} {mode}" if root and mode else None)
     bpm, key, first, length = analyse(a.beat, a.bpm or nb, key, root)
     if a.preview:
@@ -221,20 +249,18 @@ def main():
             inputs = ["-f", "concat", "-safe", "0", "-i", lst]
             graph = f"[0:v]{overlay(tmp, a, length, bpm, key, first, cuts, True)}[v]"
         else:
-            inputs = ["-f", "lavfi", "-i", f"color=c=0x0b0b0e:s={W}x{H}:r={FPS}:d={length:.3f}"]
-            graph = (f"[1:a]aformat=channel_layouts=mono,showwaves=s={W}x260:mode=cline:rate={FPS}:"
-                     f"colors=white,format=rgba,colorchannelmixer=aa=0.7[wav];"
-                     f"[0:v][wav]overlay=0:H-{BAR}-300[bg];"
-                     f"[bg]{overlay(tmp, a, length, bpm, key, first, cuts, False)}[v]")
-        run("ffmpeg", "-y", *inputs, "-i", a.beat, "-filter_complex", graph, "-map", "[v]", "-map", "1:a",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            inputs = visual_inputs(length)
+            graph = visual_graph(length, bpm, first) + f"[bg]{overlay(tmp, a, length, bpm, key, first, cuts, False)}[v]"
+        audio = "1:a" if a.clips else "2:a"
+        run("ffmpeg", "-y", *inputs, "-i", a.beat, "-filter_complex", graph, "-map", "[v]", "-map", audio,
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "320k", "-t", f"{length:.3f}", "-movflags", "+faststart", a.out)
 
     sub = f"{a.artists} Type Beat" if a.artists else "Type Beat"
     tags = [t.strip() for t in re.split(r"\s+[xX]\s+", a.artists or "") if t.strip()]
     with open(os.path.splitext(a.out)[0] + ".txt", "w", encoding="utf-8") as f:
-        f.write(f"TITEL\n{sub} - \"{a.title}\" | prod. mudi.wav\n\n"
-                f"BESCHREIBUNG\n\"{a.title}\" | {sub}\n{round(bpm)} BPM | {key}\nprod. mudi.wav\n\n"
+        f.write(f"TITEL\n{sub} - \"{a.title}\" | {a.tag or 'prod. mudi.wav'}\n\n"
+                f"BESCHREIBUNG\n\"{a.title}\" | {sub}\n{round(bpm)} BPM | {key}\n{a.tag or 'prod. mudi.wav'}\n\n"
                 "TAGS\n" + ", ".join([f"{t} type beat" for t in tags] +
                                       ["deutschrap type beat", "deutschrap beat", "mudi.wav"]) + "\n")
     print("Fertig:", a.out)

@@ -40,6 +40,15 @@ def detect_key(y, sr):
     return best[1]
 
 
+def black_bars(path, length):
+    """Crop that removes black borders (letterbox / pillarbox), e.g. 'crop=1080:920:0:500', or ''."""
+    err = subprocess.run(["ffmpeg", "-ss", f"{length / 3:.2f}", "-i", path, "-t", "4", "-an",
+                          "-vf", "cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    found = [l.rsplit("crop=", 1)[1].split()[0] for l in err.splitlines() if "crop=" in l]
+    return f"crop={found[-1]}," if found else ""
+
+
 def analyse(beat):
     """Return (bpm, key, beat times in seconds, total length)."""
     y, sr = librosa.load(beat, sr=22050, mono=True)
@@ -59,6 +68,7 @@ def cut_points(beats, length, beats_per_cut, min_len=1.0):
 
 def render_segments(segments, clips, tmp, rng):
     lens = {c: duration(c) for c in clips}
+    crops = {c: black_bars(c, lens[c]) for c in clips}
     files, last = [], None
     for i, (a, b) in enumerate(segments):
         seg = b - a
@@ -69,7 +79,7 @@ def render_segments(segments, clips, tmp, rng):
         out = os.path.join(tmp, f"seg{i:04d}.mp4")
         loop = ["-stream_loop", "-1"] if lens[clip] < seg else []
         run("ffmpeg", "-y", *loop, "-ss", f"{start:.3f}", "-i", clip, "-t", f"{seg:.3f}", "-an",
-            "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1",
+            "-vf", f"{crops[clip]}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out)
         files.append(out)
     return files

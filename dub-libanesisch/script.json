@@ -1,0 +1,142 @@
+{
+ "source": "TikTok @fruch5e4 (Wasserzeichen @storykosmos.ai), 41 s",
+ "names": {
+  "Murat": "Rami",
+  "Anne": "Mama",
+  "Döner": "Shawarma"
+ },
+ "speakers": {
+  "vater": {
+   "ref": [
+    0.0,
+    3.14
+   ],
+   "exaggeration": 0.85,
+   "cfg": 0.25
+  },
+  "yusuf": {
+   "ref": [
+    4.16,
+    8.02
+   ],
+   "exaggeration": 0.55,
+   "cfg": 0.3
+  },
+  "tochter": {
+   "ref": [
+    8.56,
+    10.94
+   ],
+   "exaggeration": 0.45,
+   "cfg": 0.5
+  },
+  "rami": {
+   "ref": [
+    14.14,
+    20.8
+   ],
+   "exaggeration": 0.7,
+   "cfg": 0.25
+  },
+  "mutter": {
+   "ref": [
+    31.62,
+    36.86
+   ],
+   "exaggeration": 0.9,
+   "cfg": 0.25
+  }
+ },
+ "lines": [
+  {
+   "id": 1,
+   "who": "vater",
+   "start": 0.0,
+   "slot_end": 4.1,
+   "orig": "Sikerem Yusuf, du Hurensohn, ich hab dir gesagt, keine Zigarette im Wohnzimmer!",
+   "ar": "كسّ اختك يا يوسف يا ابن الشرموطة! قلتلك مية مرة ما في دخان بالصالون!",
+   "de": "Die Fotze deiner Schwester, Yusuf, du Hurensohn! Hundertmal gesagt: Kein Rauchen im Wohnzimmer!"
+  },
+  {
+   "id": 2,
+   "who": "yusuf",
+   "start": 4.16,
+   "slot_end": 8.5,
+   "orig": "Aman ..., beste Leben, wenn Anne wieder Yarak bekommen hat.",
+   "ar": "يا عيني على هالعيشة... أحلى شي بالدني لما الختيارة بتنتاك، بيروق البيت كلّو.",
+   "de": "Ach, was für ein Leben... Das Geilste ist, wenn die Alte mal wieder gefickt wurde – dann ist das ganze Haus entspannt."
+  },
+  {
+   "id": 3,
+   "who": "tochter",
+   "start": 8.56,
+   "slot_end": 11.1,
+   "orig": "Baba, warum raucht Murat so viel Zigaretten?",
+   "ar": "بابا، ليش رامي عم يدخّن كتير؟",
+   "de": "Papa, warum raucht Rami so viel?"
+  },
+  {
+   "id": 4,
+   "who": "vater",
+   "start": 11.14,
+   "slot_end": 14.1,
+   "orig": "Weil deine scheiß Bruder ein kleiner Idiot ist und ich gleich ausraste!",
+   "ar": "لأنّو خيّك العرص حمار ابن حمار، وأنا هلّق بفقع!",
+   "de": "Weil dein Bruder ein Zuhälter ist, ein Esel und Sohn eines Esels – und ich gleich platze!"
+  },
+  {
+   "id": 5,
+   "who": "rami",
+   "start": 14.14,
+   "slot_end": 17.1,
+   "orig": "Salam Aleikum, Baba. Was brüllst du denn so herum, du Pic?",
+   "ar": "مرحبا بابا. شو عم تعوّي متل الكلب يا ختيار؟",
+   "de": "Hallo Papa. Was bellst du hier rum wie ein Hund, du alter Sack?"
+  },
+  {
+   "id": 6,
+   "who": "rami",
+   "start": 17.22,
+   "slot_end": 20.95,
+   "orig": "Ich hab gehört, du hast Anne Yarak Entferner ins Essen getan. Das wird sie jetzt erfahren.",
+   "ar": "سمعت إنّك حطّيت لإمّي حبوب ضد الإير بالأكل. هلّق رح خبّرها يا منيك.",
+   "de": "Ich hab gehört, du hast Mama Anti-Schwanz-Pillen ins Essen gemischt. Das erzähl ich ihr jetzt, du Wichser."
+  },
+  {
+   "id": 7,
+   "who": "vater",
+   "start": 20.98,
+   "slot_end": 22.45,
+   "orig": "Du spinnst doch!",
+   "ar": "انقبر يا كلب!",
+   "de": "Verreck, du Hund!"
+  },
+  {
+   "id": 8,
+   "who": "mutter",
+   "start": 22.52,
+   "slot_end": 27.3,
+   "orig": "Murat, ich hab einfach keine Lust mehr auf Yarak. Weißt du, warum das so ist?",
+   "ar": "رامي، ما عاد بدّي إير، ولا بطيقو حتى. بتعرف ليش؟",
+   "de": "Rami, ich will keinen Schwanz mehr, ich kann ihn nicht mal mehr ausstehen. Weißt du warum?"
+  },
+  {
+   "id": 9,
+   "who": "rami",
+   "start": 27.46,
+   "slot_end": 31.5,
+   "orig": "Baba, Ahmed hat dir Yarak Entferner in deinen Döner gegeben, du dumme Sau.",
+   "ar": "ماما، جوزك العرص حطّلك حبوب ضد الإير بالشاورما، يا بقرة يا زبالة.",
+   "de": "Mama, dein Zuhälter von Ehemann hat dir Anti-Schwanz-Pillen in den Shawarma getan, du dreckige Kuh."
+  },
+  {
+   "id": 10,
+   "who": "mutter",
+   "start": 31.62,
+   "slot_end": 37.3,
+   "orig": "Ahmed, komm sofort her, du fettes Schwein! Ich will Yarak, sonst mach ich die Scheidung, du Bastard!",
+   "ar": "أحمد! تعا لهون يا خنزير يا ابن الشرموطة! بدّي إير، وإلّا بطلّق منّك وبفضحك بكل الضيعة يا عرص!",
+   "de": "Ahmad! Komm sofort her, du fettes Schwein, du Hurensohn! Ich will Schwanz – sonst lass ich mich scheiden und blamier dich vorm ganzen Dorf, du Zuhälter!"
+  }
+ ]
+}

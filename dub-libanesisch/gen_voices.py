@@ -29,8 +29,10 @@ for ln in script["lines"]:
         f = out / f"line{ln['id']:02d}_take{k}.wav"
         if f.exists():
             continue
+        # Variation je Take: Emotion etwas hoeher/niedriger, cfg niedrig = ruhigeres Tempo, weniger deutscher Akzent
+        ex = sp["exaggeration"] + [0.0, 0.15, -0.1, 0.25, 0.05][k % 5]
+        cfg = [sp["cfg"], 0.0, sp["cfg"], 0.1, 0.3][k % 5]
         wav = model.generate(ln["ar"], language_id="ar", audio_prompt_path=refs[ln["who"]],
-                             exaggeration=sp["exaggeration"], cfg_weight=sp["cfg"] if k == 0 else 0.0,
-                             temperature=0.8)
+                             exaggeration=max(0.3, ex), cfg_weight=cfg, temperature=0.85)
         ta.save(str(f), wav, model.sr)
         print(f"Zeile {ln['id']} Take {k}: {wav.shape[-1] / model.sr:.1f}s", flush=True)

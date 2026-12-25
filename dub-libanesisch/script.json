@@ -11,40 +11,40 @@
     0.0,
     3.14
    ],
-   "exaggeration": 0.85,
-   "cfg": 0.25
+   "exaggeration": 1.15,
+   "cfg": 0.15
   },
   "yusuf": {
    "ref": [
     4.16,
     8.02
    ],
-   "exaggeration": 0.55,
-   "cfg": 0.3
+   "exaggeration": 0.7,
+   "cfg": 0.2
   },
   "tochter": {
    "ref": [
     8.56,
     10.94
    ],
-   "exaggeration": 0.45,
-   "cfg": 0.5
+   "exaggeration": 0.5,
+   "cfg": 0.4
   },
   "rami": {
    "ref": [
     14.14,
     20.8
    ],
-   "exaggeration": 0.7,
-   "cfg": 0.25
+   "exaggeration": 0.9,
+   "cfg": 0.15
   },
   "mutter": {
    "ref": [
     31.62,
     36.86
    ],
-   "exaggeration": 0.9,
-   "cfg": 0.25
+   "exaggeration": 1.2,
+   "cfg": 0.15
   }
  },
  "lines": [
@@ -54,8 +54,8 @@
    "start": 0.0,
    "slot_end": 4.1,
    "orig": "Sikerem Yusuf, du Hurensohn, ich hab dir gesagt, keine Zigarette im Wohnzimmer!",
-   "ar": "كسّ اختك يا يوسف يا ابن الشرموطة! قلتلك مية مرة ما في دخان بالصالون!",
-   "de": "Die Fotze deiner Schwester, Yusuf, du Hurensohn! Hundertmal gesagt: Kein Rauchen im Wohnzimmer!"
+   "ar": "ولك يوسف! كسّ اختك يا ابن الشرموطة! قلتلك مية مرة: ما في دخان بالصالون، يا حيوان!",
+   "de": "Ey, Yusuf! Die Fotze deiner Schwester, du Hurensohn! Hundertmal gesagt: Kein Rauchen im Wohnzimmer, du Tier!"
   },
   {
    "id": 2,
@@ -63,8 +63,8 @@
    "start": 4.16,
    "slot_end": 8.5,
    "orig": "Aman ..., beste Leben, wenn Anne wieder Yarak bekommen hat.",
-   "ar": "يا عيني على هالعيشة... أحلى شي بالدني لما الختيارة بتنتاك، بيروق البيت كلّو.",
-   "de": "Ach, was für ein Leben... Das Geilste ist, wenn die Alte mal wieder gefickt wurde – dann ist das ganze Haus entspannt."
+   "ar": "آخ، يا عيني على هالعيشة... أحلى شي بالدني لما الختيارة بتنتاك، بيروق البيت كلّو.",
+   "de": "Ahh, was für ein Leben... Das Geilste ist, wenn die Alte mal wieder gefickt wurde – dann ist das ganze Haus entspannt."
   },
   {
    "id": 3,
@@ -81,8 +81,8 @@
    "start": 11.14,
    "slot_end": 14.1,
    "orig": "Weil deine scheiß Bruder ein kleiner Idiot ist und ich gleich ausraste!",
-   "ar": "لأنّو خيّك العرص حمار ابن حمار، وأنا هلّق بفقع!",
-   "de": "Weil dein Bruder ein Zuhälter ist, ein Esel und Sohn eines Esels – und ich gleich platze!"
+   "ar": "لأنّو خيّك عرص، حمار ابن حمار! وأنا هلّق بفقع، والله بفقع!",
+   "de": "Weil dein Bruder ein Zuhälter ist, ein Esel, Sohn eines Esels! Und ich platze gleich, ich schwör's, ich platze!"
   },
   {
    "id": 5,
@@ -90,8 +90,8 @@
    "start": 14.14,
    "slot_end": 17.1,
    "orig": "Salam Aleikum, Baba. Was brüllst du denn so herum, du Pic?",
-   "ar": "مرحبا بابا. شو عم تعوّي متل الكلب يا ختيار؟",
-   "de": "Hallo Papa. Was bellst du hier rum wie ein Hund, du alter Sack?"
+   "ar": "مرحبا يا بابا. شو عم تعوّي متل الكلب، يا ختيار يا مخرّف؟",
+   "de": "Hallo Papa. Was bellst du hier rum wie ein Hund, du verkalkter alter Sack?"
   },
   {
    "id": 6,
@@ -108,8 +108,8 @@
    "start": 20.98,
    "slot_end": 22.45,
    "orig": "Du spinnst doch!",
-   "ar": "انقبر يا كلب!",
-   "de": "Verreck, du Hund!"
+   "ar": "انقبر يا كلب! يخرب بيتك!",
+   "de": "Verreck, du Hund! Fahr zur Hölle!"
   },
   {
    "id": 8,
@@ -126,7 +126,7 @@
    "start": 27.46,
    "slot_end": 31.5,
    "orig": "Baba, Ahmed hat dir Yarak Entferner in deinen Döner gegeben, du dumme Sau.",
-   "ar": "ماما، جوزك العرص حطّلك حبوب ضد الإير بالشاورما، يا بقرة يا زبالة.",
+   "ar": "ماما، جوزك العرص حطّلك حبوب ضد الإير بالشاورما، يا بقرة يا زبالة!",
    "de": "Mama, dein Zuhälter von Ehemann hat dir Anti-Schwanz-Pillen in den Shawarma getan, du dreckige Kuh."
   },
   {
@@ -135,8 +135,8 @@
    "start": 31.62,
    "slot_end": 37.3,
    "orig": "Ahmed, komm sofort her, du fettes Schwein! Ich will Yarak, sonst mach ich die Scheidung, du Bastard!",
-   "ar": "أحمد! تعا لهون يا خنزير يا ابن الشرموطة! بدّي إير، وإلّا بطلّق منّك وبفضحك بكل الضيعة يا عرص!",
-   "de": "Ahmad! Komm sofort her, du fettes Schwein, du Hurensohn! Ich will Schwanz – sonst lass ich mich scheiden und blamier dich vorm ganzen Dorf, du Zuhälter!"
+   "ar": "أحمد! تعا لهون يا خنزير يا ابن الشرموطة! تفه عليك! بدّي إير، وإلّا بطلّق منّك وبفضحك بكل الضيعة، يا عرص!",
+   "de": "Ahmad! Komm sofort her, du fettes Schwein, du Hurensohn! Ich spuck auf dich! Ich will Schwanz – sonst lass ich mich scheiden und blamier dich vorm ganzen Dorf, du Zuhälter!"
   }
  ]
 }

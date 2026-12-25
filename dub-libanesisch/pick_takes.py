@@ -26,17 +26,30 @@ def load(f):
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 
+def intensity(a):
+    """Wie wuetend klingt der Take: Lautheit der lauten Stellen + Anteil hoher Frequenzen (Schreien)."""
+    fr = a[: len(a) // 400 * 400].reshape(-1, 400)
+    rms = np.sqrt((fr ** 2).mean(1) + 1e-9)
+    loud = 20 * np.log10(np.percentile(rms, 90))
+    spec = np.abs(np.fft.rfft(fr * np.hanning(400), axis=1))
+    hi = (spec[:, 50:].sum(1) / (spec.sum(1) + 1e-9))[rms > np.percentile(rms, 50)].mean()
+    return loud + 40 * hi
+
+
 choice = {}
 for ln in script["lines"]:
-    best = None
+    cands = []
     for f in sorted(vdir.glob(f"line{ln['id']:02d}_take*.wav")):
         a = load(f)
         segs, _ = model.transcribe(a, language="ar", beam_size=5)
         hyp = " ".join(s.text for s in segs)
         score = difflib.SequenceMatcher(None, norm(hyp), norm(ln["ar"])).ratio()
         dur = len(a) / 16000
-        print(f"Zeile {ln['id']} {f.name}: {score:.2f} {dur:.1f}s | {hyp.strip()}", flush=True)
-        if best is None or score > best[0] + 0.03 or (abs(score - best[0]) <= 0.03 and dur < best[2]):
-            best = (score, f.name, dur)
-    choice[ln["id"]] = {"file": best[1], "score": round(best[0], 2)}
+        inten = intensity(a)
+        print(f"Zeile {ln['id']} {f.name}: {score:.2f} int {inten:.1f} {dur:.1f}s | {hyp.strip()}", flush=True)
+        cands.append((score, inten, f.name, dur))
+    top = max(c[0] for c in cands)
+    ok = [c for c in cands if c[0] >= top - 0.05 and c[0] >= 0.8] or [max(cands)]
+    best = max(ok, key=lambda c: c[1])                 # verstaendlich genug -> der wuetendste
+    choice[ln["id"]] = {"file": best[2], "score": round(best[0], 2), "intensity": round(best[1], 1)}
 json.dump(choice, open(out, "w"), indent=1)

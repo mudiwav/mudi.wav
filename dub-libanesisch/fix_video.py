@@ -179,8 +179,38 @@ for oi, (t0, t1, tr, box) in enumerate(OBJECTS):
             tracks[oi][i] = b
             i += step
 
+# TikTok-Wasserzeichen (Logo + Username): springt bei 5,0 s von links nach rechts unten.
+# Maske = Pixel, die im jeweiligen Abschnitt fast immer weiss sind, plus Rand/Schatten.
+WM_SWITCH = int(round(5.0 * fps))
+WM_END = int(round(37.4 * fps))   # bis zum Abspann
+
+
+def wm_mask(a, b, region):
+    y0, y1, x0, x1 = region
+    acc = np.zeros(frames[0].shape[:2], np.float32)
+    for f in frames[a:b]:
+        hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
+        acc += ((hsv[..., 1] < 60) & (hsv[..., 2] > 200))
+    m = np.zeros_like(acc, np.uint8)
+    m[y0:y1, x0:x1] = (acc[y0:y1, x0:x1] / (b - a) > 0.8)
+    return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+
+
+WM = [(0, WM_SWITCH, wm_mask(0, WM_SWITCH, (430, 600, 0, 220))),
+      (WM_SWITCH, WM_END, wm_mask(WM_SWITCH, WM_END, (740, 900, 380, 576)))]
+
+
+def remove_watermark(f, m):
+    ys, xs = np.nonzero(m)
+    y0, y1, x0, x1 = max(0, ys.min() - 12), ys.max() + 13, max(0, xs.min() - 12), xs.max() + 13
+    f[y0:y1, x0:x1] = cv2.inpaint(f[y0:y1, x0:x1], m[y0:y1, x0:x1], 6, cv2.INPAINT_TELEA)
+
+
 for i, f in enumerate(frames):
     t = i / fps
+    for a_, b_, m in WM:
+        if a_ <= i < b_:
+            remove_watermark(f, m)
     for oi in range(len(OBJECTS)):
         if i in tracks[oi]:
             replace(f, tracks[oi][i], is_badge(OBJECTS[oi][3]))

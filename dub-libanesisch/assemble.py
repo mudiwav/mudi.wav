@@ -78,7 +78,7 @@ for i, ln in enumerate(lines):
     print(f"Zeile {ln['id']:2d}: Stimme {d:.2f}s -> Zeitlupe x{slow:.2f}, Loop 2x{half:.2f}s, Szene x{factor:.2f}")
     t_new += seg_len * factor
 end_new = t_new
-final_len = end_new + (TOTAL - ENDCARD)
+final_len = end_new   # TikTok-Abspann wird nicht uebernommen
 print(f"Neue Laenge: {final_len:.1f}s (Original {TOTAL}s)")
 
 # Untertitel (Deutsch, unten, ueber dem TikTok-Wasserzeichen)
@@ -116,8 +116,6 @@ for k, s in enumerate(segs):
     else:
         fc.append(f"[0:v]trim=start={s['a']}:end={s['b']},{sl}{mi}[s{k}]")
     labels.append(f"[s{k}]")
-fc.append(f"[0:v]trim=start={ENDCARD},setpts=PTS-STARTPTS[se]")
-labels.append("[se]")
 fc.append("".join(labels) + f"concat=n={len(labels)}:v=1:a=0,fps=30,"
           "scale=1080:1965:flags=lanczos,crop=1080:1920:0:22,"
           f"ass={sub}:fontsdir={fonts},format=yuv420p[v]")
@@ -130,10 +128,8 @@ for k, s in enumerate(segs):
     ms = int(s["voice_at"] * 1000)
     fc.append(f"[{k + 2}:a]adelay={ms}|{ms}[a{k}]")
     amix.append(f"[a{k}]")
-fc.append(f"[1:a]atrim=start={ENDCARD},asetpts=PTS-STARTPTS,adelay={int(end_new * 1000)}|{int(end_new * 1000)}[ae]")
-amix += ["[ae]"]
 fc.append("".join(amix) + f"amix=inputs={len(amix)}:normalize=0:duration=longest,"
-          f"atrim=end={final_len:.3f},alimiter=limit=0.95[a]")
+          f"atrim=end={final_len:.3f},afade=t=out:st={final_len - 0.3:.3f}:d=0.3,alimiter=limit=0.95[a]")
 
 run("ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-r", "30",
